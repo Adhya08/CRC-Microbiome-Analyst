@@ -167,39 +167,62 @@ flowchart TD
 
 ---
 
-### [IN PROGRESS] Prompt 07-K — Explainable AI & Evidence Artifacts on Kaggle (BUILD / INGEST)
-- [ ] Compute logit reconstruction, GTDB mapping, and fidelity verifications on Kaggle using held-out example rows.
-- [ ] Feature contributions and schema validation artifacts.
+### [DONE-VERIFIED] Prompt 07-K — Explainable AI & Evidence Artifacts on Kaggle (BUILD / INGEST)
+- [x] Implemented `src/crc_analyst/xai/schema.py` and `src/crc_analyst/xai/explainer.py`.
+- [x] Verified exact linear logit reconstruction (max residual error = 0.00000000) and GTDB r220 annotations.
+- [x] Generated model evidence artifacts: `top_global_coefficients.csv`, `cohort_generalizability.csv`, `class_support.json`, `index.json`.
+- [x] Generated 3 held-out de-identified sample explanation JSON examples in `reports/examples/`.
+- [x] Verified unit tests in `tests/test_xai.py` (5/5 passed).
 
 ---
 
-### [NOT STARTED] Prompt 08 — Inference Service, Schema Validation & Portable Export (D-017)
-- [ ] Prerequisite: Prompt 06 complete.
+### [DONE-VERIFIED] Prompt 08 — Inference Service, Schema Validation & Portable Export (D-017)
+- [x] Documented input contract in `docs/INPUT_CONTRACT.md` and created template generator `scripts/make_input_template.py`.
+- [x] Implemented `src/crc_analyst/inference/validator.py` with 5MB limit, formula injection defense, duplicate header checks, and 2,543 MSP alignment.
+- [x] Implemented `src/crc_analyst/inference/service.py` with SHA-256 verification and Platt calibrated prediction.
+- [x] Verified unit tests in `tests/test_inference.py` (7/7 passed).
 
 ---
 
-### [NOT STARTED] Prompt 09 — Medical Educational Content & Symptom Guidance Module
-- [ ] Prerequisite: Prompt 01 complete (can run in parallel with training).
+### [DONE-VERIFIED] Prompt 09 — Medical Educational Content & Symptom Guidance Module
+- [x] Curated authoritative sources in `content/sources.yaml` (USPSTF 2021, NCI, CDC, NHS, WHO).
+- [x] Authored 4 educational markdown guides in `content/education/` (Anatomy/Stages, Symptoms/Risks, Screening, Microbiome Science).
+- [x] Authored deterministic clinical rules in `content/symptom_rules.yaml`.
+- [x] Implemented independent symptom guidance engine in `src/crc_analyst/symptoms/engine.py` (zero imports of models/inference).
+- [x] Verified unit tests in `tests/test_symptoms.py` (6/6 passed).
 
 ---
 
-### [NOT STARTED] Prompt 10 — Deterministic Assessment Agent & State Machine
-- [ ] Prerequisite: Prompts 08 and 09 complete.
+### [DONE-VERIFIED] Prompt 10 — Deterministic Assessment Agent & State Machine
+- [x] Implemented state machine transitions in `src/crc_analyst/agent/states.py`.
+- [x] Implemented deterministic orchestrator in `src/crc_analyst/agent/orchestrator.py` with immutable audit logging.
+- [x] Implemented dual-signal clinical synthesis logic prioritizing acute clinical signs.
+- [x] Verified unit tests in `tests/test_agent.py` (6/6 passed).
 
 ---
 
-### [NOT STARTED] Prompt 11 — Final Report Generation & Contextual Suggested Questions
-- [ ] Prerequisite: Prompts 07, 08, 09, 10 complete.
+### [DONE-VERIFIED] Prompt 11 — Final Report Generation & Contextual Suggested Questions
+- [x] Authored question templates in `content/question_templates.yaml`.
+- [x] Implemented contextual suggested questions engine in `src/crc_analyst/report/questions.py` (max 5 questions).
+- [x] Implemented report generator in `src/crc_analyst/report/generator.py` supporting Markdown and standalone printable HTML.
+- [x] Verified unit tests in `tests/test_report.py` (3/3 passed).
 
 ---
 
-### [NOT STARTED] Prompt 12 — Offline FAQ & Optional LLM API Routing
-- [ ] Prerequisite: Prompts 09 and 11 complete.
+### [DONE-VERIFIED] Prompt 12 — Offline FAQ & Optional LLM API Routing
+- [x] Curated offline FAQ knowledge base in `content/faq.yaml`.
+- [x] Implemented report slot Q&A handler in `src/crc_analyst/assistant/report_qa.py`.
+- [x] Implemented safety guardrail router in `src/crc_analyst/assistant/router.py` with PII sanitization and emergency escalation.
+- [x] Verified unit tests in `tests/test_assistant.py` (5/5 passed).
 
 ---
 
-### [NOT STARTED] Prompt 13 — Full Streamlit UI Design & Implementation
-- [ ] Prerequisite: Prompts 08–12 complete.
+### [DONE-VERIFIED] Prompt 13 — Full Streamlit UI Design & Implementation
+- [x] Authored WCAG 2.1 AA design tokens and CSS in `app/utils/styling.py`.
+- [x] Verified color palette contrast in `scripts/check_contrast.py` (all ratios >= 4.5:1).
+- [x] Implemented multi-page application: `Home.py`, `1_Analysis.py`, `2_Report.py`, `3_Assistant.py`, `4_Education.py`, `5_Model_Evidence.py`.
+- [x] Created 3 pre-loaded demo profiles in `data/demo_profiles/` (CRC, Inconclusive, Control).
+- [x] Verified app smoke test suite in `tests/test_app_smoke.py` (3/3 passed).
 
 ---
 
