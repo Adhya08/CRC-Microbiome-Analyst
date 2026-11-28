@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":7.755770383,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.755816255,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.75582098,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.755824555,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.454442169,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.454493938,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.454502969,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.454507772,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.657801874,"data":"=== CRC Analyst: Prompt 03-K Execution Starting ===\n"}
+,{"stream_name":"stdout","time":9.657828075,"data":"Captured environment: Python 3.13.18 on Linux-6.18.55+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":9.72260738,"data":"Extracting verified CRC Analyst codebase...\n"}
+,{"stream_name":"stdout","time":9.722636594,"data":"Code unpacked into /kaggle/working/code and sys.path updated.\n"}
+,{"stream_name":"stdout","time":9.857168351,"data":"Locating input dataset...\n"}
+,{"stream_name":"stdout","time":9.947658153,"data":"Metadata located: /kaggle/input/datasets/adhyakulshreshtha/crc-microbiome-training-data/sample_metadata.csv\n"}
+,{"stream_name":"stdout","time":9.947690965,"data":"Feature matrix located: /kaggle/input/datasets/adhyakulshreshtha/crc-microbiome-training-data/analysis_matrix.parquet\n"}
+,{"stream_name":"stdout","time":11.167884907,"data":"Executing near-duplicate abundance profile scan (threshold \u003e= 0.999)...\n"}
+,{"stream_name":"stdout","time":11.886998042,"data":"Scan completed: 10 candidate pairs flagged.\n"}
+,{"stream_name":"stdout","time":12.087626387,"data":"Generating Split Manifest — Run 1...\n"}
+,{"stream_name":"stdout","time":14.981645383,"data":"Run 1 Manifest SHA-256: 32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469\n"}
+,{"stream_name":"stdout","time":14.98168474,"data":"Total: 1953, Dev: 1562, Test: 391\n"}
+,{"stream_name":"stdout","time":14.981690193,"data":"Generating Split Manifest — Run 2 (Determinism Verification)...\n"}
+,{"stream_name":"stdout","time":15.975915507,"data":"Run 2 Manifest SHA-256: 32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469\n"}
+,{"stream_name":"stdout","time":15.975954343,"data":"SUCCESS: Determinism verified! Both manifests are identical.\n"}
+,{"stream_name":"stdout","time":16.175529544,"data":"Running pytest unit tests inside Kaggle environment...\n"}
+,{"stream_name":"stdout","time":26.387126365,"data":"============================= test session starts ==============================\n"}
+,{"stream_name":"stdout","time":26.387164207,"data":"platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":26.387169931,"data":"cachedir: .pytest_cache\n"}
+,{"stream_name":"stdout","time":26.387173848,"data":"rootdir: /kaggle/working/code\n"}
+,{"stream_name":"stdout","time":26.387177444,"data":"configfile: pyproject.toml\n"}
+,{"stream_name":"stdout","time":26.387181731,"data":"plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0\n"}
+,{"stream_name":"stdout","time":26.387185904,"data":"collecting ... collected 7 items\n"}
+,{"stream_name":"stdout","time":26.3872074,"data":"\n"}
+,{"stream_name":"stdout","time":26.38721144,"data":"tests/test_splits.py::test_build_group_id PASSED                         [ 14%]\n"}
+,{"stream_name":"stdout","time":26.387215329,"data":"tests/test_splits.py::test_grouping_uniqueness_on_eligible PASSED        [ 28%]\n"}
+,{"stream_name":"stdout","time":26.387219367,"data":"tests/test_splits.py::test_test_lock_mechanism PASSED                    [ 42%]\n"}
+,{"stream_name":"stdout","time":26.387223491,"data":"tests/test_splits.py::test_deterministic_split_manifest_generation PASSED [ 57%]\n"}
+,{"stream_name":"stdout","time":26.38722742,"data":"tests/test_splits.py::test_zero_group_and_sample_overlap PASSED          [ 71%]\n"}
+,{"stream_name":"stdout","time":26.387231366,"data":"tests/test_splits.py::test_class_support_across_cv_folds PASSED          [ 85%]\n"}
+,{"stream_name":"stdout","time":26.387235539,"data":"tests/test_splits.py::test_loader_strictly_excludes_test_partition PASSED [100%]\n"}
+,{"stream_name":"stdout","time":26.38723968,"data":"\n"}
+,{"stream_name":"stdout","time":26.387243284,"data":"============================== 7 passed in 7.74s ===============================\n"}
+,{"stream_name":"stdout","time":26.387247838,"data":"\n"}
+,{"stream_name":"stdout","time":26.387250666,"data":"All 7 split unit tests passed cleanly on Kaggle!\n"}
+,{"stream_name":"stdout","time":26.416246604,"data":"Staging configuration and reports...\n"}
+,{"stream_name":"stdout","time":26.416276967,"data":"=== PROMPT 03-K EXECUTION COMPLETE ===\n"}
+,{"stream_name":"stdout","time":26.416281984,"data":"Zip Archive: /kaggle/working/outputs_03.zip (20774 bytes)\n"}
+,{"stream_name":"stdout","time":26.41628657,"data":"Files packaged: 8\n"}
+,{"stream_name":"stderr","time":29.888191276,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":29.888233232,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":30.066788215,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":30.066812689,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":30.928124483,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":31.021632187,"data":"[NbConvertApp] Writing 105220 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":34.213159869,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":34.856540294,"data":"[NbConvertApp] Writing 402168 bytes to __results__.html\n"}
+]

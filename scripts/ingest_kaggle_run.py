@@ -14,6 +14,8 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 from crc_analyst.config import REPO_ROOT
 
 
@@ -98,6 +100,31 @@ def ingest_phase_outputs(phase_name: str, zip_path: Path | None = None) -> dict[
                 if libs.get("pyarrow"):
                     f.write(f"pyarrow=={libs.get('pyarrow')}\n")
             print(f"  Updated: {inf_req}")
+
+    # Phase-specific repository synchronization
+    if phase_name in ("03", "03-K"):
+        import shutil
+        reports_dir = REPO_ROOT / "reports"
+        configs_dir = REPO_ROOT / "configs"
+        reports_dir.mkdir(parents=True, exist_ok=True)
+        configs_dir.mkdir(parents=True, exist_ok=True)
+
+        sync_map = {
+            "split_manifest.csv": reports_dir / "split_manifest.csv",
+            "split_diagnostics.csv": reports_dir / "split_diagnostics.csv",
+            "split_diagnostics.md": reports_dir / "split_diagnostics.md",
+            "near_duplicate_profiles.csv": reports_dir / "near_duplicate_profiles.csv",
+            "test_lock.json": reports_dir / "test_lock.json",
+            "evaluation.yaml": configs_dir / "evaluation.yaml",
+            "evaluation_protocol.md": reports_dir / "evaluation_protocol.md",
+            "preprocessing_design.md": reports_dir / "preprocessing_design.md",
+        }
+        print("\n--- Synchronizing Verified Phase 03 Artifacts into Repository ---")
+        for src_name, dest_p in sync_map.items():
+            src_p = run_dir / src_name
+            if src_p.exists():
+                shutil.copy2(src_p, dest_p)
+                print(f"  Synced: {src_name} -> {dest_p.relative_to(REPO_ROOT)}")
 
     print(f"\nSUCCESS: Phase {phase_name} outputs verified ({len(verified_files)} files).")
     return {

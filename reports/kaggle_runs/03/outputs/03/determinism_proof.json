@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "seed": 42,
+  "n_total": 1953,
+  "n_development": 1562,
+  "n_test": 391,
+  "manifest_sha256": "32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469"
+}

@@ -1,0 +1,32 @@
+{
+  "package_type": "dev-data",
+  "intended_use": "Phases 04\u201306 Stage A development (Zero Test Rows)",
+  "test_samples_purged_count": 391,
+  "dev_samples_retained_count": 1949,
+  "created_at_utc": "2026-11-28T13:20:25.336906+00:00",
+  "git_commit": "12512fb6bcb29dc24220e844c463562adbbc3782",
+  "zip_sha256": "f821178f0169eb7c28cea879f8cd78ff80ec04b5e267a4f37a7bed037ed435ca",
+  "file_count": 5,
+  "files": {
+    "analysis_matrix.parquet": {
+      "size_bytes": 6280703,
+      "sha256": "ec8a1a67fd738683a4675435064d260d043043c392f4c44ba1d56f003f513f7e"
+    },
+    "sample_metadata.csv": {
+      "size_bytes": 503027,
+      "sha256": "a83cf796e102e29db9a3c159ba36fb950883a9005e036a03b96808dcffa4540b"
+    },
+    "feature_annotations.csv": {
+      "size_bytes": 748249,
+      "sha256": "ea5f8844168fe785d1281ee1fd37a5eecda033ba4186341b5f8c5467f849a78b"
+    },
+    "split_manifest.csv": {
+      "size_bytes": 129583,
+      "sha256": "0477a6817bf863712f20f0584fd824f7adc1960b5617974d847fa061590f8b26"
+    },
+    "raw_checksums.json": {
+      "size_bytes": 1440,
+      "sha256": "4ec49b7a88c4d960fec24a0e69d63de33b046526614a5cadd9ab9e3b6af36eea"
+    }
+  }
+}

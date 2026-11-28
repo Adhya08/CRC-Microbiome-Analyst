@@ -2,15 +2,24 @@
 
 **Document ID:** MEM-001  
 **Project:** CRC Analyst  
-**Current Phase:** Prompt 03-K (Participant/Cohort-Aware Splits on Kaggle — BUILD Mode)  
-**Status:** PROMPT K00 COMPLETED (BUILD + INGEST VERIFIED) / READY FOR PROMPT 03-K (BUILD)  
+**Current Phase:** Prompt 03-K (Participant/Cohort-Aware Splits on Kaggle — COMPLETED & INGESTED)  
+**Status:** PROMPT 03-K COMPLETED (BUILD + INGEST VERIFIED) / READY FOR CLAUDE REVIEW GATE (D-006)  
 **Last Verified:** 2026-11-28  
 
 ---
 
 ## 1. Current Verified Project State
 
-- **Implementation Status:** Prompt K00 is **100% COMPLETED** (both BUILD and INGEST modes verified).
+- **Implementation Status:** Prompt 03-K is **100% COMPLETED** (both BUILD and INGEST modes verified).
+- **Split Manifest & Evaluation Protocol Verified on Kaggle:**
+  - Kaggle Execution Telemetry: Linux-6.18.55+ (Ubuntu 24.04), Python 3.13.18, Scikit-learn 1.6.1, NumPy 2.1.3, Pytest 8.4.2.
+  - In-Container Split Test: `test_splits.py` passed 7/7 tests in 7.74s inside Kaggle Linux container (`reports/kaggle_runs/03/test_splits.log`).
+  - Determinism Verified: Consecutive split manifest generations yielded identical SHA-256 (`32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469`), confirmed by `determinism_proof.json`.
+  - Authoritative Manifest: Landed in `reports/split_manifest.csv` with 1,953 primary eligible samples (1,562 development, 391 locked test).
+  - Near-Duplicate Profiles: 10 pairs flagged at cosine similarity $\ge 0.999$; zero identical participant collisions; documented in `reports/near_duplicate_profiles.csv`.
+  - Physical Test Separation: Built `crc_analyst_data_dev.zip` via `package_for_kaggle.py --mode dev-data` with all 391 test samples purged.
+  - Software Test Lock: Operational in `src/crc_analyst/splits/test_lock.py` and locked in `reports/test_lock.json`.
+- **Full Test Suite Status:** 31/31 unit tests passing (`pytest` clean locally).
 - **Kaggle Infrastructure & Provenance Verified:**
   - Kaggle Execution Telemetry: Linux-6.18.55+ (Ubuntu 24.04), Python 3.13.18, Scikit-learn 1.6.1, NumPy 2.1.3, Pandas 2.3.3, PyArrow 23.0.1.
   - Runtime Smoke Test (`K00`): Kernel Version 4 executed cleanly on Kaggle; StratifiedGroupKFold verified producing 5 splits; SHA-256 hashes matched `outputs_manifest.json`.

@@ -11,13 +11,23 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Ensure src in sys.path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 from crc_analyst.config import REPO_ROOT
 
 
 def push_to_kaggle(push_type: str, confirm: bool = False) -> None:
-    kaggle_bin = Path(sys.prefix) / "Scripts" / "kaggle.exe"
-    if not kaggle_bin.exists():
-        kaggle_bin = Path("kaggle")
+    candidate_bins = [
+        Path(sys.prefix) / "Scripts" / "kaggle.exe",
+        REPO_ROOT / ".venv" / "Scripts" / "kaggle.exe",
+        Path("kaggle"),
+    ]
+    kaggle_bin = Path("kaggle")
+    for cand in candidate_bins:
+        if cand.exists():
+            kaggle_bin = cand
+            break
 
     staging_dir = REPO_ROOT / "kaggle" / "dataset" / "staging"
     kernel_dir = REPO_ROOT / "kaggle"

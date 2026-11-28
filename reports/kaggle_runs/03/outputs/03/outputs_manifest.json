@@ -1,0 +1,39 @@
+{
+  "phase": "03",
+  "created_at_utc": "2026-11-28T13:14:49.988399+00:00",
+  "file_count": 8,
+  "files": {
+    "determinism_proof.json": {
+      "size_bytes": 186,
+      "sha256": "53a5ae77ba0c2e16ae4cf9f4070ce6da84f8c14531e905ef2642a36327eab548"
+    },
+    "evaluation.yaml": {
+      "size_bytes": 2300,
+      "sha256": "1a3e82d1c664a101b5e80f62aecbad42e155a6c208ab7c7e7d060afeb36d5edd"
+    },
+    "kaggle_env.json": {
+      "size_bytes": 326,
+      "sha256": "53bdb80258ce0604f407a4f59cebe38a4d85a66cf76bf56aa1329d7dc0637386"
+    },
+    "near_duplicate_profiles.csv": {
+      "size_bytes": 1156,
+      "sha256": "9844944846e6db39c824ae6d6f30049f944e6a3cb77a5662d01fd567497348cb"
+    },
+    "split_diagnostics.csv": {
+      "size_bytes": 2116,
+      "sha256": "13b16c9611de31ffbe3d88c0fc3b1645a53fcd541dbc226933f4b5d32bcb05f4"
+    },
+    "split_diagnostics.md": {
+      "size_bytes": 5820,
+      "sha256": "fd2c138a95d67357a1526d1a1545e6d1c6a02dab79cb8e6284c9fb9df91da222"
+    },
+    "split_manifest.csv": {
+      "size_bytes": 128020,
+      "sha256": "32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469"
+    },
+    "test_splits.log": {
+      "size_bytes": 1045,
+      "sha256": "bab5dc0742d1ea83ea2fdeb37bb19482e04ef38eea1ec8d0583a0bec879cf430"
+    }
+  }
+}

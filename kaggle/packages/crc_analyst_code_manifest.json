@@ -1,9 +1,9 @@
 {
   "package_type": "code",
-  "created_at_utc": "2026-11-28T12:36:37.786089+00:00",
-  "git_commit": "9b5aa190c8c10cd448d4bfcd55eccf4bdf321536",
-  "zip_sha256": "96eeeba527ef451a6fdbe7400c3a53f4da6094a646f6d6137a102c6bf07d7938",
-  "file_count": 42,
+  "created_at_utc": "2026-11-28T13:14:11.698019+00:00",
+  "git_commit": "12512fb6bcb29dc24220e844c463562adbbc3782",
+  "zip_sha256": "4cdf55976d16fa327c0ee2aa77d49050a9901be3da2d71556ed5ccb3937aba18",
+  "file_count": 50,
   "files": {
     "src/crc_analyst/config.py": {
       "size_bytes": 985,
@@ -81,9 +81,29 @@
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
+    "src/crc_analyst/splits/generator.py": {
+      "size_bytes": 7967,
+      "sha256": "47773211117af7ec3dc205a450a9e0a6c9e1d9b0c15557a52843e9e2a3040385"
+    },
+    "src/crc_analyst/splits/grouping.py": {
+      "size_bytes": 3337,
+      "sha256": "1980777263c9a76837cb829f676b1c1deb33d9f635aadaa19507efba1944f2fd"
+    },
+    "src/crc_analyst/splits/loader.py": {
+      "size_bytes": 6320,
+      "sha256": "1d3c6d6d25c9904c4c904d9d13456af3aebdc6b39f6a22426c3b2c8fb1f80980"
+    },
+    "src/crc_analyst/splits/near_duplicates.py": {
+      "size_bytes": 4451,
+      "sha256": "83e5bf56a03dc3e11672bb289490468a2858866def8f1cdc413b6be95c2e9a0f"
+    },
+    "src/crc_analyst/splits/test_lock.py": {
+      "size_bytes": 3793,
+      "sha256": "ccdf0ecc6811dda115bad94918b14976ace14676101d9994a092f0fb19759b09"
+    },
     "src/crc_analyst/splits/__init__.py": {
-      "size_bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "size_bytes": 1210,
+      "sha256": "9be4fe0516b23d60e2a2afb28a301de1d35f19a985fd8ee1fcf81193f06a12c8"
     },
     "src/crc_analyst/symptoms/schema.py": {
       "size_bytes": 1411,
@@ -101,37 +121,45 @@
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
+    "configs/evaluation.yaml": {
+      "size_bytes": 2300,
+      "sha256": "1a3e82d1c664a101b5e80f62aecbad42e155a6c208ab7c7e7d060afeb36d5edd"
+    },
     "configs/paths.yaml": {
       "size_bytes": 1516,
       "sha256": "7212dfb8b61fa2d0281abc3cac6cc90502d26c03daed4b0227f045bc30f6b634"
+    },
+    "scripts/build_kaggle_notebook_03.py": {
+      "size_bytes": 13899,
+      "sha256": "dadc022b1b93def4b3f99cae473386d166987617907f013f8fecff8a1d1ab9b8"
     },
     "scripts/check_env.py": {
       "size_bytes": 4396,
       "sha256": "da0080853b0aa4206d726b4f5adddfbe5751dcbc772b6272a5c745f703f3e890"
     },
     "scripts/check_kaggle_auth.py": {
-      "size_bytes": 4328,
-      "sha256": "81f2fda5238c769a69bff8e47cc8b3ca9e560e348938aa4a5abbdf80a861bbfe"
+      "size_bytes": 4554,
+      "sha256": "85779dfc05b8fd2be125fb797c77b849321bc15e1015080885b7ae3ba9c53909"
     },
     "scripts/ingest_kaggle_run.py": {
       "size_bytes": 4669,
       "sha256": "182fa7c1f81477b8fade35ddb54cc9d4fd1580ba0e024a43b546ce2a99d1255d"
     },
     "scripts/kaggle_monitor.py": {
-      "size_bytes": 3504,
-      "sha256": "66b369ab4836585cc3dcfb0545c8345f7c59a573e5a22c8a2a48088bc6ddf9c9"
+      "size_bytes": 4107,
+      "sha256": "03d6e5a29991a7974cceee0c8f11df7432a17345e0f199d90bafa5e8b58a376a"
     },
     "scripts/kaggle_prepare_dataset.py": {
       "size_bytes": 4127,
       "sha256": "795ab821876f8a91e1eaee584edf333e164e8f0a3b07ab915f5d457775d45c22"
     },
     "scripts/kaggle_push.py": {
-      "size_bytes": 3192,
-      "sha256": "29fb82d3bd5dfce7d69fd7af1995f6ebd7bff0af063981f28bc9d43ddc62cd63"
+      "size_bytes": 3461,
+      "sha256": "8691d31386f57c78792d881eebbb909450583c6a293a85a24f1a3c5bb30a5f95"
     },
     "scripts/package_for_kaggle.py": {
-      "size_bytes": 18156,
-      "sha256": "80889068440738ef6fc83749e432653e373ed8865a8001445086be0deda9ac28"
+      "size_bytes": 18257,
+      "sha256": "639e19565ca3e0034d1baa268c001933bbe2c001efbac46d20624d777975d744"
     },
     "scripts/verify_artifacts.py": {
       "size_bytes": 3404,
@@ -157,13 +185,17 @@
       "size_bytes": 5121,
       "sha256": "33ebc8d802404a12646f5719fb8bb8393de8fcc26f80e65b1ddce2df43e9e5c3"
     },
+    "tests/test_splits.py": {
+      "size_bytes": 8508,
+      "sha256": "88543df6ef51672e84014bca78f2ccbe47fd947fd269fb0ac80e61093c6bd159"
+    },
     "tests/__init__.py": {
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "pyproject.toml": {
-      "size_bytes": 657,
-      "sha256": "ca3b315af10c1bd63c4dfdf06fea6289a9fbac0af822f9ca4b1398ac048bef8f"
+      "size_bytes": 705,
+      "sha256": "4869878576043205ea717ca5f7f8824efadc0f17c99b8909a5235dc930064347"
     },
     "requirements.txt": {
       "size_bytes": 933,

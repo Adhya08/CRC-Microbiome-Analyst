@@ -120,13 +120,17 @@ flowchart TD
 
 ---
 
-### [READY TO EXECUTE] Prompt 03-K — Participant/Cohort-Aware Splits on Kaggle (BUILD / INGEST)
-- [ ] Prerequisite: K00 INGEST complete; AUDIT ACCEPTED by user.
-- [ ] **CLAUDE REVIEW GATE:** Splits protocol and evaluation strategy must be approved before Prompt 04-K.
-- [ ] Evaluate cohort granularity options and single-class India cohorts in `reports/evaluation_protocol.md`.
-- [ ] Near-duplicate profile scan (composite participant key `study_accession_individual_id`).
-- [ ] Generate split manifest on Kaggle twice using `full-processed` package to prove determinism.
-- [ ] Build and verify `dev-data` package contains zero test samples.
+### [DONE-VERIFIED] Prompt 03-K — Participant/Cohort-Aware Splits on Kaggle (BUILD / INGEST)
+- [x] Prerequisite: K00 INGEST complete; AUDIT ACCEPTED by user on 2026-11-28 (`D-005`).
+- [x] Evaluate cohort granularity options and single-class India cohorts in `reports/evaluation_protocol.md`.
+- [x] Near-duplicate profile scan (10 candidate pairs flagged at threshold $\ge 0.999$, zero identical participant collisions).
+- [x] Generate authoritative split manifest on Kaggle (Version 6, SHA-256: `32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469`).
+- [x] Determinism verified on Kaggle via two consecutive identical runs (`determinism_proof.json`).
+- [x] Pytest suite executed in Kaggle Linux container: 7/7 PASSED in 7.74s (`reports/kaggle_runs/03/test_splits.log`).
+- [x] Cryptographic verification and ingestion of 8/8 artifacts (`reports/kaggle_runs/03/outputs_manifest.json`).
+- [x] Build and verify `dev-data` package (`crc_analyst_data_dev.zip`) contains zero test samples (391 test samples purged).
+- [x] Software test lock initialized and verified (`reports/test_lock.json`).
+- [ ] **CLAUDE REVIEW GATE:** Splits protocol and evaluation strategy submitted as PROPOSED (`D-006`); awaiting Claude approval before Prompt 04-K.
 
 ---
 

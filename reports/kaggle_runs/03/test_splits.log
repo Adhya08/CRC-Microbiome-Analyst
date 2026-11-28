@@ -1,0 +1,22 @@
+=== STDOUT ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working/code
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 7 items
+
+tests/test_splits.py::test_build_group_id PASSED                         [ 14%]
+tests/test_splits.py::test_grouping_uniqueness_on_eligible PASSED        [ 28%]
+tests/test_splits.py::test_test_lock_mechanism PASSED                    [ 42%]
+tests/test_splits.py::test_deterministic_split_manifest_generation PASSED [ 57%]
+tests/test_splits.py::test_zero_group_and_sample_overlap PASSED          [ 71%]
+tests/test_splits.py::test_class_support_across_cv_folds PASSED          [ 85%]
+tests/test_splits.py::test_loader_strictly_excludes_test_partition PASSED [100%]
+
+============================== 7 passed in 7.74s ===============================
+
+=== STDERR ===
+
+Exit Code: 0

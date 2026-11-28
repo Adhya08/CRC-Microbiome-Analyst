@@ -10,8 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt K00 (INGEST):** Ingest and verify smoke test outputs from Kaggle, pin `requirements-inference.txt`.
-- **Prompt 03-K:** Participant/cohort-aware splits and cryptographic test-set lock implementation on Kaggle.
+- **Prompt 04-K:** Baseline Model A (microbiome only) on Kaggle CPU with in-fold fitting.
+
+---
+
+## [0.3.2-dev] - 2026-11-28
+
+### Added (Prompt 03-K: Participant/Cohort-Aware Splits on Kaggle — BUILD & INGEST)
+- Implemented study-aware participant grouping `src/crc_analyst/splits/grouping.py` combining `study_accession` and `individual_id` into `group_id`. Verified 1,953 unique groups in primary eligible binary cohort (CRC=897, Healthy=1,056) with zero cross-cohort collisions.
+- Implemented high-dimensional MSP profile near-duplicate scanner `src/crc_analyst/splits/near_duplicates.py`. Detected 10 candidate pairs with cosine similarity $\ge 0.999$; verified zero participant collisions and flagged for review without merging (`reports/near_duplicate_profiles.csv`).
+- Implemented split generator `src/crc_analyst/splits/generator.py` allocating an 80% Development partition (1,562 samples) and a locked 20% Test partition (391 samples), with 5 group-stratified cross-validation folds on Development.
+- Implemented software test lock `src/crc_analyst/splits/test_lock.py` and safe training data loader `src/crc_analyst/splits/loader.py`, preventing test row exposure and sanitizing feature matrices.
+- Authored formal evaluation architecture `reports/evaluation_protocol.md` (Decision `D-006` PROPOSED) addressing cohort units, single-class India cohorts (Dhakan healthy specificity-only, Gupta CRC sensitivity-only), and severe class imbalance.
+- Authored transformation design `reports/preprocessing_design.md` analyzing raw, renormalisation, log10 pseudocount ($1.0 \times 10^{-6}$), and rCLR caveats.
+- Executed authoritative split generation on Kaggle CPU container (Kernel Version 6). Verified 100% determinism via two consecutive runs producing identical SHA-256 (`32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469`).
+- Executed unit tests on Kaggle: `test_splits.py` passed 7/7 tests in 7.74s (`reports/kaggle_runs/03/test_splits.log`).
+- Ingested and cryptographically verified 8/8 artifacts in `reports/kaggle_runs/03/outputs_manifest.json`.
+- Generated development bundle `crc_analyst_data_dev.zip` via `package_for_kaggle.py --mode dev-data` with all 391 test samples purged.
+- Verified 31/31 unit tests passing locally across full project test suite.
 
 ---
 

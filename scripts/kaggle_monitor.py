@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 from crc_analyst.config import REPO_ROOT, get_paths_config, resolve_path
 
 
@@ -19,9 +21,16 @@ def get_kernel_id() -> str:
 
 
 def monitor_kernel(action: str, dest_dir: Path | None = None) -> None:
-    kaggle_bin = Path(sys.prefix) / "Scripts" / "kaggle.exe"
-    if not kaggle_bin.exists():
-        kaggle_bin = Path("kaggle")
+    candidate_bins = [
+        Path(sys.prefix) / "Scripts" / "kaggle.exe",
+        REPO_ROOT / ".venv" / "Scripts" / "kaggle.exe",
+        Path("kaggle"),
+    ]
+    kaggle_bin = Path("kaggle")
+    for cand in candidate_bins:
+        if cand.exists():
+            kaggle_bin = cand
+            break
 
     kernel_id = get_kernel_id()
     print(f"Target Kernel: {kernel_id}")

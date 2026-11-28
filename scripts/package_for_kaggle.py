@@ -18,6 +18,9 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+# Ensure src is in sys.path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
 import pyarrow.parquet as pq
 
 from crc_analyst.config import REPO_ROOT, get_paths_config, resolve_path
@@ -208,7 +211,7 @@ def package_dev_data(output_dir: Path, split_manifest_path: Path | None = None) 
 
     for r in split_rows:
         sample_id = r.get("sample_id") or r.get("sample") or ""
-        split_name = r.get("split", "").lower()
+        split_name = (r.get("partition") or r.get("split") or "").lower()
         if split_name == "test":
             test_ids.add(sample_id)
             # Blank out class/target for test rows in split manifest
@@ -356,7 +359,11 @@ def package_test_only(output_dir: Path, confirm_flag: bool = False) -> tuple[Pat
     with open(split_manifest_path, "r", encoding="utf-8") as f:
         split_rows = list(csv.DictReader(f))
 
-    test_ids = {r["sample_id"] for r in split_rows if r.get("split", "").lower() == "test"}
+    test_ids = {
+        (r.get("sample_id") or r.get("sample"))
+        for r in split_rows
+        if (r.get("partition") or r.get("split") or "").lower() == "test"
+    }
     if not test_ids:
         raise ValueError("Zero test rows in split manifest.")
 

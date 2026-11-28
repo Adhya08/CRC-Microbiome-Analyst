@@ -15,9 +15,17 @@ from pathlib import Path
 def check_kaggle_cli() -> dict[str, str | bool]:
     """Check whether kaggle CLI is installed and responsive."""
     # Find kaggle executable
-    kaggle_bin = Path(sys.prefix) / "Scripts" / "kaggle.exe"
-    if not kaggle_bin.exists():
-        kaggle_bin = Path("kaggle")
+    repo_root = Path(__file__).resolve().parent.parent
+    candidate_bins = [
+        Path(sys.prefix) / "Scripts" / "kaggle.exe",
+        repo_root / ".venv" / "Scripts" / "kaggle.exe",
+        Path("kaggle"),
+    ]
+    kaggle_bin = Path("kaggle")
+    for cand in candidate_bins:
+        if cand.exists():
+            kaggle_bin = cand
+            break
 
     results = {
         "installed": False,

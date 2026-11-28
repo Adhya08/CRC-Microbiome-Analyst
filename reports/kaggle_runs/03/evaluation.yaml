@@ -1,0 +1,81 @@
+# CRC Analyst — Evaluation and Partitioning Configuration
+# Status: PROPOSED (Prompt 03-K / Decision D-006)
+# Seed and partition parameters for reproducible cross-validation and evaluation
+
+version: "1.0.0"
+global_seed: 42
+
+cohort_selection:
+  eligible_primary_filter: "eligible_primary_proposed == True"
+  target_positive_class: "CRC"
+  target_negative_class: "healthy"
+  excluded_conditions:
+    - "adenoma"
+  excluded_timepoints:
+    - "t2"
+  excluded_quality:
+    - "low_read == True"
+    - "low_map == True"
+
+grouping:
+  composite_key_format: "{study_accession}_{individual_id}"
+  group_column: "group_id"
+  verify_no_cross_cohort_collisions: true
+
+partitioning:
+  primary_strategy: "stratified_group_holdout_and_cv"
+  test_fraction: 0.20
+  n_cv_folds: 5
+  stratify_by: "target_binary"
+  group_by: "group_id"
+  minimum_class_support_per_fold:
+    crc_min: 100
+    healthy_min: 100
+
+test_lock:
+  lock_file: "reports/test_lock.json"
+  enforce_lock: true
+  unlock_stage: "Prompt 06 Stage B"
+
+evaluation_metrics:
+  primary:
+    - "roc_auc"
+    - "average_precision"  # PR-AUC
+    - "brier_score"
+  operating_points:
+    - name: "sensitivity_at_90_specificity"
+      fixed_metric: "specificity"
+      target_value: 0.90
+    - name: "specificity_at_90_sensitivity"
+      fixed_metric: "sensitivity"
+      target_value: 0.90
+  single_class_cohort_metrics:
+    healthy_only: "specificity_and_false_positive_rate"
+    crc_only: "sensitivity_and_false_negative_rate"
+
+secondary_cohort_held_out:
+  eligible_multi_class_cohorts:
+    - "PRJDB4176"    # YashidaS_2019 (JPN)
+    - "PRJEB10878"   # YuJ_2017 (CHN)
+    - "PRJEB12449"   # VogtmannE_2016 (USA)
+    - "PRJEB27928"   # WirbelJ_2019 (DEU)
+    - "PRJEB6070"    # ZellerG_2014 (DEU/FRA)
+    - "PRJEB7774"    # FengQ_2015 (AUT)
+    - "PRJNA429097"  # YangJ_2020 (CHN)
+    - "PRJNA447983"  # ThomasAM_2019 (ITA)
+    - "PRJNA731589"  # LiuN_2022 (CHN)
+    - "PRJNA763023"  # YangY_2021 (CHN)
+    - "PRJNA961076"  # GrionBAR_2024 (BRA)
+  single_class_cohorts:
+    PRJNA397112:
+      study_name: "DhakanDB_2019"
+      country: "IND"
+      healthy_count: 74
+      crc_count: 0
+      metric: "specificity_only"
+    PRJNA531273:
+      study_name: "GuptaA_2019"
+      country: "IND"
+      healthy_count: 0
+      crc_count: 11
+      metric: "sensitivity_only"

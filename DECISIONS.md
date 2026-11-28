@@ -17,7 +17,7 @@
 | **D-003** | Symptom Module Implemented as Deterministic Reviewed Rule Engine | **ACCEPTED** | 2026-11-28 |
 | **D-004** | Independent Routes and Absolute Prohibition of Combined Risk Score | **ACCEPTED** | 2026-11-28 |
 | **D-005** | Sample Exclusion Policy: `to_exclude` vs. `excluded` Handling | **ACCEPTED** | 2026-11-28 |
-| **D-006** | Final Test Set Evaluation Strategy | **PENDING DATA AUDIT** | 2026-11-28 |
+| **D-006** | Final Test Set Evaluation Strategy | **PROPOSED (FOR REVIEW)** | 2026-11-28 |
 | **D-007** | Optional LLM Assistant: Disabled by Default with Explicit Consent | **ACCEPTED** | 2026-11-28 |
 | **D-008** | Search Engine Crawling Strategy and `robots.txt` Deployment Plan | **ACCEPTED** | 2026-11-28 |
 | **D-009** | Hackathon Regulatory and Submission Compliance Check | **PENDING USER CHECK** | 2026-11-28 |
@@ -76,7 +76,7 @@
 ---
 
 ### D-005: Sample Exclusion Policy: `to_exclude` vs. `excluded` Handling
-- **Status:** ACCEPTED
+- **Status:** ACCEPTED (AUDIT ACCEPTED by User on 2026-11-28)
 - **Context:** In MetaGenoPolis V16.0, metadata contains two separate flags: `excluded` (105 samples, experimental contamination) and `to_exclude` (202 samples, broader quality flag including contamination, read counts < 1M, mapping < 70%, pediatric patients < 18 yrs, and longitudinal post-surgery repeat samples `t2`).
 - **Policy Decision:** Exclude all samples with `to_exclude == 'yes'`. Adenoma samples (211 pre-exclusion, 185 post-exclusion) are preserved independently in `data/processed/adenoma_metadata.csv` and strictly excluded from the binary analysis matrix.
 - **Accepted Binary Cohort:** Yields exactly 1,953 binary adult samples (897 CRC, 1,056 Healthy).
@@ -88,14 +88,16 @@
 ---
 
 ### D-006: Final Test Set Evaluation Strategy
-- **Status:** PENDING DATA AUDIT
-- **Context:** Standard random train/test splits risk serious data leakage due to 46 repeated individuals (92 samples) and cohort-level batch effects.
-- **Alternatives Considered:**
-  1. Stratified random 80:20 split (rejected: cross-split participant leakage).
-  2. Grouped stratified holdout (clusters individuals together).
-  3. Leave-one-cohort-out / Cohort-held-out evaluation.
-- **Rationale:** Final choice depends on the cohort-by-class distribution audited in Prompt 02. Single-class cohorts cannot support ROC-AUC.
-- **Consequences:** Strategy will be formulated in Prompt 03 after reviewing Prompt 02 audit outputs.
+- **Status:** PROPOSED (SUBMITTED FOR CLAUDE REVIEW GATE)
+- **Context:** Standard random train/test splits risk serious data leakage due to participant repeat profiles and cohort-level batch effects. Furthermore, two cohorts from India (`PRJNA397112`: 74 healthy controls, 0 CRC; `PRJNA531273`: 11 CRC, 0 healthy controls) cannot support within-cohort ROC-AUC, and holding out "India" as a geographic test unit perfectly confounds disease outcome with study batch ($r=1.00$).
+- **Alternatives Evaluated:**
+  1. *Stratified Random Split (rejected):* Leaks identical participant microbiome baselines and fails to test cross-cohort robustness.
+  2. *Leave-One-Cohort-Out (LOCO) Only (rejected as sole primary):* Single-class cohorts cannot compute ROC-AUC; tiny cohorts (Hannigan CAN with 1 CRC, 2 healthy) introduce wild variance.
+  3. *Hierarchical Stratified Group Holdout & CV (ACCEPTED RECOMMENDATION):*
+     - **Primary Internal Standard:** 80% Development partition (1,562 samples: 718 CRC, 844 healthy) with 5-fold Stratified Group Cross-Validation, preserving participant groups (`group_id = study_accession + "_" + individual_id`). Dedicated 20% untouched Test partition (391 samples: 179 CRC, 212 healthy) locked under `reports/test_lock.json` until Prompt 06 Stage B.
+     - **Single-Class India Protocol:** Forbids calculating combined ROC-AUC over India. Evaluates `PRJNA397112` for Specificity only ($N=74$) and `PRJNA531273` for Sensitivity only ($N=11$).
+     - **Secondary Benchmark:** Leave-One-Cohort-Out over the 11 multi-class cohorts with $\ge 10$ samples per class to evaluate inter-study generalization.
+- **Consequences:** All model selection, tuning, and calibration in Prompts 04–06A operate strictly on development folds with zero test row exposure. Physical `dev-data` package verified to contain 0 test rows. Model training is blocked until Claude formally reviews and approves this decision.
 
 ---
 
