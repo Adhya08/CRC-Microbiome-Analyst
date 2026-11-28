@@ -47,6 +47,10 @@ class SampleExplanation:
         return asdict(self)
 
 
+# Type alias for downstream module integration
+ExplanationResult = SampleExplanation
+
+
 @dataclass
 class ModelEvidenceIndex:
     """Cryptographic manifest index of all evidence artifacts for the application."""
@@ -58,3 +62,7 @@ class ModelEvidenceIndex:
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+# Type alias for downstream module integration
+ExplanationResult = SampleExplanation

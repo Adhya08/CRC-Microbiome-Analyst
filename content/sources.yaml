@@ -1,0 +1,46 @@
+# Authoritative Clinical Sources and Guidelines Registry
+sources:
+  - id: "SRC_USPSTF_2021"
+    title: "Screening for Colorectal Cancer: US Preventive Services Task Force Recommendation Statement"
+    publisher: "US Preventive Services Task Force (USPSTF)"
+    url: "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening"
+    publication_year: 2021
+    access_date: "2026-11-28"
+    status: "VERIFIED_BY_AGENT"
+    key_recommendation: "Recommends screening for colorectal cancer in all adults aged 45 to 75 years (Grade A/B)."
+
+  - id: "SRC_NCI_SCREENING"
+    title: "Colorectal Cancer Screening (PDQ®) – Health Professional Version"
+    publisher: "National Cancer Institute (NCI)"
+    url: "https://www.cancer.gov/types/colorectal/hp/colorectal-screening-pdq"
+    publication_year: 2023
+    access_date: "2026-11-28"
+    status: "VERIFIED_BY_AGENT"
+    key_recommendation: "Evidence indicates that screening with colonoscopy, sigmoidoscopy, or stool tests (FIT/FOBT) reduces CRC mortality."
+
+  - id: "SRC_CDC_BASICS"
+    title: "What Should I Know About Screening for Colorectal Cancer?"
+    publisher: "Centers for Disease Control and Prevention (CDC)"
+    url: "https://www.cdc.gov/cancer/colorectal/basic_info/screening/"
+    publication_year: 2024
+    access_date: "2026-11-28"
+    status: "VERIFIED_BY_AGENT"
+    key_recommendation: "Screening is recommended starting at age 45. Polyps can be identified and removed before turning into cancer."
+
+  - id: "SRC_NHS_SYMPTOMS"
+    title: "Bowel Cancer - Symptoms and When to See a Doctor"
+    publisher: "National Health Service (NHS)"
+    url: "https://www.nhs.uk/conditions/bowel-cancer/symptoms/"
+    publication_year: 2023
+    access_date: "2026-11-28"
+    status: "VERIFIED_BY_AGENT"
+    key_recommendation: "See a GP if you have had bleeding from your bottom, blood in your poo, or changes in your poo lasting 3 weeks or more."
+
+  - id: "SRC_WHO_CRC"
+    title: "Colorectal Cancer Fact Sheet"
+    publisher: "World Health Organization (WHO)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/colorectal-cancer"
+    publication_year: 2023
+    access_date: "2026-11-28"
+    status: "VERIFIED_BY_AGENT"
+    key_recommendation: "CRC is the third most common cancer globally. Early diagnosis and screening substantially improve clinical outcomes."

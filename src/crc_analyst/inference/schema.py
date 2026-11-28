@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
+from typing import Any, Optional
 
 
 class ErrorCode(str, Enum):
@@ -25,16 +26,17 @@ class ErrorCode(str, Enum):
     E_HASH_MISMATCH = "E_HASH_MISMATCH"
 
 
-@dataclass(frozen=True)
+@dataclass
 class ValidationResult:
     """Structured result of input CSV profile validation."""
     is_valid: bool
     error_codes: list[ErrorCode] = field(default_factory=list)
     messages: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
-    sample_id: str | None = None
+    sample_id: Optional[str] = None
     feature_count: int = 0
     schema_version: str = "1.0.0"
+    cleaned_df: Optional[Any] = None  # pd.DataFrame when valid
 
 
 class ScoreType(str, Enum):

@@ -1,0 +1,113 @@
+# Deterministic Clinical Symptom and Red-Flag Rules
+# Every active rule maps directly to registered sources in content/sources.yaml
+
+rules:
+  - id: "RULE_URGENT_RECTAL_HEMORRHAGE"
+    name: "Severe Acute Rectal Bleeding"
+    category: "RED_FLAG"
+    guidance_level: "URGENT_CARE"
+    triggers:
+      symptom: "severe_acute_rectal_bleeding"
+    headline: "Urgent Medical Attention Required: Acute Gastrointestinal Bleeding"
+    recommended_action: "Seek immediate emergency or urgent medical evaluation. Large volume rectal bleeding or bleeding accompanied by dizziness/fainting requires acute care."
+    source_ids:
+      - "SRC_NHS_SYMPTOMS"
+      - "SRC_NCI_SCREENING"
+
+  - id: "RULE_URGENT_ACUTE_ABDOMINAL_PAIN"
+    name: "Severe Acute Abdominal Pain"
+    category: "RED_FLAG"
+    guidance_level: "URGENT_CARE"
+    triggers:
+      symptom: "severe_acute_abdominal_pain"
+    headline: "Urgent Evaluation Needed for Severe Abdominal Symptoms"
+    recommended_action: "Acute, severe, or worsening abdominal pain requires immediate medical assessment to rule out obstruction, perforation, or acute surgical conditions."
+    source_ids:
+      - "SRC_NHS_SYMPTOMS"
+
+  - id: "RULE_PROMPT_RECTAL_BLEEDING"
+    name: "Persistent Rectal Bleeding or Hematochezia"
+    category: "SYMPTOM_EVALUATION"
+    guidance_level: "PROMPT_REVIEW"
+    triggers:
+      symptom: "rectal_bleeding"
+      duration_weeks_min: 0
+    headline: "Prompt Clinical Review Recommended: Rectal Bleeding"
+    recommended_action: "Schedule an appointment with a healthcare professional promptly. Blood in stool is a key alarm symptom that requires objective clinical evaluation (e.g., colonoscopy)."
+    source_ids:
+      - "SRC_NHS_SYMPTOMS"
+      - "SRC_CDC_BASICS"
+
+  - id: "RULE_PROMPT_BOWEL_HABIT_CHANGE"
+    name: "Persistent Change in Bowel Habits"
+    category: "SYMPTOM_EVALUATION"
+    guidance_level: "PROMPT_REVIEW"
+    triggers:
+      symptom: "bowel_habit_change"
+      duration_weeks_min: 3
+    headline: "Clinical Evaluation Recommended: Persistent Change in Bowel Habits"
+    recommended_action: "A persistent change in bowel habits (such as looser stools, diarrhea, or constipation lasting 3 weeks or longer) should be examined by a physician."
+    source_ids:
+      - "SRC_NHS_SYMPTOMS"
+      - "SRC_CDC_BASICS"
+
+  - id: "RULE_PROMPT_UNEXPLAINED_WEIGHT_LOSS"
+    name: "Unexplained Involuntary Weight Loss"
+    category: "SYMPTOM_EVALUATION"
+    guidance_level: "PROMPT_REVIEW"
+    triggers:
+      symptom: "unexplained_weight_loss"
+    headline: "Prompt Evaluation Recommended: Unexplained Weight Loss"
+    recommended_action: "Involuntary or unexplained weight loss, especially when accompanied by digestive changes, warrants prompt comprehensive medical assessment."
+    source_ids:
+      - "SRC_NHS_SYMPTOMS"
+      - "SRC_NCI_SCREENING"
+
+  - id: "RULE_PROMPT_ANEMIA"
+    name: "Iron Deficiency Anemia"
+    category: "CLINICAL_SIGN"
+    guidance_level: "PROMPT_REVIEW"
+    triggers:
+      symptom: "iron_deficiency_anemia"
+    headline: "Clinical Investigation Needed: Unexplained Iron Deficiency Anemia"
+    recommended_action: "Unexplained microcytic or iron deficiency anemia, particularly in adults aged 50 and older or men of any age, requires gastrointestinal evaluation."
+    source_ids:
+      - "SRC_NCI_SCREENING"
+      - "SRC_USPSTF_2021"
+
+  - id: "RULE_ROUTINE_AGE_SCREENING"
+    name: "USPSTF Guideline Age Screening"
+    category: "SCREENING_ELIGIBILITY"
+    guidance_level: "ROUTINE_DISCUSSION"
+    triggers:
+      age_min: 45
+      age_max: 75
+    headline: "Routine Colorectal Cancer Screening Recommended"
+    recommended_action: "The USPSTF recommends regular colorectal cancer screening starting at age 45 through age 75. Discuss screening modalities (colonoscopy, FIT) with your doctor."
+    source_ids:
+      - "SRC_USPSTF_2021"
+      - "SRC_CDC_BASICS"
+
+  - id: "RULE_ROUTINE_FAMILY_HISTORY"
+    name: "First-Degree Relative Family History"
+    category: "RISK_FACTOR"
+    guidance_level: "ROUTINE_DISCUSSION"
+    triggers:
+      symptom: "family_history_crc"
+    headline: "Increased Risk Profile: Family History of Colorectal Cancer"
+    recommended_action: "Individuals with a first-degree relative diagnosed with CRC or advanced adenoma may need to begin screening earlier (often at age 40 or 10 years before the relative's age of diagnosis)."
+    source_ids:
+      - "SRC_CDC_BASICS"
+      - "SRC_USPSTF_2021"
+
+  - id: "RULE_ASYMPTOMATIC_INFO"
+    name: "Asymptomatic General Awareness"
+    category: "GENERAL"
+    guidance_level: "GENERAL_INFO"
+    triggers:
+      asymptomatic: true
+    headline: "General Colorectal Health and Screening Awareness"
+    recommended_action: "Continue healthy lifestyle habits and adhere to routine age-based screening guidelines. Regular physical activity, a fiber-rich diet, and timely screening are key protective factors."
+    source_ids:
+      - "SRC_CDC_BASICS"
+      - "SRC_WHO_CRC"

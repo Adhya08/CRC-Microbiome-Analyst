@@ -1,0 +1,52 @@
+# Question Templates for Contextual Clinical Inquiries (Prompt 11)
+# Evaluated deterministically to select at most 5 questions per session
+
+templates:
+  - id: "Q_CRC_MEANING"
+    question: "What does a CRC-associated microbial pattern mean?"
+    audience: "patient"
+    priority: 1
+    condition: "CRC_ASSOCIATED"
+    intent_tag: "MEANING_OF_RESULT"
+
+  - id: "Q_CRC_TAXA"
+    question: "Which specific bacterial species contributed most to my elevated score?"
+    audience: "patient"
+    priority: 2
+    condition: "CRC_ASSOCIATED"
+    intent_tag: "TOP_FEATURES"
+
+  - id: "Q_ABSTENTION_REASON"
+    question: "Why was my test result inconclusive, and what is an abstention band?"
+    audience: "patient"
+    priority: 1
+    condition: "ABSTAINED"
+    intent_tag: "ABSTENTION_EXPLANATION"
+
+  - id: "Q_HEALTHY_NON_EXCLUSION"
+    question: "If my microbiome score is low (healthy-like), why do I still need a colonoscopy?"
+    audience: "patient"
+    priority: 1
+    condition: "HEALTHY_LIKE"
+    intent_tag: "MEANING_OF_RESULT"
+
+  - id: "Q_SYMPTOM_NEXT_STEPS"
+    question: "What diagnostic evaluations or tests should I request from my doctor for my symptoms?"
+    audience: "patient"
+    priority: 2
+    condition: "SYMPTOMS_PRESENT"
+    intent_tag: "SYMPTOM_NEXT_STEPS"
+
+  - id: "Q_AGE_SCREENING_INTERVAL"
+    question: "What are the recommended screening guidelines and test intervals for someone my age?"
+    audience: "patient"
+    priority: 3
+    condition: "AGE_ELIGIBLE"
+    intent_tag: "SCREENING_INTERVALS"
+
+  - id: "Q_PHYSICIAN_DISCUSSION"
+    question: "How should I present this research report to my gastroenterologist or physician?"
+    audience: "clinician_prep"
+    priority: 4
+    condition: "ANY"
+    intent_tag: "PHYSICIAN_DISCUSSION"

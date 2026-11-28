@@ -1,0 +1,37 @@
+# Offline FAQ Knowledge Base for Colorectal Cancer and Microbiome Analysis (Prompt 12)
+faqs:
+  - id: "FAQ_MICROBIOME_MEANING"
+    question: "What does my microbiome score mean?"
+    keywords: ["microbiome score", "what does score mean", "meaning of score", "result mean", "score interpretation"]
+    answer: "The microbiome score represents the statistical calibrated probability (between 0.0 and 1.0) that your stool metagenomic bacterial composition resembles profiles observed in patients with colorectal lesions across 15 international clinical cohorts. A higher score reflects enrichment in dysbiotic opportunistic bacteria (such as Bacteroides and Parvimonas) and depletion of protective butyrate producers. A lower score reflects a healthy-like commensal profile. Note: this is an experimental research indicator, not a diagnostic test."
+    source_refs: ["PRD.md", "DECISIONS.md"]
+
+  - id: "FAQ_ABSTENTION_BAND"
+    question: "What is an abstention band and why does the model abstain?"
+    keywords: ["abstention", "inconclusive", "uncertainty band", "why inconclusive", "borderline"]
+    answer: "To ensure high clinical reliability, our model includes a pre-specified abstention band between 0.425 and 0.525 around the 0.475 operating threshold. When a patient's score falls within this narrow range, the classifier explicitly abstains rather than making an unreliable guess. In our locked test evaluation, this abstention protocol lifted answered specificity from 77.4% to 81.2% by filtering out high-uncertainty samples."
+    source_refs: ["DECISIONS.md", "reports/final_evaluation_report.md"]
+
+  - id: "FAQ_HEALTHY_NON_EXCLUSION"
+    question: "If my microbiome score is healthy-like, why do I still need routine screening?"
+    keywords: ["why colonoscopy", "healthy score colonoscopy", "still need screening", "score low colonoscopy", "rule out cancer"]
+    answer: "A healthy-like microbiome score NEVER rules out colorectal polyps or cancer. Early-stage adenomatous polyps and some localized carcinomas develop without causing significant microbial dysbiosis in the stool. Colonoscopy remains the clinical gold standard because it directly visualizes the colon mucosa and removes pre-cancerous polyps on the spot."
+    source_refs: ["RULES.md", "content/sources.yaml"]
+
+  - id: "FAQ_SCREENING_GUIDELINES"
+    question: "What are the current colorectal cancer screening guidelines?"
+    keywords: ["screening age", "uspstf guidelines", "when to screen", "how often screening", "screening frequency"]
+    answer: "According to the US Preventive Services Task Force (USPSTF 2021) guidelines, all adults aged 45 to 75 should undergo regular colorectal cancer screening. Common modalities include screening colonoscopy every 10 years, annual Fecal Immunochemical Testing (FIT), or stool DNA-FIT co-testing every 3 years. Individuals with a family history of colorectal cancer should discuss earlier screening with their clinician."
+    source_refs: ["SRC_USPSTF_2021", "SRC_CDC_BASICS"]
+
+  - id: "FAQ_SYMPTOMS_OVERVIEW"
+    question: "What are the common warning symptoms of colorectal cancer?"
+    keywords: ["symptoms", "warning signs", "red flags", "bleeding", "bowel changes"]
+    answer: "Key symptoms include visible rectal bleeding (bright red or dark tarry blood in stool), persistent changes in bowel habits (such as looser stools or constipation lasting 3 weeks or longer), unexplained involuntary weight loss, persistent abdominal cramps or bloating, and unexplained iron deficiency anemia. If you experience any of these symptoms, schedule an evaluation with a physician promptly."
+    source_refs: ["SRC_NHS_SYMPTOMS", "SRC_NCI_SCREENING"]
+
+  - id: "FAQ_COLONOSCOPY_PREPARATION"
+    question: "How do I prepare for a colonoscopy?"
+    keywords: ["colonoscopy prep", "bowel prep", "preparation", "before colonoscopy"]
+    answer: "Colonoscopy preparation typically involves adopting a low-fiber diet 2 to 3 days beforehand, switching to clear liquids on the day prior to the procedure, and consuming a prescribed oral laxative solution (split-dose regimen) to thoroughly cleanse the colonic lumen. Adequate visualization of the mucosa requires clean bowel preparation."
+    source_refs: ["SRC_NCI_SCREENING"]
