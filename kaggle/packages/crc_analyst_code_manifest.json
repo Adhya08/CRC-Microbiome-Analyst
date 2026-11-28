@@ -1,9 +1,9 @@
 {
   "package_type": "code",
-  "created_at_utc": "2026-11-28T15:07:32.898429+00:00",
-  "git_commit": "f6e50866442101fb7bfa56fb70fd3adf0adf3247",
-  "zip_sha256": "6d116300daf482b783de14d8f59e945691d15d4b8bbca2b52c0d0d86a9b45e6a",
-  "file_count": 62,
+  "created_at_utc": "2026-11-28T15:39:30.449330+00:00",
+  "git_commit": "cde14f5d9a0cad4925445c47186efc3b87011921",
+  "zip_sha256": "523eecfb3a23e02d556d0c7e34e874326291e38e4dc76a76dfb0764a6ac22f29",
+  "file_count": 65,
   "files": {
     "src/crc_analyst/config.py": {
       "size_bytes": 985,
@@ -68,6 +68,10 @@
     "src/crc_analyst/inference/__init__.py": {
       "size_bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "src/crc_analyst/models/calibration.py": {
+      "size_bytes": 13948,
+      "sha256": "cb971e838cfbc34274856773144ea7a8a90152fcec3ea3cdf44b7286b1f84ace"
     },
     "src/crc_analyst/models/data.py": {
       "size_bytes": 6649,
@@ -161,6 +165,10 @@
       "size_bytes": 13816,
       "sha256": "cd16b3f0335e6a154988af22b41b9c73f7c448d45a0c93b00e7d7bdc0cab0be5"
     },
+    "scripts/build_kaggle_notebook_06a.py": {
+      "size_bytes": 13783,
+      "sha256": "b8fb8cf01c3e8183f8d9d3b7e697b7fce9a8ac4ff8b7e900209aaa04e7980c50"
+    },
     "scripts/check_env.py": {
       "size_bytes": 4396,
       "sha256": "da0080853b0aa4206d726b4f5adddfbe5751dcbc772b6272a5c745f703f3e890"
@@ -170,8 +178,8 @@
       "sha256": "85779dfc05b8fd2be125fb797c77b849321bc15e1015080885b7ae3ba9c53909"
     },
     "scripts/ingest_kaggle_run.py": {
-      "size_bytes": 8448,
-      "sha256": "1a7db1b208f9c6e93d528e4b972f3d8d351078dcd738191a30420616f286bc83"
+      "size_bytes": 8683,
+      "sha256": "ba78e9c6f738a26a3d6fa3a91b8a3dc10705f894fe44a5fb4dff56018815efbe"
     },
     "scripts/kaggle_monitor.py": {
       "size_bytes": 4107,
@@ -196,6 +204,10 @@
     "scripts/verify_p00.py": {
       "size_bytes": 3592,
       "sha256": "dc6860be003ba2ff9bb8beec5f4c354bca3952ea9660f3b09a39642b3cd992d1"
+    },
+    "tests/test_calibration.py": {
+      "size_bytes": 1136,
+      "sha256": "44aace5278fd0270d3d188177d0b1d550068c5d780769f070001721917802610"
     },
     "tests/test_data_integrity.py": {
       "size_bytes": 5728,

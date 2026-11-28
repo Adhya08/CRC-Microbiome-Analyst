@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "seed": 42,
+  "best_calibration_method": "sigmoid",
+  "optimal_threshold": 0.475,
+  "max_youden_j": 0.4068,
+  "model_sha256": "6017f244f5df045cf260c5e7444bc258a931d68b15928a31b6cd74c8f37f0ef3"
+}

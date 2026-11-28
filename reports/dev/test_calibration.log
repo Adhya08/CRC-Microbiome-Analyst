@@ -1,0 +1,17 @@
+=== STDOUT ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working/code
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 2 items
+
+tests/test_calibration.py::test_find_optimal_youden_threshold PASSED     [ 50%]
+tests/test_calibration.py::test_compute_calibration_metrics PASSED       [100%]
+
+============================== 2 passed in 1.45s ===============================
+
+=== STDERR ===
+
+Exit Code: 0

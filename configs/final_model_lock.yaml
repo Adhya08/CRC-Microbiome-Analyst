@@ -1,0 +1,48 @@
+lock_version: 1.0.0
+model_architecture: Model_A_Baseline
+calibration_method: sigmoid
+calibration_comparison:
+  none:
+    brier_score: 0.2591
+    ece: 0.1725
+    roc_auc: 0.7222
+  sigmoid:
+    brier_score: 0.2106
+    ece: 0.0918
+    roc_auc: 0.7482
+  isotonic:
+    brier_score: 0.2051
+    ece: 0.0774
+    roc_auc: 0.7484
+optimal_decision_threshold: 0.475
+threshold_selection_rule: Maximise Youden J on out-of-fold development probabilities
+abstention_policy:
+  enabled: true
+  band_lower: 0.425
+  band_upper: 0.525
+  inconclusive_rate_dev: 0.3163
+  answered_accuracy_dev: 0.75
+model_artifact:
+  path: models/dev/final_model_pipeline.joblib
+  sha256: 6017f244f5df045cf260c5e7444bc258a931d68b15928a31b6cd74c8f37f0ef3
+  size_bytes: 238688
+provenance:
+  random_seed: 42
+  split_manifest_sha256: 32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469
+  feature_matrix_sha256: 3c5796f888943eead80281e9008decf7ee239f2a4bee6b560710079d24e4d2b2
+  n_samples_development: 1562
+  n_features_raw: 2543
+  locked_at_utc: '2026-11-28T16:24:34.028358+00:00'
+evaluation_protocol:
+  metrics:
+  - roc_auc
+  - average_precision
+  - brier_score
+  - sensitivity
+  - specificity
+  - precision
+  - f1
+  - sensitivity_at_90_spec
+  bootstrap_method: stratified_participant_grouped
+  n_resamples: 1000
+  test_evaluation_command: python -m crc_analyst.models.eval_final_test --lock configs/final_model_lock.yaml

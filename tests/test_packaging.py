@@ -68,8 +68,10 @@ def test_package_test_only_refusal_without_flag(tmp_path: Path):
         package_test_only(tmp_path, confirm_flag=False)
 
 
-def test_package_test_only_refusal_without_lock_files(tmp_path: Path):
+def test_package_test_only_refusal_without_lock_files(tmp_path: Path, monkeypatch):
     """Verify test-only packaging refuses without Stage A lock files even with flag."""
+    import scripts.package_for_kaggle as pfk
+    monkeypatch.setattr(pfk, "REPO_ROOT", tmp_path)
     with pytest.raises(FileNotFoundError, match="Stage A lock artifacts are missing"):
         package_test_only(tmp_path, confirm_flag=True)
 

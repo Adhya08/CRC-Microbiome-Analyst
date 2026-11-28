@@ -1,0 +1,31 @@
+{
+  "phase": "06A",
+  "created_at_utc": "2026-11-28T16:24:38.803354+00:00",
+  "file_count": 6,
+  "files": {
+    "configs/final_model_lock.yaml": {
+      "size_bytes": 1392,
+      "sha256": "7a163d597fe1f81fc8130ba7df691c04f6baaf1696a50542f122da15f48cf162"
+    },
+    "final_lock_summary.md": {
+      "size_bytes": 1647,
+      "sha256": "3a7f58deb497583475f9d9039c68e32cde7a7ceef3b61788b8a02ac4bfc6f2b1"
+    },
+    "kaggle_env.json": {
+      "size_bytes": 418,
+      "sha256": "d55764cf856a1a87ee9f4c66e05e0e155ece953a762258ed907c17faf5b67857"
+    },
+    "models/dev/final_model_pipeline.joblib": {
+      "size_bytes": 238688,
+      "sha256": "6017f244f5df045cf260c5e7444bc258a931d68b15928a31b6cd74c8f37f0ef3"
+    },
+    "reports/dev/determinism_proof.json": {
+      "size_bytes": 218,
+      "sha256": "5180eebb56a22d7acf2bee597b23249ae83956270fdbcf41cf13c029d6a0d34b"
+    },
+    "reports/dev/test_calibration.log": {
+      "size_bytes": 643,
+      "sha256": "165fcaf1af2b757642b09584557fcf5c513f65357e8679d70c7807b09183cb8b"
+    }
+  }
+}
