@@ -88,6 +88,8 @@ data/processed/*.parquet
 data/processed/*.csv
 kaggle/dataset/staging/
 reports/kaggle_runs/
+artifacts/
+*.log
 
 # Streamlit local runtime state
 .streamlit/secrets.toml
