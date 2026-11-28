@@ -6,5 +6,10 @@ secondaryBackgroundColor = "#f1f5f9"
 textColor = "#0f172a"
 font = "sans serif"
 
+[server]
+port = 8550
+headless = true
+
 [client]
 toolbarMode = "minimal"
+
