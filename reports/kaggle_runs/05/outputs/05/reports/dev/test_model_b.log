@@ -1,0 +1,18 @@
+=== STDOUT ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working/code
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 3 items
+
+tests/test_model_b.py::test_model_b_pipeline_structure PASSED            [ 33%]
+tests/test_model_b.py::test_demographics_only_pipeline PASSED            [ 66%]
+tests/test_model_b.py::test_random_forest_pipeline PASSED                [100%]
+
+============================== 3 passed in 1.58s ===============================
+
+=== STDERR ===
+
+Exit Code: 0

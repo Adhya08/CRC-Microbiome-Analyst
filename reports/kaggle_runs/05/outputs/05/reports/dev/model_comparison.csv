@@ -1,0 +1,9 @@
+roc_auc,average_precision,brier_score,sensitivity,specificity,precision,f1,sensitivity_at_90_spec,true_positives,false_positives,true_negatives,false_negatives,fold,model
+0.7222,0.7113,0.2591,0.6314,0.6934,0.642,0.6366,0.3783,459,256,579,268,pooled,Model_A_Full
+0.7356,0.7205,0.2488,0.6534,0.7018,0.6561,0.6547,0.37,475,249,586,252,pooled,Model_B_Full_Imputed
+0.6128,0.558,0.2382,0.6396,0.5222,0.5382,0.5845,0.1733,465,399,436,262,pooled,Demographics_Only_Full
+0.8438,0.8425,0.1728,0.6713,0.8587,0.8053,0.7322,0.6039,488,118,717,239,pooled,RandomForest_Full
+0.5,0.4654,0.4654,0.0,1.0,0.0,0.0,0.0,0,0,835,727,pooled,Dummy_Baseline
+0.7368,0.724,0.2481,0.642,0.7133,0.6565,0.6491,0.4164,407,213,530,227,pooled,Model_A_CompleteCase
+0.7406,0.7234,0.2474,0.6546,0.7295,0.6737,0.664,0.4054,415,201,542,219,pooled,Model_B_CompleteCase
+0.6217,0.555,0.2374,0.6151,0.5599,0.5439,0.5774,0.1703,390,327,416,244,pooled,Demographics_Only_CompleteCase

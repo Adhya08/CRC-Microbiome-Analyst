@@ -10,7 +10,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 05-K:** Model B (Tree ensembles: Random Forest / LightGBM) and comparator evaluation on Kaggle.
+- **Prompt 06-K:** Calibration, Lock & Locked Final Evaluation across Stage A and Stage B on Kaggle.
+
+---
+
+## [0.5.0-dev] - 2026-11-28
+
+### Added (Prompt 05-K: Model B and Controlled Comparison on Kaggle — BUILD & INGEST)
+- Implemented Model B Pipeline `src/crc_analyst/models/model_b.py`: ColumnTransformer combining 2,543 MSP features with audited demographics (`age`, `gender_num`, `bmi`), Demographics-Only baseline, and Random Forest comparator.
+- Implemented data loading extension `load_development_dataset_with_demographics` in `src/crc_analyst/models/data.py`.
+- Implemented training and comparison engine `src/crc_analyst/models/train_model_b.py`.
+- Authored unit test suite `tests/test_model_b.py` (3/3 passed).
+- Built Kaggle runner notebook `kaggle/run_05_model_b.ipynb` and executed on Kaggle CPU container (Kernel Version 9).
+- Remote Kaggle execution completed cleanly: 3/3 in-container unit tests passed in 1.58s (`reports/dev/test_model_b.log`).
+- Verified 100% bit-for-bit determinism across two consecutive runs on Kaggle (`reports/dev/model_b_determinism_proof.json`).
+- Ingested and cryptographically verified 6/6 artifacts in `reports/kaggle_runs/05/outputs_manifest.json`.
+- Completed matched complete-case analysis (N = 1,377): Model A (0.7368) vs Model B (0.7406) vs Demographics-Only (0.6217).
+- Completed full development set evaluation (N = 1,562): Model A (0.7222) vs Model B (0.7356) vs Demographics-Only (0.6128) vs Random Forest (0.8438).
+- Authored formal model selection report `reports/model_selection.md` and formulated Decision `D-018` (recommending Model A as primary deployment model).
+- Full local test suite passing: 38/38 tests clean.
 
 ---
 

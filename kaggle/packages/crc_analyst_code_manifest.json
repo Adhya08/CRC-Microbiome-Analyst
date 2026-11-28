@@ -1,9 +1,9 @@
 {
   "package_type": "code",
-  "created_at_utc": "2026-11-28T14:42:58.943245+00:00",
-  "git_commit": "16630f98dd53cea06b75939e7bc334613b188ec3",
-  "zip_sha256": "c1ed482a8c2589b90b7af16618b5edea4470a8266ebd47d12de2613b60f97704",
-  "file_count": 58,
+  "created_at_utc": "2026-11-28T15:07:32.898429+00:00",
+  "git_commit": "f6e50866442101fb7bfa56fb70fd3adf0adf3247",
+  "zip_sha256": "6d116300daf482b783de14d8f59e945691d15d4b8bbca2b52c0d0d86a9b45e6a",
+  "file_count": 62,
   "files": {
     "src/crc_analyst/config.py": {
       "size_bytes": 985,
@@ -70,16 +70,24 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "src/crc_analyst/models/data.py": {
-      "size_bytes": 4344,
-      "sha256": "48b4f33cba1d8df04dfcc38880be593b9e8dcb780e6a357eca82768e1c2fd37d"
+      "size_bytes": 6649,
+      "sha256": "1508e1c3783ca6bb0cf168729a9f1967cf6dc78281dcd9fa47d0ca2bd1e8bb03"
     },
     "src/crc_analyst/models/model_a.py": {
       "size_bytes": 4378,
       "sha256": "3ba7c51e5e58f5aebeecb1d649ddd0db5087525493315e883da86172b6413059"
     },
+    "src/crc_analyst/models/model_b.py": {
+      "size_bytes": 4167,
+      "sha256": "658a49f6b22918399077d7b50fbe323af335b7df2cb0f186f8e73ecbbd8c0980"
+    },
     "src/crc_analyst/models/train_model_a.py": {
       "size_bytes": 9190,
       "sha256": "5a34b02188a176f6ea946bc4b7b9ae7e6a9e05cdfdbad4d15972aad291da6cf6"
+    },
+    "src/crc_analyst/models/train_model_b.py": {
+      "size_bytes": 12518,
+      "sha256": "2d1e8fb7c1289b5482cf4a71ddeaa2ef6daefb6cb8f29de55721a0defc492614"
     },
     "src/crc_analyst/models/__init__.py": {
       "size_bytes": 0,
@@ -94,8 +102,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "src/crc_analyst/splits/generator.py": {
-      "size_bytes": 7967,
-      "sha256": "47773211117af7ec3dc205a450a9e0a6c9e1d9b0c15557a52843e9e2a3040385"
+      "size_bytes": 8609,
+      "sha256": "f2efccd430437dd13b3d1711138274adc995cb4115da47208e3cec6165bdb343"
     },
     "src/crc_analyst/splits/grouping.py": {
       "size_bytes": 3337,
@@ -149,6 +157,10 @@
       "size_bytes": 13634,
       "sha256": "3f94a14aa34d6b71bb1208da70962777930161daaf2b78acc80189d2c2b0e8ba"
     },
+    "scripts/build_kaggle_notebook_05.py": {
+      "size_bytes": 13816,
+      "sha256": "cd16b3f0335e6a154988af22b41b9c73f7c448d45a0c93b00e7d7bdc0cab0be5"
+    },
     "scripts/check_env.py": {
       "size_bytes": 4396,
       "sha256": "da0080853b0aa4206d726b4f5adddfbe5751dcbc772b6272a5c745f703f3e890"
@@ -158,8 +170,8 @@
       "sha256": "85779dfc05b8fd2be125fb797c77b849321bc15e1015080885b7ae3ba9c53909"
     },
     "scripts/ingest_kaggle_run.py": {
-      "size_bytes": 7253,
-      "sha256": "5a65ffd59eccd1df6011e9c836a68f662cab3ba79cf6fdedee3ab69641b48db5"
+      "size_bytes": 8448,
+      "sha256": "1a7db1b208f9c6e93d528e4b972f3d8d351078dcd738191a30420616f286bc83"
     },
     "scripts/kaggle_monitor.py": {
       "size_bytes": 4107,
@@ -196,6 +208,10 @@
     "tests/test_model_a.py": {
       "size_bytes": 2932,
       "sha256": "9018b932b6af47bc5ed1a5baa00d98926c3761e84e350bdab15e72f6725d8dfe"
+    },
+    "tests/test_model_b.py": {
+      "size_bytes": 2657,
+      "sha256": "2d67bc5486e7926335ec270abdd40715e9d3c40dd4c97dc43f357450a100d92f"
     },
     "tests/test_packaging.py": {
       "size_bytes": 5278,

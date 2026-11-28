@@ -1,0 +1,52 @@
+{
+  "model_name": "Model_B_Demographics",
+  "algorithm": "LogisticRegression_ColumnTransformer",
+  "penalty": "l1",
+  "C": 0.5,
+  "solver": "saga",
+  "seed": 42,
+  "demographic_columns": [
+    "age",
+    "gender_num",
+    "bmi"
+  ],
+  "n_samples_development": 1562,
+  "n_samples_complete_case": 1377,
+  "selection_decision": "Model_B",
+  "selection_reason": "Model B demonstrated robust improvement (Delta AUC: +0.0044) in 3/5 folds.",
+  "complete_case_delta_auc": 0.004420000000000002,
+  "full_delta_auc": 0.014280000000000004,
+  "metrics_full_pooled": {
+    "roc_auc": 0.7356,
+    "average_precision": 0.7205,
+    "brier_score": 0.2488,
+    "sensitivity": 0.6534,
+    "specificity": 0.7018,
+    "precision": 0.6561,
+    "f1": 0.6547,
+    "sensitivity_at_90_spec": 0.37,
+    "true_positives": 475,
+    "false_positives": 249,
+    "true_negatives": 586,
+    "false_negatives": 252,
+    "fold": "pooled",
+    "model": "Model_B_Full_Imputed"
+  },
+  "metrics_complete_case_pooled": {
+    "roc_auc": 0.7406,
+    "average_precision": 0.7234,
+    "brier_score": 0.2474,
+    "sensitivity": 0.6546,
+    "specificity": 0.7295,
+    "precision": 0.6737,
+    "f1": 0.664,
+    "sensitivity_at_90_spec": 0.4054,
+    "true_positives": 415,
+    "false_positives": 201,
+    "true_negatives": 542,
+    "false_negatives": 219,
+    "fold": "pooled",
+    "model": "Model_B_CompleteCase"
+  },
+  "created_at_utc": "2026-11-28T15:20:22.062765+00:00"
+}

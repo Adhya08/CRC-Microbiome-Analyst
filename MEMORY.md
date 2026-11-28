@@ -2,34 +2,33 @@
 
 **Document ID:** MEM-001  
 **Project:** CRC Analyst  
-**Current Phase:** Prompt 04-K (Baseline Model A on Kaggle — COMPLETED & INGESTED)  
-**Status:** PROMPT 04-K COMPLETED (BUILD, RUN, INGEST VERIFIED) / READY FOR PROMPT 05-K (MODEL B)  
+**Current Phase:** Prompt 05-K (Model B & Controlled Comparison on Kaggle — COMPLETED & INGESTED)  
+**Status:** PROMPT 05-K COMPLETED (BUILD, RUN, INGEST VERIFIED) / READY FOR PROMPT 06-K (STAGE A: CALIBRATION & FREEZE)  
 **Last Verified:** 2026-11-28  
 
 ---
 
 ## 1. Current Verified Project State
 
-- **Implementation Status:** Prompt 04-K is **100% COMPLETED** (BUILD, RUN, and INGEST modes verified).
-- **Model A Baseline Established on Kaggle (CPU):**
+- **Implementation Status:** Prompt 05-K is **100% COMPLETED** (BUILD, RUN, and INGEST modes verified).
+- **Controlled Comparison & Model Selection Established on Kaggle (CPU):**
   - Remote Execution Telemetry: Linux-6.18.55+ (Ubuntu 24.04), Python 3.13.18, Scikit-learn 1.6.1, NumPy 2.1.3, Pandas 2.3.3, Pytest 8.4.2.
-  - Overall Pooled 5-Fold Cross-Validation Metrics:
-    - **ROC-AUC:** **0.7222** (vs. Dummy MF: 0.5000, Dummy Strat: 0.4950)
-    - **Average Precision (PR-AUC):** **0.7113** (vs. Dummy MF: 0.4654)
-    - **Brier Score:** **0.2591**
-    - **Sensitivity (Recall at 0.50):** **0.6314** (459 / 727 CRC detected)
-    - **Specificity (at 0.50):** **0.6934** (579 / 835 Healthy correctly identified)
-    - **Precision:** **0.6420**
-    - **F1 Score:** **0.6366**
-    - **Sensitivity at 90% Specificity Operating Point:** **0.3783**
-  - Label Permutation Sanity Test: Collapsed to **0.4756** ROC-AUC, confirming absence of feature leakage and genuine biological signal.
-  - Bit-for-bit Determinism Verified: Two independent Kaggle training runs produced identical ROC-AUC (0.7222) and Brier score (0.2591), recorded in `reports/dev/model_a_determinism_proof.json`.
-  - In-Container Pytest: `test_model_a.py` passed 4/4 tests in 1.41s (`reports/dev/test_model_a.log`).
-  - Serialized Artifacts Landed: `models/dev/model_a_dev.joblib` (52,784 bytes, SHA-256: `33c7506fb35039f8...`), `reports/dev/model_a_cv_metrics.csv`, `reports/dev/model_a_config.json`.
+  - Full Development Set Performance (N = 1,562):
+    - **Model A (Microbiome L1 Logistic):** ROC-AUC = **0.7222**, PR-AUC = 0.7113, Brier = 0.2591, Sens@90Spec = 0.3783
+    - **Model B (Microbiome + Imputed Demographics):** ROC-AUC = **0.7356**, PR-AUC = 0.7205, Brier = 0.2488, Sens@90Spec = 0.3700
+    - **Demographics-Only Baseline (Age, Gender, BMI):** ROC-AUC = **0.6128**, PR-AUC = 0.5580, Brier = 0.2382, Sens@90Spec = 0.1733
+    - **Random Forest (Comparator):** ROC-AUC = **0.8438**, PR-AUC = 0.8425, Brier = 0.1728, Sens@90Spec = 0.6039
+  - Matched Complete-Case Analysis (N = 1,377):
+    - **Model A (Matched):** ROC-AUC = **0.7368**, PR-AUC = 0.7240
+    - **Model B (Matched):** ROC-AUC = **0.7406**, PR-AUC = 0.7234 (Delta ROC-AUC = **+0.0038**)
+    - **Demographics-Only (Matched):** ROC-AUC = **0.6217**
+  - Determinism Verified: Bit-for-bit identical across two independent Kaggle training runs (`reports/kaggle_runs/05/determinism_proof.json`).
+  - In-Container Pytest: `test_model_b.py` passed 3/3 tests in 1.58s (`reports/kaggle_runs/05/test_model_b.log`).
+  - Formal Model Selection Report: `reports/model_selection.md` formulated Decision `D-018` recommending Model A as primary deployment model due to universal stool-only applicability and absence of demographic missingness shortcut risk.
 - **Test Set Protection Intact:**
   - `reports/test_lock.json` remains strictly locked (`locked: true`, 0 unlock entries).
   - Physical test rows remain entirely absent from development training bundles (`crc_analyst_data_dev.zip`).
-- **Full Test Suite Status:** **35/35 unit tests passing** cleanly across local test suites.
+- **Full Test Suite Status:** **38/38 unit tests passing** cleanly across local test suites.
 - **Python Runtime:** Python 3.13.12 active in `.venv` (`C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Scripts\python.exe`).
 - **Core Library Package:** `crc-analyst` installed in editable mode (`pip install -e .` -> version `0.1.0.dev0`).
 

@@ -1,0 +1,312 @@
+[{"stream_name":"stderr","time":8.982718512,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.982770759,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.982778315000001,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.982783001,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.783776998,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.783817223,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.78382328,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.78382829,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":11.342341664,"data":"=== CRC Analyst: Prompt 05-K Model B Execution Starting ===\n"}
+,{"stream_name":"stdout","time":13.921376132,"data":"Captured environment: Python 3.13.18 on Linux-6.18.55+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":14.016201425,"data":"Extracting verified CRC Analyst codebase...\n"}
+,{"stream_name":"stdout","time":14.016255129,"data":"Code unpacked into /kaggle/working/code and sys.path updated.\n"}
+,{"stream_name":"stdout","time":14.122517461,"data":"Locating input dataset...\n"}
+,{"stream_name":"stdout","time":14.319685861,"data":"Feature matrix located: /kaggle/input/datasets/adhyakulshreshtha/crc-microbiome-training-data/analysis_matrix.parquet\n"}
+,{"stream_name":"stdout","time":14.319745439,"data":"Metadata located:       /kaggle/input/datasets/adhyakulshreshtha/crc-microbiome-training-data/sample_metadata.csv\n"}
+,{"stream_name":"stdout","time":14.319752649,"data":"Split manifest located: /kaggle/working/code/reports/split_manifest.csv\n"}
+,{"stream_name":"stdout","time":15.320354427,"data":"Executing Model B Training \u0026 Comparison Run 1...\n"}
+,{"stream_name":"stdout","time":15.320405337,"data":"Loading development dataset with demographics...\n"}
+,{"stream_name":"stdout","time":16.138485147,"data":"Total development samples: 1562 (2543 MSPs, 3 demographics)\n"}
+,{"stream_name":"stdout","time":16.138531971,"data":"\n"}
+,{"stream_name":"stdout","time":16.138538024,"data":"--- Running Experiment 1: Matched Complete-Case Analysis ---\n"}
+,{"stream_name":"stdout","time":16.138542847,"data":"Complete-case samples: 1377 / 1562 (88.2%)\n"}
+,{"stream_name":"stdout","time":16.138547437,"data":"Evaluating Model A (Microbiome Only) on Complete Cases...\n"}
+,{"stream_name":"stderr","time":48.674010199,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":48.674043928,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":48.674050647,"data":"\n"}
+,{"stream_name":"stderr","time":48.674056466,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":48.674062666,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.232117968,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":81.232153739,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":81.232184498,"data":"\n"}
+,{"stream_name":"stderr","time":81.232189793,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":81.232195196,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":113.610003544,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":113.610043744,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":113.610050467,"data":"\n"}
+,{"stream_name":"stderr","time":113.610056045,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":113.61006243,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":145.517971469,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":145.518016529,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":145.518023655,"data":"\n"}
+,{"stream_name":"stderr","time":145.518029006,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":145.518035382,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":178.708567051,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":178.708606871,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":178.708614301,"data":"\n"}
+,{"stream_name":"stderr","time":178.70861897,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":178.708625358,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":178.765221635,"data":"Evaluating Model B (Microbiome + Demographics) on Complete Cases...\n"}
+,{"stream_name":"stderr","time":211.539478131,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":211.539517591,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":211.539524019,"data":"\n"}
+,{"stream_name":"stderr","time":211.539529624,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":211.539536087,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":245.418757684,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":245.418792403,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":245.418798793,"data":"\n"}
+,{"stream_name":"stderr","time":245.418804123,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":245.418810913,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":277.855481462,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":277.855535506,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":277.855540401,"data":"\n"}
+,{"stream_name":"stderr","time":277.85554367,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":277.855547216,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":310.976035629,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":310.976070602,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":310.976077177,"data":"\n"}
+,{"stream_name":"stderr","time":310.976083027,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":310.976089478,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":343.214796466,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":343.214830908,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":343.214837733,"data":"\n"}
+,{"stream_name":"stderr","time":343.21484361,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":343.214850143,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":343.281628938,"data":"Evaluating Demographics-Only on Complete Cases...\n"}
+,{"stream_name":"stdout","time":343.281668089,"data":"\n"}
+,{"stream_name":"stdout","time":343.281674129,"data":"--- Running Experiment 2: Full Development Set Analysis (1,562 samples) ---\n"}
+,{"stream_name":"stdout","time":343.281680311,"data":"Evaluating Model A (Microbiome Only) Full...\n"}
+,{"stream_name":"stderr","time":379.449819778,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":379.449859147,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":379.449866139,"data":"\n"}
+,{"stream_name":"stderr","time":379.449871577,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":379.449875973,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":415.684959395,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":415.684998967,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":415.685006455,"data":"\n"}
+,{"stream_name":"stderr","time":415.685012003,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":415.68501807,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":451.56763253,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":451.567674512,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":451.567680406,"data":"\n"}
+,{"stream_name":"stderr","time":451.567685207,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":451.5676901,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":487.520877936,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":487.521025388,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":487.521033883,"data":"\n"}
+,{"stream_name":"stderr","time":487.521039875,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":487.521044951,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":523.730192535,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":523.730236238,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":523.730242813,"data":"\n"}
+,{"stream_name":"stderr","time":523.730248528,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":523.730254928,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":523.797430605,"data":"Evaluating Model B (Microbiome + Imputed Demographics) Full...\n"}
+,{"stream_name":"stderr","time":560.090632774,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":560.090670345,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":560.090677245,"data":"\n"}
+,{"stream_name":"stderr","time":560.090682741,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":560.090689012,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":596.551828693,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":596.551864523,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":596.551871495,"data":"\n"}
+,{"stream_name":"stderr","time":596.551876707,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":596.551880916,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":632.731104551,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":632.731139211,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":632.731146163,"data":"\n"}
+,{"stream_name":"stderr","time":632.731152011,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":632.731158477,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":668.912628081,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":668.912717798,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":668.912729925,"data":"\n"}
+,{"stream_name":"stderr","time":668.91273581,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":668.912741606,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":705.043446532,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":705.043484152,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":705.043491369,"data":"\n"}
+,{"stream_name":"stderr","time":705.043497648,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":705.043504298,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":705.108658137,"data":"Evaluating Demographics-Only Full...\n"}
+,{"stream_name":"stdout","time":705.108714638,"data":"Evaluating Random Forest Comparator Full...\n"}
+,{"stream_name":"stdout","time":710.747498323,"data":"\n"}
+,{"stream_name":"stdout","time":710.74753936,"data":"Model comparison metrics saved to /kaggle/working/outputs/05/reports/dev/model_comparison.csv\n"}
+,{"stream_name":"stdout","time":710.747547588,"data":"\n"}
+,{"stream_name":"stdout","time":710.747553395,"data":"--- Model Selection Analysis ---\n"}
+,{"stream_name":"stdout","time":710.747559808,"data":"Complete-Case: B better in 3/5 folds. Mean Delta AUC: +0.0044 (Std: 0.0079)\n"}
+,{"stream_name":"stdout","time":710.747564039,"data":"Full Set:      B better in 5/5 folds. Mean Delta AUC: +0.0143 (Std: 0.0075)\n"}
+,{"stream_name":"stdout","time":710.747567908,"data":"Demographics-Only Full ROC-AUC: 0.6128\n"}
+,{"stream_name":"stdout","time":710.747571508,"data":"Random Forest Full ROC-AUC:    0.8438\n"}
+,{"stream_name":"stdout","time":710.74757511,"data":"Selection Decision: Model_B\n"}
+,{"stream_name":"stdout","time":710.747578776,"data":"Reason: Model B demonstrated robust improvement (Delta AUC: +0.0044) in 3/5 folds.\n"}
+,{"stream_name":"stdout","time":710.747582669,"data":"\n"}
+,{"stream_name":"stdout","time":710.747586199,"data":"Fitting full Model B pipeline on all development data...\n"}
+,{"stream_name":"stderr","time":756.280546448,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":756.280583601,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":756.280590333,"data":"\n"}
+,{"stream_name":"stderr","time":756.280595841,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":756.280602193,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":756.294340683,"data":"Saved Model B artifact to /kaggle/working/code/models/dev/model_b_dev.joblib\n"}
+,{"stream_name":"stdout","time":756.29438946,"data":"\n"}
+,{"stream_name":"stdout","time":756.294395067,"data":"Executing Model B Training Run 2 (Determinism Verification)...\n"}
+,{"stream_name":"stdout","time":756.29441226,"data":"Loading development dataset with demographics...\n"}
+,{"stream_name":"stdout","time":756.600625741,"data":"Total development samples: 1562 (2543 MSPs, 3 demographics)\n"}
+,{"stream_name":"stdout","time":756.600681593,"data":"\n"}
+,{"stream_name":"stdout","time":756.600687263,"data":"--- Running Experiment 1: Matched Complete-Case Analysis ---\n"}
+,{"stream_name":"stdout","time":756.6007137,"data":"Complete-case samples: 1377 / 1562 (88.2%)\n"}
+,{"stream_name":"stdout","time":756.600720538,"data":"Evaluating Model A (Microbiome Only) on Complete Cases...\n"}
+,{"stream_name":"stderr","time":789.057669005,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":789.057738469,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":789.057746049,"data":"\n"}
+,{"stream_name":"stderr","time":789.057751545,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":789.057758153,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":821.900190979,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":821.900226174,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":821.900232697,"data":"\n"}
+,{"stream_name":"stderr","time":821.900238438,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":821.900244251,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":854.238632932,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":854.23867084,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":854.238678052,"data":"\n"}
+,{"stream_name":"stderr","time":854.238683661,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":854.238689604,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":886.558318761,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":886.558352935,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":886.558357865,"data":"\n"}
+,{"stream_name":"stderr","time":886.558363333,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":886.558369698,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":919.027780243,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":919.027817231,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":919.027823974,"data":"\n"}
+,{"stream_name":"stderr","time":919.0278299,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":919.027849028,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":919.081766531,"data":"Evaluating Model B (Microbiome + Demographics) on Complete Cases...\n"}
+,{"stream_name":"stderr","time":951.775306832,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":951.775343934,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":951.775351399,"data":"\n"}
+,{"stream_name":"stderr","time":951.7753570899999,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":951.775363929,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":985.537503261,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":985.537545424,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":985.537552714,"data":"\n"}
+,{"stream_name":"stderr","time":985.537558821,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":985.537563843,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1018.251866105,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1018.251904934,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1018.251912555,"data":"\n"}
+,{"stream_name":"stderr","time":1018.251918505,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1018.25192484,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1050.691374166,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1050.691411819,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1050.691417349,"data":"\n"}
+,{"stream_name":"stderr","time":1050.691421432,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1050.691425644,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1083.279572203,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1083.279611269,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1083.279618933,"data":"\n"}
+,{"stream_name":"stderr","time":1083.279624884,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1083.279631673,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1083.344233148,"data":"Evaluating Demographics-Only on Complete Cases...\n"}
+,{"stream_name":"stdout","time":1083.344277194,"data":"\n"}
+,{"stream_name":"stdout","time":1083.344283318,"data":"--- Running Experiment 2: Full Development Set Analysis (1,562 samples) ---\n"}
+,{"stream_name":"stdout","time":1083.344287637,"data":"Evaluating Model A (Microbiome Only) Full...\n"}
+,{"stream_name":"stderr","time":1120.200845524,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1120.200890215,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1120.200896644,"data":"\n"}
+,{"stream_name":"stderr","time":1120.200902422,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1120.200908852,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1156.964688996,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1156.964772085,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1156.964779293,"data":"\n"}
+,{"stream_name":"stderr","time":1156.964785059,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1156.964791344,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1193.429370504,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1193.429407815,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1193.429414222,"data":"\n"}
+,{"stream_name":"stderr","time":1193.429419979,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1193.429426421,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1230.076117866,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1230.076156468,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1230.076162968,"data":"\n"}
+,{"stream_name":"stderr","time":1230.07616866,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1230.076175045,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1266.793636387,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1266.793677836,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1266.793684304,"data":"\n"}
+,{"stream_name":"stderr","time":1266.793715849,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1266.793722799,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1266.858938179,"data":"Evaluating Model B (Microbiome + Imputed Demographics) Full...\n"}
+,{"stream_name":"stderr","time":1303.187234925,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1303.187270005,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1303.187277212,"data":"\n"}
+,{"stream_name":"stderr","time":1303.187293044,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1303.187298849,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1340.159792684,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1340.159861232,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1340.159869512,"data":"\n"}
+,{"stream_name":"stderr","time":1340.159875037,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1340.159881454,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1376.803191958,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1376.803272762,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1376.803278999,"data":"\n"}
+,{"stream_name":"stderr","time":1376.803282956,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1376.803287052,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1413.802787505,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1413.802823436,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1413.80282927,"data":"\n"}
+,{"stream_name":"stderr","time":1413.802834695,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1413.802840882,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1450.712633722,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1450.712669421,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1450.712676289,"data":"\n"}
+,{"stream_name":"stderr","time":1450.712681877,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1450.712687824,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1450.781878049,"data":"Evaluating Demographics-Only Full...\n"}
+,{"stream_name":"stdout","time":1450.78191806,"data":"Evaluating Random Forest Comparator Full...\n"}
+,{"stream_name":"stdout","time":1456.338903207,"data":"\n"}
+,{"stream_name":"stdout","time":1456.338940885,"data":"Model comparison metrics saved to /kaggle/working/outputs/05/run2_tmp/model_comparison.csv\n"}
+,{"stream_name":"stdout","time":1456.338948115,"data":"\n"}
+,{"stream_name":"stdout","time":1456.338953564,"data":"--- Model Selection Analysis ---\n"}
+,{"stream_name":"stdout","time":1456.338959177,"data":"Complete-Case: B better in 3/5 folds. Mean Delta AUC: +0.0044 (Std: 0.0079)\n"}
+,{"stream_name":"stdout","time":1456.338964958,"data":"Full Set:      B better in 5/5 folds. Mean Delta AUC: +0.0143 (Std: 0.0075)\n"}
+,{"stream_name":"stdout","time":1456.338970944,"data":"Demographics-Only Full ROC-AUC: 0.6128\n"}
+,{"stream_name":"stdout","time":1456.339063087,"data":"Random Forest Full ROC-AUC:    0.8438\n"}
+,{"stream_name":"stdout","time":1456.339069722,"data":"Selection Decision: Model_B\n"}
+,{"stream_name":"stdout","time":1456.339074504,"data":"Reason: Model B demonstrated robust improvement (Delta AUC: +0.0044) in 3/5 folds.\n"}
+,{"stream_name":"stdout","time":1456.3390795,"data":"\n"}
+,{"stream_name":"stdout","time":1456.339083934,"data":"Fitting full Model B pipeline on all development data...\n"}
+,{"stream_name":"stdout","time":1501.739152958,"data":"Saved Model B artifact to /kaggle/working/code/models/dev/model_b_dev.joblib\n"}
+,{"stream_name":"stdout","time":1501.73919015,"data":"SUCCESS: Determinism verified! Metrics and decisions are bit-for-bit identical across runs.\n"}
+,{"stream_name":"stderr","time":1501.740384227,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1501.740408717,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":1501.740415192,"data":"\n"}
+,{"stream_name":"stderr","time":1501.740420507,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/linear_model/_sag.py:348: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge\n"}
+,{"stream_name":"stderr","time":1501.740426457,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1501.930802716,"data":"Executing Model B unit tests via Pytest on Kaggle...\n"}
+,{"stream_name":"stdout","time":1506.250333554,"data":"============================= test session starts ==============================\n"}
+,{"stream_name":"stdout","time":1506.250373344,"data":"platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3\n"}
+,{"stream_name":"stdout","time":1506.250380744,"data":"cachedir: .pytest_cache\n"}
+,{"stream_name":"stdout","time":1506.250386582,"data":"rootdir: /kaggle/working/code\n"}
+,{"stream_name":"stdout","time":1506.250392946,"data":"configfile: pyproject.toml\n"}
+,{"stream_name":"stdout","time":1506.250397029,"data":"plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0\n"}
+,{"stream_name":"stdout","time":1506.250401092,"data":"collecting ... collected 3 items\n"}
+,{"stream_name":"stdout","time":1506.250404764,"data":"\n"}
+,{"stream_name":"stdout","time":1506.250408315,"data":"tests/test_model_b.py::test_model_b_pipeline_structure PASSED            [ 33%]\n"}
+,{"stream_name":"stdout","time":1506.250412407,"data":"tests/test_model_b.py::test_demographics_only_pipeline PASSED            [ 66%]\n"}
+,{"stream_name":"stdout","time":1506.250416267,"data":"tests/test_model_b.py::test_random_forest_pipeline PASSED                [100%]\n"}
+,{"stream_name":"stdout","time":1506.250419967,"data":"\n"}
+,{"stream_name":"stdout","time":1506.250423409,"data":"============================== 3 passed in 1.58s ===============================\n"}
+,{"stream_name":"stdout","time":1506.250427174,"data":"\n"}
+,{"stream_name":"stdout","time":1506.25043074,"data":"All Model B unit tests passed cleanly on Kaggle!\n"}
+,{"stream_name":"stdout","time":1506.293724612,"data":"=== PROMPT 05-K EXECUTION COMPLETE ===\n"}
+,{"stream_name":"stdout","time":1506.293756795,"data":"Zip Archive: /kaggle/working/05_outputs.zip (50476 bytes)\n"}
+,{"stream_name":"stdout","time":1506.293763714,"data":"Files packaged: 6\n"}
+,{"stream_name":"stderr","time":1509.875655779,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1509.875719419,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1510.063294021,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1510.063324284,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1510.977944508,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1511.095398133,"data":"[NbConvertApp] Writing 169761 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1514.53476111,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1515.271727191,"data":"[NbConvertApp] Writing 466580 bytes to __results__.html\n"}
+]

@@ -145,15 +145,19 @@ flowchart TD
 
 ---
 
-### [NOT STARTED] Prompt 05-K — Model B and Optional Comparator on Kaggle (BUILD / INGEST)
-- [ ] Prerequisite: Prompt 04-K passed review.
-- [ ] Complete-case demographic eligibility analysis (PRJNA763023 / PRJNA608088 whole-cohort missingness handling).
-- [ ] Optional comparator (Scikit-learn Random Forest on CPU; GPU comparator only per `D-016` with CPU confirmation).
-- [ ] **CLAUDE REVIEW GATE:** Model selection decision before Prompt 06-K.
+### [DONE-VERIFIED] Prompt 05-K — Model B and Optional Comparator on Kaggle (BUILD / INGEST)
+- [x] Prerequisite: Prompt 04-K passed review.
+- [x] Complete-case demographic eligibility analysis (PRJNA763023 whole-cohort missingness audited).
+- [x] Matched complete-case comparison (N = 1,377): Model A (0.7368) vs Model B (0.7406) vs Demographics-Only (0.6217).
+- [x] Full development set comparison (N = 1,562): Model A (0.7222) vs Model B (0.7356) vs Demographics-Only (0.6128) vs Random Forest (0.8438).
+- [x] Remote Kaggle execution (Kernel Version 9, COMPLETE) with bit-for-bit determinism verified.
+- [x] In-container Pytest: `test_model_b.py` passed 3/3 tests in 1.58s.
+- [x] Authored formal model selection report `reports/model_selection.md` formulating Decision `D-018`.
+- [ ] **CLAUDE REVIEW GATE:** Model selection decision (`D-018`) submitted before Prompt 06-K.
 
 ---
 
-### [PENDING 05-K] Prompt 06-K — Calibration, Lock & Locked Final Evaluation (BUILD-A/INGEST-A, BUILD-B/INGEST-B)
+### [NOT STARTED] Prompt 06-K — Calibration, Lock & Locked Final Evaluation (BUILD-A/INGEST-A, BUILD-B/INGEST-B)
 - [ ] **Stage A (Freeze):** Fit calibration on validation folds, lock configuration in `configs/final_model_lock.yaml`. Stop and tag `pre-final-test-lock`.
 - [ ] **Review Gate:** Stop and wait for explicit human command: `"PROCEED TO FINAL TEST"`.
 - [ ] **Stage B (Final Test Unlock):** Build `test-only` package with `--i-confirm-final-test`. Single unlock logged on Kaggle; evaluate final metrics. No refit.

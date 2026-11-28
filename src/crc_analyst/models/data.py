@@ -98,3 +98,58 @@ def load_development_dataset(
     folds = pd.Series(dev_manifest["cv_fold"].values, index=dev_samples, name="cv_fold", dtype=int)
     
     return X, y, groups, folds
+
+
+def load_development_dataset_with_demographics(
+    manifest_path: Path | str | None = None,
+    features_path: Path | str | None = None,
+    metadata_path: Path | str | None = None,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, pd.Series, pd.DataFrame]:
+    """Load development MSP features and audited demographic variables.
+    
+    Returns:
+        X_msp: pd.DataFrame (samples x MSP features, float32)
+        X_demo: pd.DataFrame (samples x ['age', 'gender_num', 'bmi'], float32)
+        y: pd.Series (binary target)
+        groups: pd.Series (group_id)
+        folds: pd.Series (cv_fold)
+        meta_df: pd.DataFrame (sample_id, study_accession, country, class_label)
+    """
+    X_msp, y, groups, folds = load_development_dataset(manifest_path, features_path)
+    dev_samples = list(X_msp.index)
+    
+    meta_p = Path(metadata_path) if metadata_path else REPO_ROOT / "data" / "processed" / "sample_metadata.csv"
+    if not meta_p.exists():
+        raise FileNotFoundError(f"Metadata file not found at {meta_p}")
+        
+    meta = pd.read_csv(meta_p)
+    meta_sample_col = "sample_id" if "sample_id" in meta.columns else "sample"
+    meta = meta.set_index(meta_sample_col)
+    
+    # Reindex to dev_samples strictly
+    dev_meta = meta.loc[dev_samples].copy()
+    
+    # Extract audited demographics: age, gender, bmi
+    age = pd.to_numeric(dev_meta["age"], errors="coerce").astype(np.float32)
+    bmi = pd.to_numeric(dev_meta["bmi"], errors="coerce").astype(np.float32)
+    
+    # Encode gender: male -> 1.0, female -> 0.0, else NaN
+    gender_raw = dev_meta["gender"].astype(str).str.lower().str.strip()
+    gender_num = pd.Series(np.nan, index=dev_samples, dtype=np.float32)
+    gender_num[gender_raw == "male"] = 1.0
+    gender_num[gender_raw == "female"] = 0.0
+    
+    X_demo = pd.DataFrame(
+        {"age": age, "gender_num": gender_num, "bmi": bmi},
+        index=dev_samples,
+    )
+    
+    meta_df = pd.DataFrame({
+        "sample_id": dev_samples,
+        "study_accession": dev_meta["study_accession"].values,
+        "country": dev_meta["country"].values,
+        "class_label": dev_meta["study_condition"].values if "study_condition" in dev_meta else dev_meta.get("class", ""),
+    }, index=dev_samples)
+    
+    return X_msp, X_demo, y, groups, folds, meta_df
+

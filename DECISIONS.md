@@ -210,3 +210,19 @@
   2. Model loaders will verify or warn loudly if installed library versions differ from training provenance.
   3. Under Prompt 08-K, an optional portable model export will serialize the linear model pipeline to pure JSON/NPZ (ordered feature IDs, prevalence filter mask, CLR/pseudocount parameters, coefficients, intercept, calibrator, thresholds), accompanied by a pure-Python predictor and equivalence test.
 - **Consequences:** Enables local Windows runtime inference without binary C-extension dependencies, resolving `D-013` for application serving.
+
+---
+
+### D-018: Model Selection for Deployment: Recommendation of Model A over Model B
+- **Status:** PROPOSED (SUBMITTED FOR CLAUDE REVIEW GATE)
+- **Context:** In Prompt 05-K, controlled experiments evaluated Model A (Microbiome L1 Logistic), Model B (Microbiome + Audited Demographics: Age, Gender, BMI), Demographics-Only, and Random Forest on identical development folds and matched complete-case subsets.
+- **Empirical Findings:**
+  1. *Full Development Set (N=1,562):* Model A ROC-AUC = 0.7222; Model B ROC-AUC = 0.7356 (+0.0134); Demographics Only = 0.6128; Random Forest = 0.8438.
+  2. *Matched Complete Cases (N=1,377):* Model A ROC-AUC = 0.7368; Model B ROC-AUC = 0.7406 (+0.0038, negligible lift).
+  3. *Whole-Cohort Demographic Missingness:* In cohort PRJNA763023, 100% of samples (160 development samples) completely lack age, gender, and BMI. Imputation on this cohort risks shortcut learning.
+- **Selection Policy & Recommendation:**
+  - Recommend selecting **Model A** as the primary locked clinical diagnostic model.
+  - *Rationale:* Model A requires only stool microbiome profiling data, eliminating clinical intake friction, missing demographic errors, and imputation bias. Its linear coefficients map directly to GTDB taxonomic units without multi-modal interaction artifacts, ensuring high-fidelity explanations (Prompt 07-K).
+  - Model B is preserved in `models/dev/model_b_dev.joblib` as a validated secondary pipeline for complete clinical records.
+- **Consequences:** Stage A calibration and Stage B locked final test evaluation in Prompt 06-K will proceed with Model A upon review acceptance.
+

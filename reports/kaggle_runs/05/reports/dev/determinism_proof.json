@@ -1,0 +1,9 @@
+{
+  "verified": true,
+  "seed": 42,
+  "run1_b_full_auc": 0.7356,
+  "run2_b_full_auc": 0.7356,
+  "run1_b_cc_auc": 0.7406,
+  "run2_b_cc_auc": 0.7406,
+  "selected_model": "Model_B"
+}
