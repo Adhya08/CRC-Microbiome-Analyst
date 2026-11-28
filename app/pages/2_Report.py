@@ -20,9 +20,9 @@ else:
     rep_gen = st.session_state.get("report_gen", ReportGenerator())
     report = st.session_state.get("current_report") or rep_gen.generate_report(sess)
 
-    # Render download buttons at the top
-    html_data = rep_gen.generate_printable_html(sess, report)
-    md_data = rep_gen.generate_markdown(sess, report)
+    # Render download buttons at the top (omitting questions and bottom disclaimer from report view)
+    html_data = rep_gen.generate_printable_html(sess, report, include_questions=False, include_disclaimer=False)
+    md_data = rep_gen.generate_markdown(sess, report, include_questions=False, include_disclaimer=False)
 
     dcol1, dcol2, dcol3 = st.columns([1, 1, 2])
     with dcol1:

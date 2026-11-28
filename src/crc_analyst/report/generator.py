@@ -52,7 +52,13 @@ class ReportGenerator:
             screening_disclaimer=RESEARCH_DISCLAIMER,
         )
 
-    def generate_markdown(self, session: AssessmentSession, report: Optional[ConsolidatedReport] = None) -> str:
+    def generate_markdown(
+        self,
+        session: AssessmentSession,
+        report: Optional[ConsolidatedReport] = None,
+        include_questions: bool = True,
+        include_disclaimer: bool = True,
+    ) -> str:
         """Render report as formatted GitHub-style Markdown."""
         rep = report or self.generate_report(session)
         lines = []
@@ -115,18 +121,27 @@ class ReportGenerator:
             lines.append("*Symptom evaluation was not performed for this session.*")
         lines.append("")
 
-        # Suggested Questions
-        lines.append("## 4. Suggested Questions for Your Physician")
-        for i, q in enumerate(rep.suggested_questions, 1):
-            lines.append(f"{i}. {q}")
-        lines.append("")
+        # Suggested Questions (optional)
+        if include_questions and rep.suggested_questions:
+            lines.append("## 4. Suggested Questions for Your Physician")
+            for i, q in enumerate(rep.suggested_questions, 1):
+                lines.append(f"{i}. {q}")
+            lines.append("")
 
-        lines.append("---")
-        lines.append(f"*{RESEARCH_DISCLAIMER}*")
+        # Bottom Disclaimer (optional)
+        if include_disclaimer:
+            lines.append("---")
+            lines.append(f"*{RESEARCH_DISCLAIMER}*")
 
         return "\n".join(lines)
 
-    def generate_printable_html(self, session: AssessmentSession, report: Optional[ConsolidatedReport] = None) -> str:
+    def generate_printable_html(
+        self,
+        session: AssessmentSession,
+        report: Optional[ConsolidatedReport] = None,
+        include_questions: bool = True,
+        include_disclaimer: bool = True,
+    ) -> str:
         """Render standalone, print-optimized HTML report with clinical styling."""
         rep = report or self.generate_report(session)
 
@@ -308,19 +323,26 @@ class ReportGenerator:
         else:
             html_content += "<p><em>Symptom intake was not completed in this session.</em></p>"
 
-        html_content += """
+        if include_questions and rep.suggested_questions:
+            html_content += """
   <h2>4. Suggested Questions for Your Doctor</h2>
   <ol>
 """
-        for q in rep.suggested_questions:
-            html_content += f"    <li>{html.escape(q)}</li>\n"
+            for q in rep.suggested_questions:
+                html_content += f"    <li>{html.escape(q)}</li>\n"
 
-        html_content += f"""
+            html_content += """
   </ol>
-  
+"""
+
+        if include_disclaimer:
+            html_content += f"""
   <div style="margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 12px; color: #64748B; text-align: center;">
     {html.escape(RESEARCH_DISCLAIMER)}
   </div>
+"""
+
+        html_content += """
 </div>
 </body>
 </html>

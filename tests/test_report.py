@@ -78,3 +78,13 @@ def test_report_generation_markdown_and_html(report_generator, sample_csv):
     assert "<!DOCTYPE html>" in html_out
     assert RESEARCH_DISCLAIMER in html_out
     assert "@media print" in html_out
+
+    # Test report generation with questions and bottom disclaimer omitted (per user preference on report tab)
+    md_omitted = report_generator.generate_markdown(session, report, include_questions=False, include_disclaimer=False)
+    assert "Suggested Questions for Your Physician" not in md_omitted
+    assert not md_omitted.strip().endswith(f"*{RESEARCH_DISCLAIMER}*")
+    assert "Integrated Clinical Synthesis" in md_omitted
+
+    html_omitted = report_generator.generate_printable_html(session, report, include_questions=False, include_disclaimer=False)
+    assert "Suggested Questions for Your Doctor" not in html_omitted
+    assert "margin-top: 36px; padding-top: 16px" not in html_omitted
