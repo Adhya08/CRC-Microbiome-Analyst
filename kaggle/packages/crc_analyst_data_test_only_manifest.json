@@ -1,0 +1,23 @@
+{
+  "package_type": "test-only",
+  "intended_use": "Prompt 06 Stage B Final Evaluation ONLY",
+  "test_sample_count": 391,
+  "created_at_utc": "2026-11-28T16:42:27.818885+00:00",
+  "git_commit": "81133c80bd049d752641ba5fb9c7fb51b237551c",
+  "zip_sha256": "46e783171cc9505d04f263cfe8ae1a32a39914fbf91abef450c41425ca00afe5",
+  "file_count": 3,
+  "files": {
+    "test_analysis_matrix.parquet": {
+      "size_bytes": 1849974,
+      "sha256": "54d95f0df1f7fe057bd753c17be0329bfbc2552bd9e5d57765f993788f45eeec"
+    },
+    "test_sample_metadata.csv": {
+      "size_bytes": 100848,
+      "sha256": "ec683b264a9b7d4c50da74fddc4702a405a324519fae67801c23d7e478958aa0"
+    },
+    "split_manifest.csv": {
+      "size_bytes": 128020,
+      "sha256": "32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469"
+    }
+  }
+}

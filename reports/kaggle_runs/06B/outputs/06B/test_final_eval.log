@@ -1,0 +1,41 @@
+EXIT CODE: 0
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working/code
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 2 items
+
+code/tests/test_final_eval.py::test_lock_file_consistency PASSED         [ 50%]
+code/tests/test_final_eval.py::test_final_eval_mockable_run PASSED       [100%]
+
+=============================== warnings summary ===============================
+tests/test_final_eval.py::test_final_eval_mockable_run
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+tests/test_final_eval.py::test_final_eval_mockable_run
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_final_eval.py::test_final_eval_mockable_run
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 14 warnings in 8.46s ========================

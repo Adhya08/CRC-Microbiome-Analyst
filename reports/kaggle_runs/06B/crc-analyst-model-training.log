@@ -1,0 +1,100 @@
+[{"stream_name":"stderr","time":7.388530312,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.388574442,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.469360348,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.469391402,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.469396371,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.469400168,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.132138591,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.132173033,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.132177709,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.132181646,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.550406402,"data":"=== CRC Analyst: Prompt 06-K Stage B Execution Starting ===\n"}
+,{"stream_name":"stdout","time":13.164727549,"data":"Captured environment: Python 3.13.18 on Linux-6.18.55+-x86_64-with-glibc2.39\n"}
+,{"stream_name":"stdout","time":13.249716164,"data":"Extracted code package to /kaggle/working/code\n"}
+,{"stream_name":"stdout","time":13.329992042,"data":"Extracted locked model artifacts to /kaggle/working/artifacts\n"}
+,{"stream_name":"stdout","time":13.330023407,"data":"  Artifact: final_model_lock.yaml (1392 bytes)\n"}
+,{"stream_name":"stdout","time":13.330033756,"data":"  Artifact: final_model_pipeline.joblib (238688 bytes)\n"}
+,{"stream_name":"stdout","time":13.887407722,"data":"=== Starting Prompt 06 Stage B Locked Final Test Evaluation ===\n"}
+,{"stream_name":"stdout","time":13.88744176,"data":"Reading lock configuration: /kaggle/working/artifacts/final_model_lock.yaml\n"}
+,{"stream_name":"stdout","time":13.887446496,"data":"Loaded frozen model pipeline: /kaggle/working/artifacts/final_model_pipeline.joblib (238688 bytes)\n"}
+,{"stream_name":"stdout","time":13.887450559,"data":"Model SHA-256: 6017f244f5df045cf260c5e7444bc258a931d68b15928a31b6cd74c8f37f0ef3\n"}
+,{"stream_name":"stdout","time":13.887455067,"data":"Executing authorized test partition unlock...\n"}
+,{"stream_name":"stdout","time":13.887457653,"data":"Test partition unlocked at: 2026-11-28T17:01:47.457109+00:00\n"}
+,{"stream_name":"stdout","time":13.887460106,"data":"Total unlock events logged: 1\n"}
+,{"stream_name":"stdout","time":13.887462502,"data":"Loading test partition data from: /kaggle/input/crc-microbiome-training-data\n"}
+,{"stream_name":"stdout","time":13.887464916,"data":"Test matrix path: /kaggle/input/datasets/adhyakulshreshtha/crc-microbiome-training-data/analysis_matrix.parquet\n"}
+,{"stream_name":"stdout","time":13.887467426,"data":"Test metadata path: /kaggle/input/datasets/adhyakulshreshtha/crc-microbiome-training-data/sample_metadata.csv\n"}
+,{"stream_name":"stdout","time":14.644564045,"data":"Verified test sample count: 391 (Expected: 391)\n"}
+,{"stream_name":"stdout","time":14.644617992,"data":"Total MSP feature columns in test matrix: 2543 (Expected: 2543)\n"}
+,{"stream_name":"stdout","time":14.644623371,"data":"Test Class Balance: CRC=170 (43.5%), Control=221 (56.5%)\n"}
+,{"stream_name":"stdout","time":14.644627215,"data":"Pipeline loaded successfully. Generating test predictions...\n"}
+,{"stream_name":"stdout","time":14.644630708,"data":"\n"}
+,{"stream_name":"stdout","time":14.644634715,"data":"--- TEST PERFORMANCE RESULTS ---\n"}
+,{"stream_name":"stdout","time":14.644637385,"data":"ROC-AUC:                0.6935\n"}
+,{"stream_name":"stdout","time":14.64463965,"data":"Average Precision (AP): 0.6330\n"}
+,{"stream_name":"stdout","time":14.644641891,"data":"Trapezoidal PR-AUC:     0.6284\n"}
+,{"stream_name":"stdout","time":14.644644124,"data":"Brier Score:            0.2193\n"}
+,{"stream_name":"stdout","time":14.644646474,"data":"Expected Calib Error:   0.1584\n"}
+,{"stream_name":"stdout","time":14.644669965,"data":"Decision Threshold:     0.475\n"}
+,{"stream_name":"stdout","time":14.644673677,"data":"Sensitivity:            0.5647 (96/170)\n"}
+,{"stream_name":"stdout","time":14.64467706,"data":"Specificity:            0.7738 (171/221)\n"}
+,{"stream_name":"stdout","time":14.644680523,"data":"Precision:              0.6575\n"}
+,{"stream_name":"stdout","time":14.644683743,"data":"F1 Score:               0.6076\n"}
+,{"stream_name":"stdout","time":14.644686958,"data":"Sens @ 90% Spec:        0.3118\n"}
+,{"stream_name":"stdout","time":14.644690579,"data":"Inconclusive Rate:      25.06% (98/391)\n"}
+,{"stream_name":"stdout","time":14.644694026,"data":"Answered Accuracy:      0.7065\n"}
+,{"stream_name":"stdout","time":14.644697631,"data":"\n"}
+,{"stream_name":"stdout","time":14.644700968,"data":"Computing 1,000 stratified bootstrap confidence intervals...\n"}
+,{"stream_name":"stdout","time":19.862718234,"data":"ROC-AUC 95% CI: [0.6353, 0.7446]\n"}
+,{"stream_name":"stdout","time":19.862754283,"data":"AP 95% CI:      [0.5742, 0.7063]\n"}
+,{"stream_name":"stdout","time":19.862758836,"data":"\n"}
+,{"stream_name":"stdout","time":19.86276257,"data":"Computing Cohort-Level Performance...\n"}
+,{"stream_name":"stdout","time":19.862766353,"data":"Cohort PRJDB4176: N=110 (CRC=44, Ctrl=66) -\u003e AUC=0.7032 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862770797,"data":"Cohort PRJEB10878: N=24 (CRC=14, Ctrl=10) -\u003e AUC=0.8786 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862774802,"data":"Cohort PRJEB12449: N=21 (CRC=9, Ctrl=12) -\u003e AUC=0.4074 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862778527,"data":"Cohort PRJEB27928: N=16 (CRC=6, Ctrl=10) -\u003e AUC=0.75 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862782333,"data":"Cohort PRJEB6070: N=30 (CRC=16, Ctrl=14) -\u003e AUC=0.5312 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862786571,"data":"Cohort PRJEB7774: N=19 (CRC=5, Ctrl=14) -\u003e AUC=0.8714 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862789572,"data":"Cohort PRJNA389927: N=6 (CRC=3, Ctrl=3) -\u003e AUC=0.4444 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862792107,"data":"Cohort PRJNA397112: N=15 (CRC=0, Ctrl=15) -\u003e AUC=None (Single-class cohort (100% Control): ROC-AUC undefined due to zero positive cases. Specificity reported.)\n"}
+,{"stream_name":"stdout","time":19.862794635,"data":"Cohort PRJNA429097: N=37 (CRC=19, Ctrl=18) -\u003e AUC=0.8947 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862807206,"data":"Cohort PRJNA447983: N=22 (CRC=11, Ctrl=11) -\u003e AUC=0.6281 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862810041,"data":"Cohort PRJNA531273: N=2 (CRC=2, Ctrl=0) -\u003e AUC=None (Single-class cohort (100% CRC): ROC-AUC undefined due to zero negative controls. Sensitivity reported.)\n"}
+,{"stream_name":"stdout","time":19.862812614,"data":"Cohort PRJNA608088: N=3 (CRC=1, Ctrl=2) -\u003e AUC=1.0 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862815087,"data":"Cohort PRJNA731589: N=30 (CRC=14, Ctrl=16) -\u003e AUC=0.6786 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862817635,"data":"Cohort PRJNA763023: N=38 (CRC=19, Ctrl=19) -\u003e AUC=0.7535 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862820042,"data":"Cohort PRJNA961076: N=18 (CRC=7, Ctrl=11) -\u003e AUC=0.5195 (Biclass cohort: full discriminative metrics evaluated.)\n"}
+,{"stream_name":"stdout","time":19.862822487,"data":"\n"}
+,{"stream_name":"stdout","time":19.862824694,"data":"Generating publication figures...\n"}
+,{"stream_name":"stdout","time":21.021212806,"data":"Exported de-identified test predictions: /kaggle/working/outputs/06B/reports/final_predictions_deidentified.csv\n"}
+,{"stream_name":"stdout","time":21.021246263,"data":"Final evaluation report landed: /kaggle/working/outputs/06B/reports/final_evaluation_report.md\n"}
+,{"stream_name":"stdout","time":21.021251927,"data":"=== Prompt 06 Stage B Evaluation Successfully Completed ===\n"}
+,{"stream_name":"stdout","time":21.021256713,"data":"Final Evaluation Finished Successfully!\n"}
+,{"stream_name":"stdout","time":21.021261355,"data":"ROC-AUC: 0.6935\n"}
+,{"stream_name":"stdout","time":21.021266345,"data":"Average Precision: 0.633\n"}
+,{"stream_name":"stdout","time":21.021269805,"data":"Brier Score: 0.2193\n"}
+,{"stream_name":"stdout","time":21.02127282,"data":"Sensitivity: 0.5647\n"}
+,{"stream_name":"stdout","time":21.021275761,"data":"Specificity: 0.7738\n"}
+,{"stream_name":"stdout","time":21.200680151,"data":"Running in-container test suite on test evaluation logic...\n"}
+,{"stream_name":"stdout","time":32.16939299,"data":"Test exit code: 0\n"}
+,{"stream_name":"stdout","time":32.16942838,"data":"rn.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'\n"}
+,{"stream_name":"stdout","time":32.169434799,"data":"    parser.resetCache()\n"}
+,{"stream_name":"stdout","time":32.169439661,"data":"\n"}
+,{"stream_name":"stdout","time":32.169444729,"data":"tests/test_final_eval.py::test_final_eval_mockable_run\n"}
+,{"stream_name":"stdout","time":32.169449946,"data":"  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'\n"}
+,{"stream_name":"stdout","time":32.169455649,"data":"    ParserElement.enablePackrat()\n"}
+,{"stream_name":"stdout","time":32.169460606,"data":"\n"}
+,{"stream_name":"stdout","time":32.169465252,"data":"-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n"}
+,{"stream_name":"stdout","time":32.169470334,"data":"======================== 2 passed, 14 warnings in 8.46s ========================\n"}
+,{"stream_name":"stdout","time":32.169475411,"data":"\n"}
+,{"stream_name":"stdout","time":32.194635821,"data":"Generated manifest with 13 files in /kaggle/working/outputs/06B\n"}
+,{"stream_name":"stdout","time":32.194691777,"data":"Cleanup complete. Execution successful.\n"}
+,{"stream_name":"stderr","time":35.124818088,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":35.124851731,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":35.283137827,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":35.283161582,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":35.994194309,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":36.08255271,"data":"[NbConvertApp] Writing 400761 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":38.637151007,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":39.172705121,"data":"[NbConvertApp] Writing 690064 bytes to __results__.html\n"}
+]

@@ -1,0 +1,56 @@
+{
+  "outputs": {
+    "figures/calibration_curve.png": {
+      "size_bytes": 170690,
+      "sha256": "56905f4227521b34ba3b3f4cb13c1011d7cc864d921f9c890daa180bc060c5f3"
+    },
+    "figures/confusion_matrix.png": {
+      "size_bytes": 84277,
+      "sha256": "51fa827d3cccb84b663c248c7cc2b12d345b790d1ecd6d53023b9b4a1dc3da1d"
+    },
+    "figures/pr_curve.png": {
+      "size_bytes": 141786,
+      "sha256": "1c8e2f99a6b0bc4791cc7f83dd336f6556e7e67bf37685117a706da4be802b1c"
+    },
+    "figures/roc_curve.png": {
+      "size_bytes": 189126,
+      "sha256": "a236ac65d1d6b6d73e271a6b83931a8179288050b90b5857634bcae731f4655c"
+    },
+    "kaggle_env.json": {
+      "size_bytes": 418,
+      "sha256": "de93c012958a19bb4db2099ad56c40a95b8089385acf21d61c04252f8c8a943a"
+    },
+    "models/final/artifact_manifest.json": {
+      "size_bytes": 574,
+      "sha256": "5384469beb2ca3d56ab5f600657d32b72b8b31c4f11dc95301c5467cfd79e3eb"
+    },
+    "models/final/feature_schema.json": {
+      "size_bytes": 41448,
+      "sha256": "ad9e68ef332b5134fcae5748b024bc769c8936a15b117f6ab9aba5247175b747"
+    },
+    "models/final/final_model_pipeline.joblib": {
+      "size_bytes": 238944,
+      "sha256": "efa558cce78fc647dcf3d5ab9c24c0d40c2a2a1c531e2f2cd19f5f316094d3d5"
+    },
+    "reports/final_evaluation_report.md": {
+      "size_bytes": 4989,
+      "sha256": "e82b6d65900657b114bccdc0f12a13736b5578ae1e3182634d2c8e22dc5b85de"
+    },
+    "reports/final_metrics.json": {
+      "size_bytes": 6257,
+      "sha256": "ce2f4dba10c5f0ac4c1ddd68f24180b879c83d5eba4f1269bde60817f8ece888"
+    },
+    "reports/final_predictions_deidentified.csv": {
+      "size_bytes": 16759,
+      "sha256": "0fcce6675dd25c40759724477ba6ee07e7ebdacd2e7843368ca6f2191591e0b4"
+    },
+    "reports/test_lock.json": {
+      "size_bytes": 392,
+      "sha256": "ca8458d3b57f0dde00543c15ca0ea5c4037f6404debdec1052c4451f2652213e"
+    },
+    "test_final_eval.log": {
+      "size_bytes": 2322,
+      "sha256": "f3af92620ea876aa359c71b65341b4fadb5646aaafeff5b7f32055163600f412"
+    }
+  }
+}

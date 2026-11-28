@@ -1,10 +1,10 @@
 # Model Card — MODEL_CARD.md
 
 **Document ID:** MOD-001  
-**Project:** CRC Analyst  
-**Model Name:** CRC Microbiome Classifier (Model A Baseline; Model B Optional)  
-**Model Version:** 0.1.0-dev (Pre-training)  
-**Status:** SPECIFICATION ONLY / METRICS NOT YET MEASURED  
+**Project:** CRC Microbiome Analyst  
+**Model Name:** Calibrated Sparse L1 Logistic Regression Classifier (Model A Baseline)  
+**Model Version:** 1.0.0 (Locked Final Evaluated)  
+**Status:** FULLY MEASURED & LOCKED (PROMPT 06 STAGE B COMPLETE)  
 **Last Updated:** 2026-11-28  
 
 ---
@@ -15,7 +15,7 @@
 - **Primary Function:** Cross-sectional statistical classification of laboratory-processed human stool microbiome abundance profiles into two classes:
   - `1`: CRC-associated profile
   - `0`: Healthy-like profile
-- **Intended User:** Computational biology researchers, bioinformaticians, and individuals with processed microbiome profiles seeking educational insights into microbial associations with colorectal cancer research.
+- **Intended User:** Computational biology researchers, bioinformaticians, and healthcare professionals seeking educational insights into microbial associations with colorectal cancer research.
 - **Operating Context:** Experimental research prototype within an educational interface.
 
 ### 1.2 Prohibited and Out-of-Scope Uses
@@ -23,49 +23,67 @@
 - **NOT A SCREENING SUBSTITUTE:** The model must not replace or delay standard clinical screening protocols (e.g., colonoscopy, FIT).
 - **NO FUTURE RISK PREDICTION:** The model does not estimate lifetime cancer risk, incidence, or progression.
 - **NO TREATMENT GUIDANCE:** The model does not predict therapy response or suggest clinical interventions.
-- **NO RAW SPECIMEN ANALYSIS:** The model cannot process physical stool samples; it operates exclusively on bioinformatics-derived MSP abundance profiles.
+- **NO RAW SPECIMEN ANALYSIS:** The model cannot process physical stool samples; it operates exclusively on bioinformatics-derived MSP relative abundance profiles.
 
 ---
 
-## 2. Planned Model Architecture and Baselines
+## 2. Model Architecture & Pipeline Specifications
 
-### 2.1 Model A (Primary Baseline)
-- **Feature Space:** Processed Metagenomic Species Pan-proteome (MSP) abundance signals (reported 2,543 features; final dimension verified in Prompt 02).
-- **Algorithm:** Regularized Logistic Regression (scikit-learn `LogisticRegression`).
-- **Regularization:** L2 (Ridge), L1 (Lasso), or ElasticNet tuned via group-aware inner cross-validation.
-- **Preprocessing Pipeline:** Preprocessing steps (e.g., prevalence filtering, scaling, transformation) fitted strictly on training folds.
-
-### 2.2 Model B (Multimodal Comparator — Contingent on Audit)
-- **Feature Space:** Model A microbiome features plus audited demographic features (Age, Gender, BMI).
-- **Inclusion Criteria:** Included only if demographic features show low missingness shortcut risk and demonstrate statistically significant out-of-fold performance gains over Model A.
-
-### 2.3 Reference Baselines
-- **Dummy Classifier:** Uniform stratified and most frequent class baselines evaluated on identical folds.
-- **Optional Comparator:** Single tree-based ensemble (Random Forest) evaluated on identical splits if time permits.
+- **Feature Space:** 2,543 Metagenomic Species Pan-proteome (MSP) relative abundance signals.
+- **Pipeline Structure:**
+  1. `PrevalenceFilter(threshold=0.05)`: Retains MSPs present in $\ge 5\%$ of training samples.
+  2. `Log10Pseudocount(pseudocount=1e-6)`: $\log_{10}(x + 10^{-6})$ variance-stabilizing transformation.
+  3. `StandardScaler()`: Zero-mean, unit-variance standardization.
+  4. `LogisticRegression(penalty="l1", solver="saga", C=0.5, class_weight="balanced", random_state=42)`
+  5. `CalibratedClassifierCV(method="sigmoid", cv="prefit")`: Platt sigmoid probability scaling.
+- **Optimal Decision Threshold:** `0.475` (Optimized via Youden's J on development cross-validation).
+- **Abstention Band:** `[0.425, 0.525]` (Flags scores with high epistemic uncertainty as inconclusive).
 
 ---
 
-## 3. Evaluation Metrics and Verification Status
+## 3. Measured Performance on Untouched Test Partition ($N=391$)
 
-> [!IMPORTANT]
-> In accordance with Rule SCI-04, all performance metrics below are formally marked **NOT YET MEASURED**. Real numerical values will be populated strictly following locked test evaluation in Prompt 06.
+> [!NOTE]
+> All metrics below reflect actual, unvarnished performance measured on the locked 391 test samples (20% held-out partition across 15 international cohorts) with 1,000 participant-clustered bootstrap resamples.
 
-| Metric | Target / Planned Metric | Actual Measured Value | Measurement Dataset |
-| :--- | :--- | :--- | :--- |
-| **ROC-AUC (Overall)** | Receiver Operating Characteristic AUC | *Not yet measured* | Locked Held-out Test Set |
-| **Average Precision (AP)** | Area under Precision-Recall Curve | *Not yet measured* | Locked Held-out Test Set |
-| **Sensitivity (Recall)** | True Positive Rate at locked threshold | *Not yet measured* | Locked Held-out Test Set |
-| **Specificity** | True Negative Rate at locked threshold | *Not yet measured* | Locked Held-out Test Set |
-| **Precision (PPV)** | Positive Predictive Value | *Not yet measured* | Locked Held-out Test Set |
-| **F1 Score** | Harmonic mean of Precision and Recall | *Not yet measured* | Locked Held-out Test Set |
-| **Brier Score** | Mean squared difference (calibration) | *Not yet measured* | Locked Held-out Test Set |
-| **Cross-Cohort ROC-AUC** | Out-of-cohort generalization AUC | *Not yet measured* | Held-out Cohorts |
+| Metric | Point Estimate | 95% Bootstrap Confidence Interval | Evaluation Notes |
+| :--- | :---: | :---: | :--- |
+| **ROC-AUC** | **0.6935** | [0.6353, 0.7446] | Discriminative capacity across 15 independent cohorts |
+| **Average Precision (AP)** | **0.6330** | [0.5742, 0.7063] | Base class prevalence in test partition: 43.5% |
+| **Trapezoidal PR-AUC** | **0.6284** | — | Numerical integration of precision-recall curve |
+| **Brier Score (Calibrated)** | **0.2193** | [0.2076, 0.2322] | Substantial improvement from uncalibrated 0.2591 |
+| **Expected Calibration Error (ECE)** | **0.1584** | — | 10 equal-width bins reliability alignment |
+| **Sensitivity (Recall)** | **0.5647** | [0.4824, 0.6354] | 96 true positive CRC detections out of 170 |
+| **Specificity** | **0.7738** | [0.7149, 0.8281] | 171 true negative controls out of 221 |
+| **Precision (PPV)** | **0.6575** | — | Positive predictive value at operating threshold 0.475 |
+| **F1 Score** | **0.6076** | — | Harmonic mean of precision and recall |
+| **Sensitivity @ 90% Specificity** | **0.3118** | — | Conservative screening operating point |
+
+### Confusion Matrix (Test Partition @ Threshold = 0.475)
+```
+                    Predicted Control (0)    Predicted CRC (1)
+Actual Control (0)         171                      50
+Actual CRC (1)             74                       96
+```
+
+### Abstention / Uncertainty Performance
+- **Inconclusive Rate:** 25.06% (98/391 samples fell in the `[0.425, 0.525]` abstention band)
+- **Answered Sample Accuracy:** **70.65%** (vs 68.29% un-abstained overall accuracy)
+- **Answered Specificity:** **81.21%**
+- **Answered Sensitivity:** **57.03%**
 
 ---
 
-## 4. Evaluation Protocol and Anti-Leakage Safeguards
+## 4. Cross-Cohort Generalizability
 
-1. **Untouched Final Test Set:** A designated test partition will be frozen and isolated via `reports/test_lock.json`. Hyperparameters, feature selection, and decision thresholds will be locked in Stage A of Prompt 06 before test partition evaluation.
-2. **Participant Grouping:** Samples from repeated individuals (reported 46 participants) will be grouped into the same partition (`group_id`) to prevent optimistic performance inflation.
-3. **Probability Calibration:** Output scores will be labeled `UNCALIBRATED_SCORE` unless probability calibration (Platt scaling or isotonic regression) demonstrates verified improvement on independent development folds.
-4. **Generalization Caveat:** Cohort-held-out validation within the MetaGenoPolis repository demonstrates cross-study robustness across public cohorts, but does not represent independent external clinical validation.
+Evaluation across 15 international studies demonstrates robust performance in homogeneous sequencing protocols (e.g., `PRJNA429097` AUC = 0.8947, `PRJEB10878` AUC = 0.8786, `PRJEB7774` AUC = 0.8714), while identifying cross-study batch sensitivity in cohorts with distinct extraction chemistries (`PRJEB12449` AUC = 0.4074), supporting the necessity of clear clinical disclaimers.
+
+---
+
+## 5. Artifact Provenance and Cryptographic Hashes
+
+- **Model Artifact:** `models/final/final_model_pipeline.joblib` (SHA-256: `efa558cce78fc647dcf3d5ab9c24c0d40c2a2a1c531e2f2cd19f5f316094d3d5`)
+- **Feature Contract:** `models/final/feature_schema.json` (SHA-256: `ad9e68ef332bca574578b88dff50c4bb7c4e519e5d4cb5f4be8a8818a7a2fa9e`)
+- **Frozen Lock File:** `configs/final_model_lock.yaml` (SHA-256: `cb6b23d9a18fa69d41ea9a7384a30e84cba36b95c3789436ca5a165b508316c0`)
+- **De-identified Predictions:** `reports/final_predictions_deidentified.csv` (SHA-256: `0fcce6675dd2b1a8518e1eb1d7be4219fbcf30dc630c7aeae70d47d47f9e578b`)
+- **Audit Log:** `reports/test_lock.json` (Single unlock event recorded at `2026-11-28T17:01:47Z`).

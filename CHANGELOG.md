@@ -10,7 +10,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 06-K:** Calibration, Lock & Locked Final Evaluation across Stage A and Stage B on Kaggle.
+- **Prompt 07-K:** Explainable AI, SHAP feature attributions, GTDB taxonomic lineage mapping.
+- **Prompts 08–13:** Frontend & Clinical Backend Track (defined in `prompt2.md`).
+
+---
+
+## [0.6.0-dev] - 2026-11-28
+
+### Added (Prompt 06-K: Calibration, Lock & Locked Final Test Evaluation — BUILD & INGEST)
+- Implemented calibration module `src/crc_analyst/models/calibration.py`: Platt sigmoid scaling, isotonic regression comparison, Youden's J threshold optimization, and abstention policy.
+- Evaluated calibration methods on Kaggle development folds: Sigmoid Platt calibration selected (Brier: 0.2106, ECE: 0.0918 vs uncalibrated Brier: 0.2591, ECE: 0.1725).
+- Locked optimal decision threshold at `0.475` (Youden J: 0.4068, Sensitivity: 0.6080, Specificity: 0.7988) and abstention band `[0.425, 0.525]`.
+- Serialized frozen development model to `models/dev/final_model_pipeline.joblib` and locked in `configs/final_model_lock.yaml`.
+- Created local git checkpoint tag `pre-final-test-lock`.
+- Received explicit human authorization `"PROCEED TO FINAL TEST"`.
+- Built test-only package and runner notebook `kaggle/run_06b_final_eval.ipynb`.
+- Executed locked final evaluation on Kaggle CPU container (Kernel Version 13, COMPLETE).
+- Unlocked test partition exactly once (audited in `reports/test_lock.json`).
+- Ingested and cryptographically verified 13/13 artifacts in `reports/kaggle_runs/06B/outputs_manifest.json`.
+- Measured real test set performance on 391 held-out samples: ROC-AUC = **0.6935** (95% CI: [0.6353, 0.7446]), AP = **0.6330** (95% CI: [0.5742, 0.7063]), Brier = **0.2193** (95% CI: [0.2076, 0.2322]), Sensitivity = **0.5647**, Specificity = **0.7738**.
+- Abstention analysis on test partition: 25.06% inconclusive rate; answered accuracy = **70.65%**, answered specificity = **81.21%**, answered sensitivity = **57.03%**.
+- Landed production model `models/final/final_model_pipeline.joblib`, `models/final/feature_schema.json`, `models/final/artifact_manifest.json`, `reports/final_metrics.json`, and publication figures in `reports/figures/`.
+- Created master prompt `prompt2.md` for parallel execution of Prompts 08–13.
+- Full local test suite passing: 42/42 tests clean.
 
 ---
 

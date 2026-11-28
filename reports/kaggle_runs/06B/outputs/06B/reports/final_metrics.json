@@ -1,0 +1,232 @@
+{
+  "evaluation_timestamp_utc": "2026-11-28T17:01:54.765173+00:00",
+  "n_test_samples": 391,
+  "n_crc": 170,
+  "n_control": 221,
+  "locked_decision_threshold": 0.475,
+  "abstention_band": [
+    0.425,
+    0.525
+  ],
+  "metrics": {
+    "roc_auc": 0.6935,
+    "average_precision": 0.633,
+    "trapezoidal_pr_auc": 0.6284,
+    "brier_score": 0.2193,
+    "expected_calibration_error": 0.1584,
+    "sensitivity": 0.5647,
+    "specificity": 0.7738,
+    "precision": 0.6575,
+    "f1_score": 0.6076,
+    "sensitivity_at_90_specificity": 0.3118,
+    "confusion_matrix": [
+      [
+        171,
+        50
+      ],
+      [
+        74,
+        96
+      ]
+    ],
+    "inconclusive_rate": 0.2506,
+    "answered_accuracy": 0.7065,
+    "answered_sensitivity": 0.5703,
+    "answered_specificity": 0.8121
+  },
+  "bootstrap_95ci": {
+    "roc_auc": {
+      "mean": 0.6925142134681926,
+      "ci_lower": 0.635264838967261,
+      "ci_upper": 0.7445867713601277
+    },
+    "average_precision": {
+      "mean": 0.6382711931284215,
+      "ci_lower": 0.5741900297504215,
+      "ci_upper": 0.7062692746676774
+    },
+    "sensitivity": {
+      "mean": 0.5632941176470588,
+      "ci_lower": 0.4823529411764706,
+      "ci_upper": 0.6354411764705881
+    },
+    "specificity": {
+      "mean": 0.7724886877828055,
+      "ci_lower": 0.7149321266968326,
+      "ci_upper": 0.8280542986425339
+    },
+    "brier_score": {
+      "mean": 0.2194418727508816,
+      "ci_lower": 0.20757261604551894,
+      "ci_upper": 0.23215893488133724
+    }
+  },
+  "cohort_performance": {
+    "PRJDB4176": {
+      "n_total": 110,
+      "n_crc": 44,
+      "n_control": 66,
+      "roc_auc": 0.7032,
+      "average_precision": 0.5765,
+      "sensitivity": 0.6591,
+      "specificity": 0.7273,
+      "accuracy": 0.7,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJEB10878": {
+      "n_total": 24,
+      "n_crc": 14,
+      "n_control": 10,
+      "roc_auc": 0.8786,
+      "average_precision": 0.9137,
+      "sensitivity": 0.7143,
+      "specificity": 0.9,
+      "accuracy": 0.7917,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJEB12449": {
+      "n_total": 21,
+      "n_crc": 9,
+      "n_control": 12,
+      "roc_auc": 0.4074,
+      "average_precision": 0.5308,
+      "sensitivity": 0.3333,
+      "specificity": 0.5833,
+      "accuracy": 0.4762,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJEB27928": {
+      "n_total": 16,
+      "n_crc": 6,
+      "n_control": 10,
+      "roc_auc": 0.75,
+      "average_precision": 0.7028,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.625,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJEB6070": {
+      "n_total": 30,
+      "n_crc": 16,
+      "n_control": 14,
+      "roc_auc": 0.5312,
+      "average_precision": 0.6572,
+      "sensitivity": 0.4375,
+      "specificity": 0.6429,
+      "accuracy": 0.5333,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJEB7774": {
+      "n_total": 19,
+      "n_crc": 5,
+      "n_control": 14,
+      "roc_auc": 0.8714,
+      "average_precision": 0.6278,
+      "sensitivity": 0.8,
+      "specificity": 0.7857,
+      "accuracy": 0.7895,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA389927": {
+      "n_total": 6,
+      "n_crc": 3,
+      "n_control": 3,
+      "roc_auc": 0.4444,
+      "average_precision": 0.5333,
+      "sensitivity": 0.3333,
+      "specificity": 0.6667,
+      "accuracy": 0.5,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA397112": {
+      "n_total": 15,
+      "n_crc": 0,
+      "n_control": 15,
+      "roc_auc": null,
+      "specificity": 0.8667,
+      "accuracy": 0.8667,
+      "note": "Single-class cohort (100% Control): ROC-AUC undefined due to zero positive cases. Specificity reported."
+    },
+    "PRJNA429097": {
+      "n_total": 37,
+      "n_crc": 19,
+      "n_control": 18,
+      "roc_auc": 0.8947,
+      "average_precision": 0.927,
+      "sensitivity": 0.7368,
+      "specificity": 1.0,
+      "accuracy": 0.8649,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA447983": {
+      "n_total": 22,
+      "n_crc": 11,
+      "n_control": 11,
+      "roc_auc": 0.6281,
+      "average_precision": 0.6246,
+      "sensitivity": 0.1818,
+      "specificity": 0.7273,
+      "accuracy": 0.4545,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA531273": {
+      "n_total": 2,
+      "n_crc": 2,
+      "n_control": 0,
+      "roc_auc": null,
+      "sensitivity": 1.0,
+      "accuracy": 1.0,
+      "note": "Single-class cohort (100% CRC): ROC-AUC undefined due to zero negative controls. Sensitivity reported."
+    },
+    "PRJNA608088": {
+      "n_total": 3,
+      "n_crc": 1,
+      "n_control": 2,
+      "roc_auc": 1.0,
+      "average_precision": 1.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "accuracy": 0.6667,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA731589": {
+      "n_total": 30,
+      "n_crc": 14,
+      "n_control": 16,
+      "roc_auc": 0.6786,
+      "average_precision": 0.7364,
+      "sensitivity": 0.5,
+      "specificity": 0.8125,
+      "accuracy": 0.6667,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA763023": {
+      "n_total": 38,
+      "n_crc": 19,
+      "n_control": 19,
+      "roc_auc": 0.7535,
+      "average_precision": 0.7818,
+      "sensitivity": 0.7368,
+      "specificity": 0.7368,
+      "accuracy": 0.7368,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    },
+    "PRJNA961076": {
+      "n_total": 18,
+      "n_crc": 7,
+      "n_control": 11,
+      "roc_auc": 0.5195,
+      "average_precision": 0.4279,
+      "sensitivity": 0.4286,
+      "specificity": 0.6364,
+      "accuracy": 0.5556,
+      "note": "Biclass cohort: full discriminative metrics evaluated."
+    }
+  },
+  "lock_verification": {
+    "model_sha256": "6017f244f5df045cf260c5e7444bc258a931d68b15928a31b6cd74c8f37f0ef3",
+    "lock_sha256": "7a163d597fe1f81fc8130ba7df691c04f6baaf1696a50542f122da15f48cf162",
+    "total_unlock_events": 1
+  }
+}

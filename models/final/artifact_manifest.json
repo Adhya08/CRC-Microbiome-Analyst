@@ -1,0 +1,16 @@
+{
+  "artifacts": {
+    "final_model_pipeline.joblib": {
+      "path": "models/final/final_model_pipeline.joblib",
+      "size_bytes": 238944,
+      "sha256": "efa558cce78fc647dcf3d5ab9c24c0d40c2a2a1c531e2f2cd19f5f316094d3d5",
+      "purpose": "Final frozen production model and feature contract"
+    },
+    "feature_schema.json": {
+      "path": "models/final/feature_schema.json",
+      "size_bytes": 41448,
+      "sha256": "ad9e68ef332b5134fcae5748b024bc769c8936a15b117f6ab9aba5247175b747",
+      "purpose": "Final frozen production model and feature contract"
+    }
+  }
+}

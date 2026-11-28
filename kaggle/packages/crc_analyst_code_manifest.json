@@ -1,9 +1,9 @@
 {
   "package_type": "code",
-  "created_at_utc": "2026-11-28T15:39:30.449330+00:00",
-  "git_commit": "cde14f5d9a0cad4925445c47186efc3b87011921",
-  "zip_sha256": "523eecfb3a23e02d556d0c7e34e874326291e38e4dc76a76dfb0764a6ac22f29",
-  "file_count": 65,
+  "created_at_utc": "2026-11-28T17:01:20.328150+00:00",
+  "git_commit": "81133c80bd049d752641ba5fb9c7fb51b237551c",
+  "zip_sha256": "dd4f642fd2625b894e3f6a6268a8cc66e807ebe51b2f42ea4ff92e21561eadc9",
+  "file_count": 69,
   "files": {
     "src/crc_analyst/config.py": {
       "size_bytes": 985,
@@ -77,6 +77,10 @@
       "size_bytes": 6649,
       "sha256": "1508e1c3783ca6bb0cf168729a9f1967cf6dc78281dcd9fa47d0ca2bd1e8bb03"
     },
+    "src/crc_analyst/models/eval_final_test.py": {
+      "size_bytes": 28027,
+      "sha256": "1be49b4a03a72b4f5a1e5e1a7540e7d6b8747ca1314166cc7e071694446b99f7"
+    },
     "src/crc_analyst/models/model_a.py": {
       "size_bytes": 4378,
       "sha256": "3ba7c51e5e58f5aebeecb1d649ddd0db5087525493315e883da86172b6413059"
@@ -149,6 +153,10 @@
       "size_bytes": 2300,
       "sha256": "1a3e82d1c664a101b5e80f62aecbad42e155a6c208ab7c7e7d060afeb36d5edd"
     },
+    "configs/final_model_lock.yaml": {
+      "size_bytes": 1392,
+      "sha256": "7a163d597fe1f81fc8130ba7df691c04f6baaf1696a50542f122da15f48cf162"
+    },
     "configs/paths.yaml": {
       "size_bytes": 1516,
       "sha256": "7212dfb8b61fa2d0281abc3cac6cc90502d26c03daed4b0227f045bc30f6b634"
@@ -168,6 +176,10 @@
     "scripts/build_kaggle_notebook_06a.py": {
       "size_bytes": 13783,
       "sha256": "b8fb8cf01c3e8183f8d9d3b7e697b7fce9a8ac4ff8b7e900209aaa04e7980c50"
+    },
+    "scripts/build_kaggle_notebook_06b.py": {
+      "size_bytes": 11009,
+      "sha256": "0e0c1261903d80554301ea3037793c46627365502b4f95270e7a707ffd5fafe3"
     },
     "scripts/check_env.py": {
       "size_bytes": 4396,
@@ -217,6 +229,10 @@
       "size_bytes": 3250,
       "sha256": "69ecc819aa77e76150f612f479db5f586f87689e6470e541845b4dff45e9ad5b"
     },
+    "tests/test_final_eval.py": {
+      "size_bytes": 3303,
+      "sha256": "cf940f0dd5f4a26fd48dfb61eed6ec43a66a5e083e53e74b925ea827ebd41370"
+    },
     "tests/test_model_a.py": {
       "size_bytes": 2932,
       "sha256": "9018b932b6af47bc5ed1a5baa00d98926c3761e84e350bdab15e72f6725d8dfe"
@@ -226,8 +242,8 @@
       "sha256": "2d67bc5486e7926335ec270abdd40715e9d3c40dd4c97dc43f357450a100d92f"
     },
     "tests/test_packaging.py": {
-      "size_bytes": 5278,
-      "sha256": "c3ddbcde151fb1cf46fc6d0c5fac85ea88e560c47fb82e06733fa4b84825bcb4"
+      "size_bytes": 5388,
+      "sha256": "41d41f18e98745288caf5bf414d82c4426a067565accc35a80fa5ab9ca1556ca"
     },
     "tests/test_report_consistency.py": {
       "size_bytes": 5121,

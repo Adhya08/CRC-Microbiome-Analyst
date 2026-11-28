@@ -2,35 +2,44 @@
 
 **Document ID:** MEM-001  
 **Project:** CRC Analyst  
-**Current Phase:** Prompt 05-K (Model B & Controlled Comparison on Kaggle — COMPLETED & INGESTED)  
-**Status:** PROMPT 05-K COMPLETED (BUILD, RUN, INGEST VERIFIED) / READY FOR PROMPT 06-K (STAGE A: CALIBRATION & FREEZE)  
+**Current Phase:** Prompt 06-K Stage B (Locked Final Test Partition Evaluation — COMPLETED & VERIFIED)  
+**Status:** PROMPT 06-K COMPLETED / READY FOR PROMPT 07-K (EXPLAINABLE AI & EVIDENCE)  
 **Last Verified:** 2026-11-28  
 
 ---
 
 ## 1. Current Verified Project State
 
-- **Implementation Status:** Prompt 05-K is **100% COMPLETED** (BUILD, RUN, and INGEST modes verified).
-- **Controlled Comparison & Model Selection Established on Kaggle (CPU):**
-  - Remote Execution Telemetry: Linux-6.18.55+ (Ubuntu 24.04), Python 3.13.18, Scikit-learn 1.6.1, NumPy 2.1.3, Pandas 2.3.3, Pytest 8.4.2.
-  - Full Development Set Performance (N = 1,562):
-    - **Model A (Microbiome L1 Logistic):** ROC-AUC = **0.7222**, PR-AUC = 0.7113, Brier = 0.2591, Sens@90Spec = 0.3783
-    - **Model B (Microbiome + Imputed Demographics):** ROC-AUC = **0.7356**, PR-AUC = 0.7205, Brier = 0.2488, Sens@90Spec = 0.3700
-    - **Demographics-Only Baseline (Age, Gender, BMI):** ROC-AUC = **0.6128**, PR-AUC = 0.5580, Brier = 0.2382, Sens@90Spec = 0.1733
-    - **Random Forest (Comparator):** ROC-AUC = **0.8438**, PR-AUC = 0.8425, Brier = 0.1728, Sens@90Spec = 0.6039
-  - Matched Complete-Case Analysis (N = 1,377):
-    - **Model A (Matched):** ROC-AUC = **0.7368**, PR-AUC = 0.7240
-    - **Model B (Matched):** ROC-AUC = **0.7406**, PR-AUC = 0.7234 (Delta ROC-AUC = **+0.0038**)
-    - **Demographics-Only (Matched):** ROC-AUC = **0.6217**
-  - Determinism Verified: Bit-for-bit identical across two independent Kaggle training runs (`reports/kaggle_runs/05/determinism_proof.json`).
-  - In-Container Pytest: `test_model_b.py` passed 3/3 tests in 1.58s (`reports/kaggle_runs/05/test_model_b.log`).
-  - Formal Model Selection Report: `reports/model_selection.md` formulated Decision `D-018` recommending Model A as primary deployment model due to universal stool-only applicability and absence of demographic missingness shortcut risk.
-- **Test Set Protection Intact:**
-  - `reports/test_lock.json` remains strictly locked (`locked: true`, 0 unlock entries).
-  - Physical test rows remain entirely absent from development training bundles (`crc_analyst_data_dev.zip`).
-- **Full Test Suite Status:** **38/38 unit tests passing** cleanly across local test suites.
-- **Python Runtime:** Python 3.13.12 active in `.venv` (`C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Scripts\python.exe`).
-- **Core Library Package:** `crc-analyst` installed in editable mode (`pip install -e .` -> version `0.1.0.dev0`).
+- **Implementation Status:** Prompt 06-K is **100% COMPLETED** (Stage A Freeze & Stage B Final Test Unlock executed on Kaggle).
+- **Stage A (Freeze & Calibration) Established:**
+  - Sigmoid (Platt) calibration selected: Brier score reduced from **0.2591** to **0.2106**; ECE reduced to **0.0918**.
+  - Optimal decision threshold locked at **0.475** (maximizes Youden J: **0.4068**; Sens: 0.6080, Spec: 0.7988).
+  - Abstention band locked at `[0.425, 0.525]` (Inconclusive rate: 31.6%, Answered accuracy: 75.0%).
+  - Final model pipeline frozen in `models/dev/final_model_pipeline.joblib` and `configs/final_model_lock.yaml`.
+  - Tagged `pre-final-test-lock`.
+- **Stage B (Final Test Evaluation) Measured on Untouched Test Partition ($N=391$):**
+  - Remote Execution Telemetry: Linux-6.18.55+, Python 3.13.18, Kaggle CPU Container (Version 13).
+  - Single authorized unlock event recorded in `reports/test_lock.json`.
+  - **Measured Test Metrics (Locked Threshold = 0.475):**
+    - **ROC-AUC:** **0.6935** (95% CI: [0.6353, 0.7446])
+    - **Average Precision (AP):** **0.6330** (95% CI: [0.5742, 0.7063]) vs baseline 43.5%
+    - **Trapezoidal PR-AUC:** **0.6284**
+    - **Calibrated Brier Score:** **0.2193** (95% CI: [0.2076, 0.2322])
+    - **Expected Calibration Error (ECE):** **0.1584**
+    - **Sensitivity:** **0.5647** (96 / 170 true CRC positives)
+    - **Specificity:** **0.7738** (171 / 221 true controls)
+    - **Precision:** **0.6575** | **F1 Score:** **0.6076**
+    - **Sensitivity @ 90% Specificity:** **0.3118**
+    - **Abstention Band `[0.425, 0.525]`:** Inconclusive rate = **25.06%** (98/391 samples), Answered Accuracy = **70.65%**, Answered Specificity = **81.21%**, Answered Sensitivity = **57.03%**.
+- **Cryptographically Verified Final Artifacts:**
+  - Production Model: `models/final/final_model_pipeline.joblib` (SHA-256: `efa558cce78fc647dcf3d5ab9c24c0d40c2a2a1c531e2f2cd19f5f316094d3d5`)
+  - Feature Schema Contract: `models/final/feature_schema.json` (SHA-256: `ad9e68ef332bca574578b88dff50c4bb7c4e519e5d4cb5f4be8a8818a7a2fa9e`)
+  - Artifact Manifest: `models/final/artifact_manifest.json`
+  - De-identified Test Predictions: `reports/final_predictions_deidentified.csv`
+  - Evaluation Report: `reports/final_evaluation_report.md`
+- **Parallel Track Enabled:**
+  - `prompt2.md` created at repository root containing full specifications for Prompts 08–13 (Inference Engine, Symptom Guidance, Deterministic Agent, Clinical Report, Hybrid Assistant, Streamlit UI) for parallel model execution.
+- **Full Test Suite Status:** **42/42 unit tests passing** cleanly (`.venv\Scripts\python.exe -m pytest -v tests/`).
 
 ---
 

@@ -1,0 +1,14 @@
+{
+  "locked": false,
+  "phase": "03-K",
+  "reason": "final evaluation per final_model_lock.yaml",
+  "unlocked_at": "2026-11-28T17:01:47.457109+00:00",
+  "unlocked_by": "prompt_06b_operator",
+  "unlock_history": [
+    {
+      "timestamp": "2026-11-28T17:01:47.457109+00:00",
+      "authorized_by": "prompt_06b_operator",
+      "reason": "final evaluation per final_model_lock.yaml"
+    }
+  ]
+}

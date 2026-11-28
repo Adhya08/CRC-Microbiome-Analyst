@@ -153,18 +153,21 @@ flowchart TD
 - [x] Remote Kaggle execution (Kernel Version 9, COMPLETE) with bit-for-bit determinism verified.
 - [x] In-container Pytest: `test_model_b.py` passed 3/3 tests in 1.58s.
 - [x] Authored formal model selection report `reports/model_selection.md` formulating Decision `D-018`.
-- [ ] **CLAUDE REVIEW GATE:** Model selection decision (`D-018`) submitted before Prompt 06-K.
+- [x] **CLAUDE REVIEW GATE:** Model selection decision (`D-018`) submitted before Prompt 06-K.
 
 ---
 
-### [NOT STARTED] Prompt 06-K — Calibration, Lock & Locked Final Evaluation (BUILD-A/INGEST-A, BUILD-B/INGEST-B)
-- [ ] **Stage A (Freeze):** Fit calibration on validation folds, lock configuration in `configs/final_model_lock.yaml`. Stop and tag `pre-final-test-lock`.
-- [ ] **Review Gate:** Stop and wait for explicit human command: `"PROCEED TO FINAL TEST"`.
-- [ ] **Stage B (Final Test Unlock):** Build `test-only` package with `--i-confirm-final-test`. Single unlock logged on Kaggle; evaluate final metrics. No refit.
+### [COMPLETED] Prompt 06-K — Calibration, Lock & Locked Final Evaluation (BUILD-A/INGEST-A, BUILD-B/INGEST-B)
+- [x] **Stage A (Freeze):** Fit calibration on validation folds, lock configuration in `configs/final_model_lock.yaml`. Stop and tag `pre-final-test-lock`.
+- [x] **Review Gate:** Explicit human command `"PROCEED TO FINAL TEST"` received and verified.
+- [x] **Stage B (Final Test Unlock):** Build `test-only` package with `--i-confirm-final-test`. Single unlock logged on Kaggle; evaluate final metrics. No refit.
+  - Final Test Results ($N=391$): ROC-AUC = **0.6935** (95% CI: [0.6353, 0.7446]), AP = **0.6330** (95% CI: [0.5742, 0.7063]), Brier = **0.2193** (95% CI: [0.2076, 0.2322]), ECE = **0.1584**, Sensitivity = **0.5647**, Specificity = **0.7738**.
+  - Abstention Band: `[0.425, 0.525]`, Inconclusive Rate = **25.06%**, Answered Accuracy = **70.65%**, Answered Specificity = **81.21%**.
+  - Cryptographically verified artifacts landed in `models/final/` and `reports/`.
 
 ---
 
-### [PENDING 06-K] Prompt 07-K — Explainable AI & Evidence Artifacts on Kaggle (BUILD / INGEST)
+### [IN PROGRESS] Prompt 07-K — Explainable AI & Evidence Artifacts on Kaggle (BUILD / INGEST)
 - [ ] Compute logit reconstruction, GTDB mapping, and fidelity verifications on Kaggle using held-out example rows.
 - [ ] Feature contributions and schema validation artifacts.
 
