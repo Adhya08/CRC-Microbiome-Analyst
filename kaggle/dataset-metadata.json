@@ -1,0 +1,11 @@
+{
+  "title": "CRC Microbiome Training Data",
+  "id": "crc-analyst/crc-microbiome-training-data",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "isPrivate": true,
+  "description": "Curated development and cross-validation data for the CRC Analyst research benchmark (MetaGenoPolis V16.0). Does NOT contain final held-out test data."
+}

@@ -92,6 +92,30 @@ flowchart TD
     SafetyRouter --> LocalFAQ
     LocalFAQ --> FAQKnowledge
     SafetyRouter --> OptionalLLM
+
+    subgraph OfflineTraining ["Offline Training & Cloud Subsystem (Kaggle / Local)"]
+        SplitManifest[("reports/splits/split_manifest.csv")]
+        KaggleStager["Kaggle Data Stager (scripts/kaggle_prepare_dataset.py)"]
+        TestStripper["Zero-Test Enforcer (Drops 'test' partition)"]
+        PrivateDataset[("Kaggle Private Dataset: crc-microbiome-training-data")]
+        KaggleKernel["Kaggle Kernel (kaggle/training_pipeline.ipynb)"]
+        CPUCompute["Kaggle 4-Core CPU (Scikit-Learn Models A & B)"]
+        GPUCompute["Optional Nvidia T4/P100 (XGBoost Comparator)"]
+        ArtifactDownloader["Kaggle Monitor & Downloader (scripts/kaggle_monitor.py)"]
+        HashVerifier["SHA-256 Verifier (scripts/verify_artifacts.py)"]
+    end
+
+    SplitManifest --> TestStripper
+    TestStripper --> KaggleStager
+    KaggleStager --> PrivateDataset
+    PrivateDataset --> KaggleKernel
+    KaggleKernel --> CPUCompute
+    KaggleKernel --> GPUCompute
+    CPUCompute --> ArtifactDownloader
+    GPUCompute --> ArtifactDownloader
+    ArtifactDownloader --> HashVerifier
+    HashVerifier --> FrozenPipeline
+    HashVerifier --> FeatureSchema
 ```
 
 ---
@@ -132,17 +156,38 @@ CRC-Microbiome-Analyst/
     raw/                        # Immutable raw inputs (gitignored)
     processed/                  # Audited matrices, metadata, annotations
     demo/                       # De-identified held-out demo samples
+  kaggle/                       # Kaggle Cloud Training Subsystem (Prompt 03A)
+    dataset-metadata.json       # Private dataset specification
+    kernel-metadata.json        # Training kernel specification
+    requirements.txt            # Pinned runtime dependencies for cloud
+    training_pipeline.ipynb     # Standalone reproducible training kernel
+    README.md                   # Kaggle execution manual
   models/
     dev/                        # Development models & CV metrics
     final/                      # Frozen, hash-locked deployed pipeline
   reports/                      # Audit reports, evaluation metrics, figures, handoffs
+  scripts/                      # CLI automation (Kaggle push/monitor/verify, env check)
   tests/                        # Comprehensive automated test suite
 ```
 
 ### Strict Architectural Boundaries:
 1. **Symptom Module Independence:** `crc_analyst.symptoms` must NEVER import `crc_analyst.models` or `crc_analyst.inference`. Symmetrical isolation: `crc_analyst.models` must NEVER accept symptom inputs.
-2. **Offline vs. Online Separation:** Model training (`crc_analyst.models.train_*`) is strictly an offline batch process. Runtime inference (`crc_analyst.inference`) loads only immutable, serialized artifacts and cannot trigger retraining.
+2. **Offline vs. Online Separation:** Model training (`crc_analyst.models.train_*` or `kaggle/training_pipeline.ipynb`) is strictly an offline batch process. Runtime inference (`crc_analyst.inference`) loads only immutable, serialized artifacts and cannot trigger retraining.
 3. **UI Purity:** Presentation pages in `app/` must never contain predictive algorithms or hardcoded metrics; all data must be retrieved from `crc_analyst` modules or precomputed evidence JSONs.
+4. **Dual Artifact Export (Joblib + Pure JSON):** Training pipelines export both standard Scikit-learn `.joblib` objects AND pure-JSON model weights and feature schemas (`model_a_weights.json`, `feature_schema.json`). This ensures that runtime inference on Windows 11 host remains fully operable in pure Python without requiring native binary C-extensions (`D-013`, `D-015`).
+5. **Zero-Test Cloud Leakage:** The Kaggle staging tool (`scripts/kaggle_prepare_dataset.py`) verifies and purges all final test partition rows before cloud staging. Only development training and validation folds are uploaded.
+
+---
+
+## 2.1 Remote Execution Architecture: Kaggle Cloud Integration
+
+To address host-level binary C-extension restrictions on Windows 11 (`D-013`), Kaggle Cloud serves as an optional, fully automated remote training environment (`D-015`):
+- **Compute Tier:** Free 4-core CPU, 30 GB RAM (unlimited runtime quota) for Scikit-learn Logistic Regression (Model A and Model B); optional Nvidia T4/P100 GPU (30 hours/week) for gradient-boosted tree comparators (XGBoost).
+- **Execution Protocol:**
+  1. `scripts/kaggle_prepare_dataset.py`: Extracts development folds, excludes locked test samples, bundles metadata and Parquet matrix, and verifies private visibility.
+  2. `scripts/kaggle_push.py`: Pushes staged dataset and standalone kernel to Kaggle.
+  3. `scripts/kaggle_monitor.py`: Polls execution status, streams execution logs, and downloads output bundles upon completion.
+  4. `scripts/verify_artifacts.py`: Computes SHA-256 hashes of downloaded artifacts and validates against `training_manifest.json` before moving into `models/`.
 
 ---
 

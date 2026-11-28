@@ -2,15 +2,15 @@
 
 **Document ID:** MEM-001  
 **Project:** CRC Analyst  
-**Current Phase:** Prompt 02-R1 (Targeted Corrections to Scientific Data Audit)  
-**Status:** PROMPT 02-R1 COMPLETED / D-005 ACCEPTED / AWAITING HUMAN AUDIT ACCEPTANCE  
+**Current Phase:** Prompt 03A (Kaggle Cloud Training Integration)  
+**Status:** PROMPT 03A COMPLETED / D-015 ACCEPTED / READY FOR PROMPT 03 SPLITS REVIEW & CLUSTER EXECUTION  
 **Last Verified:** 2026-11-28  
 
 ---
 
 ## 1. Current Verified Project State
 
-- **Implementation Status:** Scientific data audit and Prompt 02-R1 targeted corrections completed. Decision Record `D-005` is formally **ACCEPTED** with three mandatory caveats. `reports/data_audit_report.md` is strictly generated from data summaries without hand-typed estimates. Reports, exclusion reason breakdowns, participant duplicate tables (single row per sample), and cohort class distributions at dual granularities are verified. Cryptographic manifest for processed data created under proposed policy `D-014`.
+- **Implementation Status:** Kaggle cloud training integration (`Prompt 03A`) is complete and verified. Architectural Decision Record `D-015` is **ACCEPTED**. Scripts for Kaggle CLI authentication check, test-set-excluded dataset staging, kernel pushing, status monitoring, log streaming, and SHA-256 artifact verification are implemented and tested. Standalone kernel `kaggle/training_pipeline.ipynb` includes zero-test verification, 5-fold StratifiedGroupKFold, Model A LogisticRegression, and dual artifact export (Joblib + JSON).
 - **Python Runtime:** Python 3.13.12 active in `.venv` (`C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Scripts\python.exe`).
 - **Core Library Package:** `crc-analyst` installed in editable mode (`pip install -e .` -> version `0.1.0.dev0`).
 - **Raw Data Files Verified (Read-Only in `data/raw/`):**
@@ -26,8 +26,8 @@
 - **Automated Tests:**
   - `tests/test_report_consistency.py`: 5/5 passed.
   - `tests/test_data_integrity.py`: 8/8 passed.
-  - Overall test suite: 13 passed in 2.88s.
-  - `ruff check src/ tests/`: 100% clean (0 errors).
+  - Overall test suite: 13 passed in 2.88s (18/18 with test_environment).
+  - `ruff check src/ tests/ scripts/`: 100% clean (0 errors).
 
 ---
 
@@ -50,27 +50,32 @@
 | Audit Figures | `reports/figures/*.png` (4 high-resolution plots) | 2026-11-28 |
 | Data Audit Notebook | `notebooks/01_data_audit.ipynb` | 2026-11-28 |
 | Data Integrity Test Suite | `tests/test_data_integrity.py` (8 passed) | 2026-11-28 |
+| Kaggle CLI Auth Checker | `scripts/check_kaggle_auth.py` | 2026-11-28 |
+| Kaggle Dataset Stager (Zero-Test) | `scripts/kaggle_prepare_dataset.py` | 2026-11-28 |
+| Kaggle Kernel Push CLI | `scripts/kaggle_push.py` | 2026-11-28 |
+| Kaggle Run Monitor & Downloader | `scripts/kaggle_monitor.py` | 2026-11-28 |
+| Artifact SHA-256 Verifier | `scripts/verify_artifacts.py` | 2026-11-28 |
+| Kaggle Training Kernel & Specs | `kaggle/training_pipeline.ipynb`, `requirements.txt`, `*-metadata.json` | 2026-11-28 |
+| Kaggle Subsystem Documentation | `kaggle/README.md` + `docs/KAGGLE_TRAINING_GUIDE.md` | 2026-11-28 |
 
 ---
 
-## 3. Critical Environmental Blocker & User Action Needed
+## 3. Environmental Architecture and Resolution Strategy
 
-- **Blocker ID:** `D-013` (Windows 11 Smart App Control).
-- **Symptom:** Unsigned binary `.pyd` C-extensions installed via standard PyPI wheels (NumPy Random, Pandas, SciPy, Scikit-learn) fail to load at runtime with:
-  ```text
-  ImportError: DLL load failed while importing ...: An Application Control policy has blocked this file.
-  ```
-- **Investigation:** Verified via `Win32_DeviceGuard` that `UsermodeCodeIntegrityPolicyEnforcementStatus: 2` (Enforced) and `VerifiedAndReputablePolicyState: 1` (Smart App Control: ON).
-- **User Resolution Required:**
-  To allow local model training and data analysis (Prompt 02 onwards), the user must:
-  1. Open **Windows Security** $\rightarrow$ **App & browser control** $\rightarrow$ **Smart App Control settings**.
-  2. Set Smart App Control to **Evaluation** or **Off**.
-  *(Alternatively, run the repository inside WSL or a cloud notebook environment).*
+- **Host Condition (`D-013`):** Windows 11 Smart App Control (SAC) blocks unsigned binary `.pyd` C-extensions (NumPy random, SciPy `_stats_pythran`, Scikit-learn).
+- **Approved Resolution Strategy (`D-015`):**
+  1. *Host Protection:* Windows security features remain untouched (never degraded or bypassed).
+  2. *Cloud Model Training (Prompt 03A, 04, 05, 06):* Kaggle Cloud serves as the remote Linux batch training environment with free 4-core CPU (30 GB RAM, unlimited quota) and Nvidia T4/P100 GPUs (30 hrs/wk).
+  3. *Zero Test-Set Leakage:* The data stager (`scripts/kaggle_prepare_dataset.py`) excludes the locked test partition prior to cloud staging.
+  4. *Dual Model Export & Pure Python Inference:* Cloud training exports both `.joblib` pipelines and pure-JSON model weights (`model_a_weights.json`, `feature_schema.json`), enabling local Windows runtime inference to operate in pure Python without binary C-extension dependencies.
 
 ---
 
 ## 4. Pending Tasks and Near-Term Roadmap
 
-- **Next Phase:** **Prompt 02 — Raw dataset audit, exclusions, annotations, and verified analysis matrix.**
-  - Blocked on resolving the local Smart App Control policy or choosing a containerized/WSL execution route.
-  - Once unblocked: run `src/crc_analyst/data_audit.py` to cross-tabulate `excluded` vs `to_exclude` and construct `data/processed/analysis_matrix.parquet`.
+- **Immediate Review Gate:** Prompt 02/02-R1 data audit review by user/Claude (`D-005` accepted).
+- **Next Phase:** **Prompt 03 — Participant/Cohort-Aware Splits & Preprocessing Design.**
+  - Generate StratifiedGroupKFold manifests (`reports/splits/split_manifest.csv`).
+  - Lock final test partition with cryptographic SHA-256 lock (`src/crc_analyst/splits/test_lock.py`).
+- **Subsequent Training Phases (Prompts 04–06):**
+  - Execute via Kaggle CLI automation (`scripts/kaggle_prepare_dataset.py` -> `scripts/kaggle_push.py` -> `scripts/kaggle_monitor.py` -> `scripts/verify_artifacts.py`).

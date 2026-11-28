@@ -26,6 +26,7 @@
 | **D-012** | Input CSV Specification: Single-Row-Per-Profile Contract | **PROPOSED** | 2026-11-28 |
 | **D-013** | Windows Smart App Control (SAC) Impact on Python C-Extensions | **RECORDED / BLOCKED** | 2026-11-28 |
 | **D-014** | Processed Dataset Gitignore Policy and Cryptographic Manifest | **PROPOSED** | 2026-11-28 |
+| **D-015** | Kaggle Cloud Training as Remote Execution Environment | **ACCEPTED** | 2026-11-28 |
 
 ---
 
@@ -170,3 +171,19 @@
   2. All processed artifacts are generated deterministically by `python -m crc_analyst.data_audit` from immutable raw files.
   3. Verifiable reproducibility is maintained by committing cryptographic SHA-256 manifests in `data/processed_manifest/checksums.json`.
 - **Consequences:** Prior commit history remains untouched (no history rewrite); future generated processed matrices are gitignored and validated against `data/processed_manifest/checksums.json`.
+
+---
+
+### D-015: Kaggle Cloud Training as Remote Execution Environment
+- **Status:** ACCEPTED
+- **Context:** Due to Windows 11 Smart App Control (SAC) blocking unsigned C-extension DLLs on the host (`D-013`), standard Python scientific libraries (`scipy`, `sklearn`, `xgboost`) cannot load their compiled binaries locally without disabling OS security features. To maintain strict scientific integrity, avoid bypassing OS security, and provide reproducible high-compute capability, an optional cloud execution pipeline is required for Prompts 04–06.
+- **Alternatives Considered:**
+  1. *Host OS Security Downgrade:* Disabling Smart App Control or modifying Windows Defender Code Integrity policies (REJECTED; violates standing project security rules).
+  2. *WSL2 / Local Linux Container:* Valid and supported, but requires user virtualization prerequisites and local compilation time.
+  3. *Kaggle Cloud via Official CLI:* Accepted. Provides official Kaggle CLI automation, standard Linux container environment, 4 CPU cores, 30 GB RAM (unlimited quota, zero GPU spend for standard Scikit-learn), optional Nvidia T4/P100 GPUs (for GPU-accelerated comparators like XGBoost), and zero-cost reproducible batch execution.
+- **Scientific Safeguards & Verification Enforced:**
+  1. *Zero Test-Set Peeking:* The Kaggle dataset staging script (`scripts/kaggle_prepare_dataset.py`) strictly excludes all samples belonging to the locked final test partition (`split == 'test'`). Only development folds (`train` and `val`) are uploaded.
+  2. *Identical Splits:* Kaggle pipelines use the exact participant-aware and cohort-aware split manifests generated in Prompt 03 (`reports/splits/split_manifest.csv`). No random re-splitting is permitted.
+  3. *Dual Artifact Export:* Cloud training exports standard Scikit-learn `.joblib` pipelines AND pure JSON model weights/feature schemas (`model_a_weights.json`, `feature_schema.json`). This ensures that local inference on Windows can execute in pure Python without needing native C-extensions if SAC remains enforced.
+  4. *Cryptographic Verification:* All downloaded model weights, metrics, and logs must match SHA-256 hashes registered in `training_manifest.json` prior to ingestion into `models/`.
+- **Consequences:** Offline model training for Prompts 04–06 can execute seamlessly via `kaggle kernels push/status/output` or locally in WSL2. Runtime inference in Prompts 08–14 remains 100% functional locally on Windows via dual pure-Python JSON model loading.

@@ -1,0 +1,16 @@
+{
+  "id": "crc-analyst/crc-analyst-model-training",
+  "title": "CRC Analyst Model Training",
+  "code_file": "training_pipeline.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "crc-analyst/crc-microbiome-training-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

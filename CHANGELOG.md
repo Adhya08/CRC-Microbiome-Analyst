@@ -11,8 +11,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Planned / Upcoming
 - **Prompt 03:** Participant/cohort-aware splits and cryptographic test-set lock implementation (gated on human review of Prompt 02/02-R1 audit).
+- **Prompt 04:** Baseline Model A training (microbiome-only) using local WSL or Kaggle cloud.
 
 ---
+
+## [0.3.0-dev] - 2026-11-28
+
+### Added (Prompt 03A: Kaggle Cloud Training Integration)
+- Verified official Kaggle CLI 2.2.5 installation and integrated safe authentication checker `scripts/check_kaggle_auth.py` that masks credentials.
+- Documented cloud compute quotas: free 4-core CPU, 30 GB RAM with unlimited runtime (ideal for Scikit-learn Model A and Model B) and 30 hrs/week Nvidia GPU quota (reserved for optional XGBoost comparator).
+- Established Kaggle training workspace:
+  - `kaggle/kernel-metadata.json`: Specification for `crc-analyst-model-training`.
+  - `kaggle/dataset-metadata.json`: Private visibility dataset definition with CC-BY-4.0 license.
+  - `kaggle/requirements.txt`: Pinned cloud runtime dependencies.
+  - `kaggle/README.md`: End-to-end operation manual.
+- Implemented standalone reproducible cloud training kernel `kaggle/training_pipeline.ipynb`:
+  - Zero-test enforcer: asserts 0 test-set samples exist in uploaded bundle.
+  - 5-fold StratifiedGroupKFold on development folds preserving participant/cohort boundaries.
+  - Model A LogisticRegression baseline with L2 regularisation.
+  - Dual artifact export: Scikit-learn `.joblib` pipelines AND pure-JSON model weights/feature schemas (`model_a_weights.json`, `feature_schema.json`).
+  - Cryptographic SHA-256 `training_manifest.json` generation.
+- Built dataset staging script `scripts/kaggle_prepare_dataset.py`: stages sample metadata, analysis matrix Parquet, and feature annotations while strictly excluding locked test partition samples (`split == 'test'`).
+- Built automated push script `scripts/kaggle_push.py` with explicit `--confirm` user authorization safeguard.
+- Built monitoring and retrieval script `scripts/kaggle_monitor.py` supporting status polling, live log streaming, and output bundle download.
+- Built cryptographic verification tool `scripts/verify_artifacts.py` validating SHA-256 hashes against `training_manifest.json`.
+- Formulated and accepted Architectural Decision Record `D-015` in `DECISIONS.md`.
+- Authored comprehensive training guide `docs/KAGGLE_TRAINING_GUIDE.md` for Prompts 04–06.
 
 ## [0.2.1-dev] - 2026-11-28
 

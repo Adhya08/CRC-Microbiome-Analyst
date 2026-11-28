@@ -48,6 +48,11 @@ The following commands represent the canonical project CLI interface. Until Prom
 | **Code Linting** | `ruff check src/ app/ tests/` | [TO BE VERIFIED in Prompt 01] |
 | **Data Integrity Audit**| `python -m crc_analyst.data_audit` | [TO BE VERIFIED in Prompt 02] |
 | **Generate Splits** | `python -m crc_analyst.splits.generate`| [TO BE VERIFIED in Prompt 03] |
+| **Check Kaggle Auth** | `python scripts/check_kaggle_auth.py` | [VERIFIED in Prompt 03A] |
+| **Stage Kaggle Dataset** | `python scripts/kaggle_prepare_dataset.py` | [VERIFIED in Prompt 03A] |
+| **Push Kaggle Kernel** | `python scripts/kaggle_push.py --all --confirm` | [VERIFIED in Prompt 03A] |
+| **Monitor Kaggle Run** | `python scripts/kaggle_monitor.py --status` | [VERIFIED in Prompt 03A] |
+| **Verify Artifact Hashes** | `python scripts/verify_artifacts.py` | [VERIFIED in Prompt 03A] |
 | **Train Baseline Model**| `python -m crc_analyst.models.train_model_a` | [TO BE VERIFIED in Prompt 04] |
 | **Contrast Ratio Check**| `python scripts/check_contrast.py` | [TO BE VERIFIED in Prompt 13] |
 | **Launch Streamlit App**| `streamlit run app/Home.py` | [TO BE VERIFIED in Prompt 13] |
@@ -63,7 +68,8 @@ flowchart TD
     P00["Prompt 00: Governance & Spec"] --> P01["Prompt 01: Reproducibility & Env"]
     P01 --> P02["Prompt 02: Scientific Data Audit"]
     P02 -->|CLAUDE REVIEW GATE| P03["Prompt 03: Splits & Eval Protocol"]
-    P03 -->|CLAUDE REVIEW GATE| P04["Prompt 04: Baseline Model A"]
+    P03 --> P03A["Prompt 03A: Kaggle Integration"]
+    P03A -->|CLAUDE REVIEW GATE| P04["Prompt 04: Baseline Model A"]
     P04 --> P05["Prompt 05: Model B & Comparators"]
     P05 -->|CLAUDE REVIEW GATE| P06["Prompt 06: Calibration & Test Lock"]
     P06 --> P07["Prompt 07: Explainability & XAI"]
@@ -104,6 +110,8 @@ flowchart TD
 - **NO Fabricated Results:** Never report unverified metrics, synthetic citations, or fictitious patient cases. If a metric has not been measured, mark it `"not yet measured"`.
 - **NO Diagnostic Claims:** Never output language asserting that the system diagnoses colorectal cancer or that a healthy-like result rules out cancer.
 - **NO Secret Commitments:** Never hard-code or commit API keys, credentials, or private patient records.
+- **NO Kaggle Test Set Leakage:** Never upload locked test partition rows or unapproved datasets to Kaggle (`D-015`).
+- **NO Fabricated Cloud Runs:** Never report fictitious Kaggle execution outputs without retrieving actual logs and verified hashes.
 - **NO Premature Execution:** Never begin a downstream prompt before its prerequisites and review gates have officially passed.
 
 ---

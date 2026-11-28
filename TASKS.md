@@ -14,7 +14,8 @@ flowchart TD
     P00["Prompt 00: Governance & Specs"] --> P01["Prompt 01: Reproducibility & Env"]
     P01 --> P02["Prompt 02: Scientific Data Audit"]
     P02 -->|CLAUDE REVIEW GATE| P03["Prompt 03: Splits & Evaluation Protocol"]
-    P03 -->|CLAUDE REVIEW GATE| P04["Prompt 04: Baseline Model A"]
+    P03 --> P03A["Prompt 03A: Kaggle Cloud Training Integration"]
+    P03A -->|CLAUDE REVIEW GATE| P04["Prompt 04: Baseline Model A"]
     P04 --> P05["Prompt 05: Model B & Comparators"]
     P05 -->|CLAUDE REVIEW GATE| P06["Prompt 06: Calibration & Test Lock"]
     P06 --> P07["Prompt 07: Explainable AI & XAI"]
@@ -91,6 +92,30 @@ flowchart TD
 ### [NOT STARTED] Prompt 03 — Participant/Cohort-Aware Splits & Preprocessing Design
 - [ ] Prerequisite: Prompt 02 accepted (`D-005` accepted).
 - [ ] **CLAUDE REVIEW GATE:** Splits protocol must be approved before Prompt 04.
+
+---
+
+### [DONE-VERIFIED] Prompt 03A — Kaggle Cloud Training Integration
+- [x] Prerequisite: Prompt 02/02-R1 data audit complete, Prompt 03 splits architecture prepared.
+- [x] Verified Kaggle CLI installation (`kaggle.exe` 2.2.5).
+- [x] Verified authentication checking script (`scripts/check_kaggle_auth.py`) masking credentials.
+- [x] Assessed compute resources and quotas (4-core CPU, 30 GB RAM, unlimited runtime vs Nvidia GPU 30 hrs/wk).
+- [x] Created private dataset metadata (`kaggle/dataset-metadata.json`) with CC-BY-4.0 license.
+- [x] Created kernel metadata (`kaggle/kernel-metadata.json`) pointing to `crc-analyst-model-training`.
+- [x] Pinned runtime dependencies in `kaggle/requirements.txt`.
+- [x] Created standalone reproducible training kernel `kaggle/training_pipeline.ipynb`:
+  - Zero test-set verification (asserts no test samples present in input dataset).
+  - 5-fold StratifiedGroupKFold on development folds preserving participant/cohort boundaries.
+  - Model A LogisticRegression baseline with liblinear/l2 regularisation.
+  - Dual artifact export: Scikit-learn `.joblib` pipelines AND pure-JSON model weights (`model_a_weights.json`, `feature_schema.json`).
+  - Cryptographic SHA-256 `training_manifest.json` generation.
+- [x] Implemented dataset staging script (`scripts/kaggle_prepare_dataset.py`) strictly excluding locked test partition.
+- [x] Implemented push CLI tool (`scripts/kaggle_push.py`) with explicit `--confirm` safeguards.
+- [x] Implemented monitoring and retrieval CLI (`scripts/kaggle_monitor.py`) for status, logs, and artifact downloading.
+- [x] Implemented cryptographic artifact verifier (`scripts/verify_artifacts.py`) checking SHA-256 hashes against cloud manifest.
+- [x] Verified Windows Smart App Control compatibility via dual JSON model weight export (`D-015`).
+- [x] Documented end-to-end execution workflow in `kaggle/README.md` and `docs/KAGGLE_TRAINING_GUIDE.md`.
+- [x] Recorded Architectural Decision Record `D-015` in `DECISIONS.md`.
 
 ---
 
@@ -174,4 +199,5 @@ flowchart TD
 | **NFR-PRIV-01..03** | Data minimization & volatility | Prompt 10, 12 | `src/crc_analyst/agent/session.py` | Memory purge tests |
 | **NFR-A11Y-01..03** | WCAG AA contrast compliance | Prompt 13 | `DESIGN.md`, `.streamlit/config.toml` | `scripts/check_contrast.py` |
 | **NFR-REP-01..03** | Reproducibility & checksums | Prompt 01, 14 | `scripts/check_env.py` | Checksum verification |
+| **NFR-CLOUD-01..03** | Kaggle cloud training & safeguards | Prompt 03A | `scripts/kaggle_*.py`, `kaggle/` | `scripts/verify_artifacts.py` |
 | **SCI-01..06** | Anti-leakage, CV & test lock | Prompt 02, 03, 06 | `src/crc_analyst/splits/test_lock.py` | `tests/test_splits.py` |

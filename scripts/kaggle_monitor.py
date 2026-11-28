@@ -1,0 +1,90 @@
+"""CLI script to monitor Kaggle kernel execution, view logs, and download artifacts."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from crc_analyst.config import REPO_ROOT, get_paths_config, resolve_path
+
+
+def get_kernel_id() -> str:
+    metadata_path = REPO_ROOT / "kaggle" / "kernel-metadata.json"
+    with open(metadata_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+    return meta.get("id", "crc-analyst/crc-analyst-model-training")
+
+
+def monitor_kernel(action: str) -> None:
+    kaggle_bin = Path(sys.prefix) / "Scripts" / "kaggle.exe"
+    if not kaggle_bin.exists():
+        kaggle_bin = Path("kaggle")
+
+    kernel_id = get_kernel_id()
+    print(f"Target Kernel: {kernel_id}")
+
+    if action == "status":
+        res = subprocess.run(
+            [str(kaggle_bin), "kernels", "status", kernel_id],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        print("Status Output:")
+        print(res.stdout or res.stderr)
+
+    elif action == "logs":
+        res = subprocess.run(
+            [str(kaggle_bin), "kernels", "output", kernel_id],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        print("Kernel Output / Logs:")
+        print(res.stdout or res.stderr)
+
+    elif action == "download":
+        cfg = get_paths_config()
+        models_dir = resolve_path(cfg["models"]["dev_dir"])
+        evidence_dir = resolve_path(cfg["reports"]["evidence_dir"])
+        models_dir.mkdir(parents=True, exist_ok=True)
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+
+        download_staging = REPO_ROOT / "kaggle" / "downloaded_output"
+        download_staging.mkdir(parents=True, exist_ok=True)
+
+        print(f"Downloading outputs to {download_staging}...")
+        res = subprocess.run(
+            [str(kaggle_bin), "kernels", "output", kernel_id, "-p", str(download_staging)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        print(res.stdout or res.stderr)
+
+        # Distribute artifacts to local project directories
+        artifacts_dir = download_staging / "artifacts"
+        if not artifacts_dir.exists():
+            artifacts_dir = download_staging
+
+        for p in artifacts_dir.glob("*"):
+            if p.is_file():
+                if p.suffix in (".joblib", ".json") and "metric" not in p.name and "manifest" not in p.name:
+                    shutil_dest = models_dir / p.name
+                else:
+                    shutil_dest = evidence_dir / p.name
+                shutil.copy2(p, shutil_dest)
+                print(f"Copied: {p.name} -> {shutil_dest}")
+
+        print("Artifact download and distribution complete!")
+
+
+if __name__ == "__main__":
+    import shutil
+    parser = argparse.ArgumentParser(description="Monitor and download Kaggle outputs.")
+    parser.add_argument("--action", choices=["status", "logs", "download"], default="status")
+    args = parser.parse_args()
+    monitor_kernel(args.action)

@@ -86,6 +86,8 @@ data/raw/*
 # Processed Data Artifacts (Reproducible via scripts, tracked via manifests - D-014)
 data/processed/*.parquet
 data/processed/*.csv
+kaggle/dataset/staging/
+reports/kaggle_runs/
 
 # Streamlit local runtime state
 .streamlit/secrets.toml
