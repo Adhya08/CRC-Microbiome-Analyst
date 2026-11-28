@@ -20,7 +20,7 @@ with hero_col1:
     st.markdown('<h1>CRC Microbiome<br><span style="color:var(--red)">Analyst</span></h1>', unsafe_allow_html=True)
     st.markdown(
         """
-        <p style="font-size: 16px; color: var(--muted); max-width: 680px; line-height: 1.55;">
+        <p style="font-size: 19px; color: #1e293b; max-width: 680px; line-height: 1.6; font-weight: 450; margin-bottom: 24px;">
         A research prototype for exploring colorectal-cancer-associated patterns in human gut microbiome metagenomic profiles. 
         Features browser-side structural checks, calibrated machine learning inference, and independent clinical symptom guidance.
         </p>

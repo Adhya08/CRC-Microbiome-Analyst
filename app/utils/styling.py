@@ -2,19 +2,19 @@
 
 import streamlit as st
 
-# Design tokens extracted from stitch design.html
-NAVY = "#17324d"
-INK = "#183047"
-MUTED = "#637487"
-TEAL = "#168c88"
-TEAL2 = "#e7f5f3"
-RED = "#a43a50"
-ROSE = "#fff1f3"
-BG = "#f4f7fa"
-LINE = "#dce5ec"
-WHITE = "#ffffff"
-AMBER = "#98651a"
-AMBERBG = "#fff6e5"
+# High-contrast design tokens based on Stitch clinical design system
+NAVY = "#0f1e36"    # Deep rich navy for headings and primary accents
+INK = "#0f172a"     # Slate-900 crisp dark body text (17:1 contrast on white)
+MUTED = "#334155"   # Slate-700 high-contrast secondary text (9.5:1 contrast)
+TEAL = "#0d9488"    # Vibrant clinical teal
+TEAL2 = "#ccfbf1"   # Crisp teal background tint
+RED = "#991b1b"     # Deep crimson alert
+ROSE = "#fee2e2"    # Soft rose warning background
+BG = "#f8fafc"      # Clean clinical slate background
+LINE = "#cbd5e1"    # Slate-300 clear structural border
+WHITE = "#ffffff"   # Pure white
+AMBER = "#92400e"   # Deep amber-800
+AMBERBG = "#fef3c7" # Warm amber warning background
 
 RESEARCH_DISCLAIMER_TEXT = (
     "Research use only. This prototype is not a diagnostic, screening, or treatment tool. "
@@ -23,7 +23,7 @@ RESEARCH_DISCLAIMER_TEXT = (
 
 
 def apply_custom_styling() -> None:
-    """Inject exact Stitch design CSS into Streamlit page."""
+    """Inject high-contrast, large-font Stitch design CSS into Streamlit page."""
     css = f"""
     <style>
       :root {{
@@ -39,309 +39,418 @@ def apply_custom_styling() -> None:
         --white: {WHITE};
         --amber: {AMBER};
         --amberbg: {AMBERBG};
-        --shadow: 0 8px 28px #17324d0c;
+        --shadow: 0 4px 20px rgba(15, 30, 54, 0.08);
       }}
 
-      /* Base app style */
+      /* Base app font & background */
       .stApp {{
         background: var(--bg);
         color: var(--ink);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
       }}
 
+      /* Headings with clear hierarchy and deep contrast */
       h1 {{
-        font-size: clamp(30px, 3.5vw, 44px) !important;
-        line-height: 1.1 !important;
-        letter-spacing: -0.04em !important;
+        font-size: clamp(34px, 4vw, 48px) !important;
+        line-height: 1.15 !important;
+        letter-spacing: -0.035em !important;
         color: var(--navy) !important;
-        font-weight: 800 !important;
+        font-weight: 850 !important;
+        margin-bottom: 12px !important;
       }}
 
       h2 {{
-        font-size: 24px !important;
+        font-size: 26px !important;
         line-height: 1.25 !important;
         color: var(--navy) !important;
-        letter-spacing: -0.025em !important;
-        font-weight: 750 !important;
+        letter-spacing: -0.02em !important;
+        font-weight: 800 !important;
+        margin-top: 16px !important;
+        margin-bottom: 12px !important;
       }}
 
       h3 {{
-        font-size: 16px !important;
+        font-size: 20px !important;
+        line-height: 1.3 !important;
         color: var(--navy) !important;
-        font-weight: 700 !important;
+        font-weight: 750 !important;
+        margin-bottom: 8px !important;
       }}
 
-      /* Main content text color */
+      /* Body paragraph & general text: crisp, larger font */
       [data-testid="stMain"] p,
-      [data-testid="stMain"] div:not([class*="stitch-"]):not([class*="badge"]):not([class*="hero"]):not([class*="alert"]),
-      [data-testid="stMain"] span:not([class*="stitch-"]):not([class*="badge"]),
-      [data-testid="stMain"] label {{
-        color: var(--ink);
+      .stMain p,
+      p {{
+        font-size: 17px !important;
+        line-height: 1.65 !important;
+        color: var(--ink) !important;
       }}
 
-      /* Sidebar navigation and text: white and light styling */
+      [data-testid="stMain"] label,
+      .stMain label {{
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        color: var(--ink) !important;
+      }}
+
+      /* Eyebrow badge */
+      .stitch-eyebrow {{
+        color: var(--red) !important;
+        font-size: 13px !important;
+        font-weight: 800 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        margin-bottom: 8px !important;
+      }}
+
+      /* ========================================================= */
+      /* SIDEBAR STYLING — High Contrast Pure White & Teal Accents  */
+      /* ========================================================= */
       [data-testid="stSidebar"],
-      section[data-testid="stSidebar"] {{
-        background-color: #17324d !important;
+      [data-testid="stSidebar"] > div,
+      section[data-testid="stSidebar"],
+      section[data-testid="stSidebar"] > div {{
+        background-color: #0f1e36 !important;
       }}
 
+      /* All sidebar text forced to bright white */
       [data-testid="stSidebar"] *,
       [data-testid="stSidebar"] p,
       [data-testid="stSidebar"] span,
       [data-testid="stSidebar"] div,
       [data-testid="stSidebar"] label,
-      [data-testid="stSidebar"] a {{
-        color: #f1f5f9 !important;
+      [data-testid="stSidebar"] a,
+      [data-testid="stSidebarNav"] *,
+      [data-testid="stSidebarNavItems"] *,
+      [data-testid="stSidebarNavLink"],
+      [data-testid="stSidebarNavLink"] *,
+      [data-testid="stSidebarNavLink"] span,
+      [data-testid="stSidebarNavLink"] p {{
+        color: #ffffff !important;
+        font-size: 16px !important;
+        font-weight: 600 !important;
       }}
 
-      /* Streamlit navigation items in sidebar */
+      /* Navigation links container */
+      [data-testid="stSidebarNavLink"],
       [data-testid="stSidebarNav"] a {{
-        border-radius: 8px !important;
-        margin-bottom: 2px !important;
-        padding: 6px 12px !important;
+        border-radius: 9px !important;
+        margin-bottom: 4px !important;
+        padding: 8px 14px !important;
+        transition: all 0.15s ease-in-out !important;
+        background-color: transparent !important;
+      }}
+
+      /* Active page in navigation */
+      [data-testid="stSidebarNavLink"][aria-current="page"],
+      [data-testid="stSidebarNav"] a[aria-current="page"],
+      [data-testid="stSidebarNavItems"] a[aria-current="page"],
+      [data-testid="stSidebarNav"] li[aria-current="page"] a {{
+        background-color: #168c88 !important;
+        border-left: 4px solid #38bdf8 !important;
+      }}
+
+      [data-testid="stSidebarNavLink"][aria-current="page"] *,
+      [data-testid="stSidebarNav"] a[aria-current="page"] * {{
+        color: #ffffff !important;
+        font-weight: 750 !important;
+      }}
+
+      /* Hover state on inactive pages */
+      [data-testid="stSidebarNavLink"]:hover,
+      [data-testid="stSidebarNav"] a:hover {{
+        background-color: rgba(255, 255, 255, 0.16) !important;
+      }}
+
+      [data-testid="stSidebarNavLink"]:hover * {{
+        color: #ffffff !important;
+      }}
+
+      /* ========================================================= */
+      /* BUTTONS — High Contrast & High Visibility Text            */
+      /* ========================================================= */
+      /* Primary Button */
+      button[data-testid="stBaseButton-primary"],
+      button[kind="primary"],
+      div.stButton > button[kind="primary"],
+      div.stButton > button[data-testid="stBaseButton-primary"] {{
+        background-color: #0f1e36 !important;
+        border: 2px solid #0f1e36 !important;
+        border-radius: 10px !important;
+        padding: 10px 22px !important;
+        box-shadow: 0 4px 14px rgba(15, 30, 54, 0.2) !important;
         transition: all 0.15s ease-in-out !important;
       }}
 
-      [data-testid="stSidebarNav"] a span {{
-        color: #e2e8f0 !important;
-        font-weight: 500 !important;
-        font-size: 14px !important;
-      }}
-
-      [data-testid="stSidebarNav"] a:hover {{
-        background-color: rgba(255, 255, 255, 0.12) !important;
-      }}
-
-      [data-testid="stSidebarNav"] a:hover span {{
+      button[data-testid="stBaseButton-primary"] *,
+      button[data-testid="stBaseButton-primary"] p,
+      button[data-testid="stBaseButton-primary"] div,
+      button[data-testid="stBaseButton-primary"] span,
+      button[kind="primary"] *,
+      button[kind="primary"] p,
+      button[kind="primary"] div,
+      button[kind="primary"] span {{
         color: #ffffff !important;
-      }}
-
-      /* Active page in sidebar */
-      [data-testid="stSidebarNav"] a[aria-current="page"],
-      [data-testid="stSidebarNav"] li[aria-current="page"] a,
-      [data-testid="stSidebarNav"] a.active {{
-        background-color: rgba(22, 140, 136, 0.35) !important;
-        border-left: 3px solid #38bdf8 !important;
-      }}
-
-      [data-testid="stSidebarNav"] a[aria-current="page"] span,
-      [data-testid="stSidebarNav"] li[aria-current="page"] a span,
-      [data-testid="stSidebarNav"] a.active span {{
-        color: #ffffff !important;
+        font-size: 16px !important;
         font-weight: 700 !important;
       }}
 
-      /* Fallback for native nav links in different Streamlit versions */
-      ul[data-testid="stSidebarNavItems"] a span,
-      nav[data-testid="stSidebarNav"] a span {{
-        color: #f1f5f9 !important;
+      button[data-testid="stBaseButton-primary"]:hover,
+      button[kind="primary"]:hover {{
+        background-color: #1a365d !important;
+        border-color: #1a365d !important;
       }}
 
-      /* Eyebrow badge */
-      .stitch-eyebrow {{
-        color: var(--red);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.13em;
-        text-transform: uppercase;
-        margin-bottom: 6px;
+      /* Secondary Button */
+      button[data-testid="stBaseButton-secondary"],
+      button[kind="secondary"],
+      div.stButton > button[kind="secondary"],
+      div.stButton > button[data-testid="stBaseButton-secondary"] {{
+        background-color: #ffffff !important;
+        border: 2px solid #0f1e36 !important;
+        border-radius: 10px !important;
+        padding: 10px 22px !important;
+        transition: all 0.15s ease-in-out !important;
       }}
 
-      /* Notice boxes from Stitch */
+      button[data-testid="stBaseButton-secondary"] *,
+      button[data-testid="stBaseButton-secondary"] p,
+      button[data-testid="stBaseButton-secondary"] div,
+      button[data-testid="stBaseButton-secondary"] span,
+      button[kind="secondary"] *,
+      button[kind="secondary"] p,
+      button[kind="secondary"] div,
+      button[kind="secondary"] span {{
+        color: #0f1e36 !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+      }}
+
+      button[data-testid="stBaseButton-secondary"]:hover,
+      button[kind="secondary"]:hover {{
+        background-color: #f1f5f9 !important;
+        border-color: #0f1e36 !important;
+      }}
+
+      /* ========================================================= */
+      /* NOTICE & DISCLAIMER BOXES                                 */
+      /* ========================================================= */
       .stitch-notice {{
-        border: 1px solid #ead7aa;
-        background: var(--amberbg);
-        color: #77511a;
-        padding: 13px 16px;
-        border-radius: 10px;
-        font-size: 13px;
-        margin: 14px 0;
-        line-height: 1.5;
+        border: 2px solid #f59e0b !important;
+        border-left: 6px solid #d97706 !important;
+        background: #fffbeb !important;
+        color: #78350f !important;
+        padding: 14px 18px !important;
+        border-radius: 12px !important;
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+        margin: 16px 0 !important;
+        font-weight: 500 !important;
       }}
       .stitch-notice strong {{
-        color: #68440f;
+        color: #451a03 !important;
+        font-weight: 800 !important;
       }}
       .stitch-notice.good {{
-        border-color: #c5e6df;
-        background: #effaf7;
-        color: #22695e;
+        border-color: #10b981 !important;
+        border-left-color: #059669 !important;
+        background: #ecfdf5 !important;
+        color: #064e3b !important;
       }}
       .stitch-notice.bad {{
-        border-color: #efc7cf;
-        background: #fff4f5;
-        color: #92364b;
+        border-color: #f43f5e !important;
+        border-left-color: #e11d48 !important;
+        background: #fff1f2 !important;
+        color: #881337 !important;
       }}
 
-      /* Stitch Hero Container */
+      /* ========================================================= */
+      /* HERO CONTAINER & ART                                      */
+      /* ========================================================= */
       .stitch-hero {{
-        background: linear-gradient(115deg, #fff 0%, #fff 64%, #edf7f7 100%);
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 34px;
-        box-shadow: var(--shadow);
-        margin-bottom: 24px;
+        background: linear-gradient(115deg, #ffffff 0%, #ffffff 65%, #edf7f7 100%) !important;
+        border: 1.5px solid var(--line) !important;
+        border-radius: 20px !important;
+        padding: 36px !important;
+        box-shadow: var(--shadow) !important;
+        margin-bottom: 24px !important;
       }}
 
-      /* Abstract Colon Art Illustration from Stitch */
       .hero-art-container {{
-        background: #f0f7f7;
-        border-radius: 14px;
-        min-height: 190px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
+        background: #e6f4f4 !important;
+        border-radius: 16px !important;
+        min-height: 200px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 24px !important;
+        border: 1px solid #cce8e6 !important;
       }}
       .colon {{
         width: 190px;
         height: 150px;
         position: relative;
-        border: 13px solid #287d80;
+        border: 14px solid #168c88;
         border-radius: 46px 46px 32px 32px;
         border-bottom-color: transparent;
-        filter: drop-shadow(0 6px 0 #c6e4e1);
+        filter: drop-shadow(0 6px 0 #a7dcd9);
       }}
       .colon:before {{
         content: "";
         position: absolute;
-        left: -13px;
+        left: -14px;
         bottom: -9px;
-        width: 13px;
+        width: 14px;
         height: 48px;
-        background: #287d80;
+        background: #168c88;
         border-radius: 10px;
       }}
       .colon:after {{
         content: "";
         position: absolute;
         right: 28px;
-        bottom: -13px;
+        bottom: -14px;
         width: 46px;
-        height: 13px;
-        background: #287d80;
+        height: 14px;
+        background: #168c88;
         border-radius: 10px;
       }}
       .colon span {{
         position: absolute;
         right: 17px;
-        bottom: -27px;
+        bottom: -28px;
         width: 16px;
-        height: 27px;
-        background: #287d80;
+        height: 28px;
+        background: #168c88;
         border-radius: 0 0 9px 9px;
       }}
 
-      /* Stitch Card Component */
+      /* ========================================================= */
+      /* CARDS & PANELS                                            */
+      /* ========================================================= */
       .stitch-card {{
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 22px;
-        box-shadow: var(--shadow);
-        height: 100%;
+        background: #ffffff !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 14px !important;
+        padding: 24px !important;
+        box-shadow: var(--shadow) !important;
+        height: 100% !important;
+      }}
+      .stitch-card h3 {{
+        font-size: 19px !important;
+        color: var(--navy) !important;
+        font-weight: 750 !important;
+        margin-bottom: 8px !important;
+      }}
+      .stitch-card p {{
+        font-size: 16px !important;
+        color: var(--muted) !important;
+        line-height: 1.6 !important;
+        margin-bottom: 10px !important;
+      }}
+      .stitch-card small {{
+        font-size: 14px !important;
+        color: #475569 !important;
+        font-weight: 550 !important;
       }}
       .stitch-card .icon {{
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        background: var(--teal2);
-        color: var(--teal);
-        display: grid;
-        place-items: center;
-        font-size: 18px;
-        margin-bottom: 12px;
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 12px !important;
+        background: #ccfbf1 !important;
+        color: #0f766e !important;
+        display: grid !important;
+        place-items: center !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        margin-bottom: 14px !important;
       }}
 
-      /* Stitch Panels */
       .stitch-panel {{
-        background: #fff;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 24px;
-        margin-top: 16px;
-        box-shadow: var(--shadow);
+        background: #ffffff !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 14px !important;
+        padding: 24px !important;
+        margin-top: 16px !important;
+        box-shadow: var(--shadow) !important;
+      }}
+      .stitch-panel p {{
+        font-size: 16px !important;
+        color: var(--muted) !important;
+        line-height: 1.6 !important;
       }}
 
-      /* Stitch Stats Grid */
+      /* Stats display */
       .stitch-stat {{
-        padding: 14px;
-        background: #f6f9fb;
-        border-radius: 10px;
-        border: 1px solid var(--line);
-        text-align: center;
+        padding: 16px !important;
+        background: #f8fafc !important;
+        border-radius: 12px !important;
+        border: 1.5px solid var(--line) !important;
+        text-align: center !important;
       }}
       .stitch-stat b {{
-        display: block;
-        font-size: 24px;
-        color: var(--navy);
+        display: block !important;
+        font-size: 28px !important;
+        color: var(--navy) !important;
+        font-weight: 850 !important;
       }}
       .stitch-stat span {{
-        font-size: 12px;
-        color: var(--muted);
+        font-size: 14px !important;
+        color: var(--muted) !important;
+        font-weight: 600 !important;
       }}
 
-      /* Stitch Steps */
+      /* Step badges */
       .stitch-steps {{
         display: flex;
-        gap: 8px;
+        gap: 10px;
         flex-wrap: wrap;
-        margin: 15px 0;
+        margin: 16px 0;
       }}
       .stitch-step {{
-        font-size: 12px;
-        padding: 6px 12px;
-        border-radius: 20px;
-        background: #edf1f4;
-        color: #65788a;
+        font-size: 13px !important;
+        padding: 6px 14px !important;
+        border-radius: 20px !important;
+        background: #e2e8f0 !important;
+        color: #334155 !important;
+        font-weight: 600 !important;
       }}
       .stitch-step.current {{
-        background: var(--teal2);
-        color: #116d69;
-        font-weight: 800;
+        background: #ccfbf1 !important;
+        color: #0f766e !important;
+        font-weight: 800 !important;
       }}
       .stitch-step.done {{
-        background: #e8f5ef;
-        color: #26724e;
-        font-weight: 600;
+        background: #dcfce7 !important;
+        color: #166534 !important;
+        font-weight: 700 !important;
       }}
 
-      /* Pills */
+      /* Status Pills */
       .stitch-pill {{
-        display: inline-block;
-        border-radius: 30px;
-        padding: 4px 10px;
-        background: #edf1f4;
-        color: #586b7d;
-        font-size: 11px;
-        font-weight: 700;
+        display: inline-block !important;
+        border-radius: 30px !important;
+        padding: 6px 14px !important;
+        background: #e2e8f0 !important;
+        color: #1e293b !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
       }}
       .stitch-pill.warn {{
-        background: var(--amberbg);
-        color: var(--amber);
+        background: #fef3c7 !important;
+        color: #92400e !important;
+        border: 1px solid #fcd34d !important;
       }}
       .stitch-pill.good {{
-        background: #effaf7;
-        color: #22695e;
+        background: #dcfce7 !important;
+        color: #166534 !important;
+        border: 1px solid #86efac !important;
       }}
       .stitch-pill.bad {{
-        background: #fff4f5;
-        color: var(--red);
-      }}
-
-      /* Custom button styling */
-      button[kind="primary"] {{
-        background-color: var(--navy) !important;
-        border-color: var(--navy) !important;
-        color: #fff !important;
-        border-radius: 9px !important;
-        font-weight: 700 !important;
-      }}
-      button[kind="secondary"] {{
-        background-color: #fff !important;
-        border: 1px solid var(--navy) !important;
-        color: var(--navy) !important;
-        border-radius: 9px !important;
-        font-weight: 700 !important;
+        background: #fee2e2 !important;
+        color: #991b1b !important;
+        border: 1px solid #fca5a5 !important;
       }}
     </style>
     """
@@ -349,7 +458,7 @@ def apply_custom_styling() -> None:
 
 
 def render_disclaimer_banner() -> None:
-    """Render Stitch design notice banner."""
+    """Render Stitch design notice banner with high contrast."""
     st.markdown(
         f'<div class="stitch-notice"><strong>Research use only.</strong> {RESEARCH_DISCLAIMER_TEXT}</div>',
         unsafe_allow_html=True,
