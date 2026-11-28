@@ -10,7 +10,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 03:** Participant/cohort-aware splits and cryptographic test-set lock implementation (gated on Claude acceptance of Prompt 02 audit).
+- **Prompt 03:** Participant/cohort-aware splits and cryptographic test-set lock implementation (gated on human review of Prompt 02/02-R1 audit).
+
+---
+
+## [0.2.1-dev] - 2026-11-28
+
+### Added (Prompt 02-R1: Targeted Corrections to Data Audit)
+- Formally accepted Decision Record `D-005` in `DECISIONS.md` with three mandatory clinical caveats: (a) dataset-QC-passed limitation, (b) intended use restricted to adults >= 18 yrs, (c) post-surgery `t2` samples excluded.
+- Reconciled narrative report and machine summary JSON: eliminated hand-typed estimates and generated `reports/data_audit_report.md` programmatically from summary metrics.
+- Recomputed exact sample sum percentiles: verified that `reports/data_audit_summary.json` holds exact values (all samples median 0.000224836; eligible set median 0.000224286); smallest non-zero feature value is 0.000000000318; zero-sum sample is `SRS2267553` (flagged `to_exclude = yes`, not in eligible set).
+- Corrected demographic missingness narrative: identified `PRJNA763023` (100% Age, Gender, BMI) and `PRJNA608088` (100% Age, BMI) as 100% missing cohorts, and noted whole-cohort missingness shortcut risk.
+- Clarified longitudinal participant pairs: confirmed all 28 longitudinal pairs in `PRJDB4176` are 100% CRC patients.
+- Reconciled cohort definitions and distributions at dual granularities: 15 study accessions vs 17 subcohort keys (`reports/cohort_class_distribution.csv` updated with `study_name`, `country`, `subcohort_key`).
+- Classified abundance semantics into verified vs unverified sub-claims with direct quotes from workbook legend and DOI repository text; removed unverified claims of "mathematical validity" or "non-compositionality".
+- Relabeled 104 vs 105 contamination discrepancy as `DOCUMENTED_NONMATERIAL`, quoting legend sheet Cell `C9` verbatim and noting non-materiality for `D-005`.
+- Generated detailed exclusion reason cross-tabulation: `reports/exclusion_reason_by_cohort.csv` documenting reasons per cohort and accounting for all 8 multi-reason samples.
+- Regenerated `reports/participant_duplicates.csv` with one row per sample and verified that composite key `study_accession + "_" + individual_id` is 100% unique across all 2,340 samples except for the 28 longitudinal pairs.
+- Added automated consistency test suite `tests/test_report_consistency.py` (5/5 passed; total 13/13 tests passing across suite).
+- Formulated proposed policy `D-014` in `DECISIONS.md` and created cryptographic manifest `data/processed_manifest/checksums.json`; updated `.gitignore` to ignore processed matrices.
+- Executed environment check for `D-013` and documented failing import `_stats_pythran` due to Windows Smart App Control with safe alternatives (WSL2, Docker).
 
 ---
 

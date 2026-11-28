@@ -83,6 +83,10 @@ desktop.ini
 data/raw/
 data/raw/*
 
+# Processed Data Artifacts (Reproducible via scripts, tracked via manifests - D-014)
+data/processed/*.parquet
+data/processed/*.csv
+
 # Streamlit local runtime state
 .streamlit/secrets.toml
 
@@ -91,6 +95,8 @@ data/raw/*
 # =====================================================================
 !data/raw_manifest/
 !data/raw_manifest/**
+!data/processed_manifest/
+!data/processed_manifest/**
 !configs/
 !configs/**
 !reports/

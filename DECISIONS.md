@@ -16,7 +16,7 @@
 | **D-002** | Python Package Structure: `src/crc_analyst/` with Decoupled `app/` | **ACCEPTED** | 2026-11-28 |
 | **D-003** | Symptom Module Implemented as Deterministic Reviewed Rule Engine | **ACCEPTED** | 2026-11-28 |
 | **D-004** | Independent Routes and Absolute Prohibition of Combined Risk Score | **ACCEPTED** | 2026-11-28 |
-| **D-005** | Sample Exclusion Policy: `to_exclude` vs. `excluded` Handling | **PROPOSED** | 2026-11-28 |
+| **D-005** | Sample Exclusion Policy: `to_exclude` vs. `excluded` Handling | **ACCEPTED** | 2026-11-28 |
 | **D-006** | Final Test Set Evaluation Strategy | **PENDING DATA AUDIT** | 2026-11-28 |
 | **D-007** | Optional LLM Assistant: Disabled by Default with Explicit Consent | **ACCEPTED** | 2026-11-28 |
 | **D-008** | Search Engine Crawling Strategy and `robots.txt` Deployment Plan | **ACCEPTED** | 2026-11-28 |
@@ -25,6 +25,7 @@
 | **D-011** | Cryptographic Test-Set Lock File Mechanism | **ACCEPTED** | 2026-11-28 |
 | **D-012** | Input CSV Specification: Single-Row-Per-Profile Contract | **PROPOSED** | 2026-11-28 |
 | **D-013** | Windows Smart App Control (SAC) Impact on Python C-Extensions | **RECORDED / BLOCKED** | 2026-11-28 |
+| **D-014** | Processed Dataset Gitignore Policy and Cryptographic Manifest | **PROPOSED** | 2026-11-28 |
 
 ---
 
@@ -72,15 +73,14 @@
 ---
 
 ### D-005: Sample Exclusion Policy: `to_exclude` vs. `excluded` Handling
-- **Status:** PROPOSED (AUDIT COMPLETE — PENDING CLAUDE REVIEW GATE)
+- **Status:** ACCEPTED
 - **Context:** In MetaGenoPolis V16.0, metadata contains two separate flags: `excluded` (105 samples, experimental contamination) and `to_exclude` (202 samples, broader quality flag including contamination, read counts < 1M, mapping < 70%, pediatric patients < 18 yrs, and longitudinal post-surgery repeat samples `t2`).
-- **Audit Findings:** Prompt 02 verified that all 105 `excluded` samples are a strict subset of `to_exclude` (overlap = 105, diff = 0). The 97 additional exclusions in `to_exclude` comprise 22 pediatric samples (all from PRJNA397112), 28 post-surgery duplicate timepoints (PRJDB4176, `t2`), and low read depth / mapping failures.
-- **Alternatives Considered:**
-  1. Filter solely by `excluded` (CRC: 941, Healthy: 1,090, Adenoma: 204 — retains pediatric samples, post-surgery samples, and low-depth artifacts).
-  2. Filter by `to_exclude` (CRC: 897, Healthy: 1,056, Adenoma: 185 — primary binary cohort: 1,953).
-  3. Union of both flags (identical to `to_exclude`, exactly 202 excluded samples).
-- **Recommendation:** Adopt Alternative 2 (`to_exclude == 'yes'`). It cleanly removes known biological confounders and technical artifacts without discarding valid adult pre-treatment profiles.
-- **Consequences:** Once reviewed and accepted by Claude, `D-005` will transition to **ACCEPTED**, unlocking split generation in Prompt 03. All 211 adenoma samples remain strictly excluded from the binary training matrix.
+- **Policy Decision:** Exclude all samples with `to_exclude == 'yes'`. Adenoma samples (211 pre-exclusion, 185 post-exclusion) are preserved independently in `data/processed/adenoma_metadata.csv` and strictly excluded from the binary analysis matrix.
+- **Accepted Binary Cohort:** Yields exactly 1,953 binary adult samples (897 CRC, 1,056 Healthy).
+- **Mandatory Caveats Recorded:**
+  1. *Caveat A (Technical QC Limitation):* The model is trained on dataset-QC-passed samples only (high read depth >= 1M, gut catalog mapping >= 70%). Because the production web application accepts processed abundance CSVs and cannot independently verify raw read-depth or mapping quality, this must be explicitly documented as a clinical limitation in model cards and report disclaimers.
+  2. *Caveat B (Intended Use):* Intended use is strictly restricted to adults aged 18 and over. Pediatric samples (< 18 yrs) were excluded due to distinct developmental microbiome profiles.
+  3. *Caveat C (Post-Surgery Exclusion):* All 28 post-surgery longitudinal repeat samples (`timepoint == 't2'`) in `PRJDB4176` are excluded. The model reflects baseline pre-treatment microbiota and does not evaluate post-surgical anatomical resections.
 
 ---
 
@@ -147,6 +147,26 @@
 
 ### D-013: Windows Smart App Control (SAC) Impact on Python C-Extensions
 - **Status:** RECORDED / BLOCKED ON HOST
-- **Context:** During Prompt 01 environment verification on Windows 11, Windows Defender Code Integrity blocked the loading of unsigned C-extension DLLs (`.pyd`) from packages such as NumPy Random, Pandas, SciPy, and Scikit-learn, throwing `ImportError: DLL load failed while importing ...: An Application Control policy has blocked this file.`
-- **Underlying Cause:** Smart App Control (SAC) is active in Enforced mode (`VerifiedAndReputablePolicyState: 1`, `UsermodeCodeIntegrityPolicyEnforcementStatus: 2`). Standard PyPI wheels are not Authenticode code-signed.
-- **Consequences & Remediation:** Pure Python modules, configuration loading, cryptographic manifests, and test harnesses run successfully. To execute compiled machine learning C-extensions locally, the user must set Smart App Control to **Evaluation** or **Off** in Windows Security settings, or run inside WSL / a containerized environment.
+- **Context:** During Prompt 01 and Prompt 02-R1 environment verification on Windows 11, Windows Defender Code Integrity blocked the loading of unsigned C-extension DLLs (`.pyd`) from packages such as NumPy Random, SciPy (`_stats_pythran`), and Scikit-learn, throwing:
+  ```text
+  ImportError: DLL load failed while importing _stats_pythran: An Application Control policy has blocked this file.
+  ```
+- **Underlying Cause:** Smart App Control (SAC) is active in Enforced mode (`VerifiedAndReputablePolicyState: 1`, `UsermodeCodeIntegrityPolicyEnforcementStatus: 2`). Standard PyPI binary wheels are not Authenticode code-signed.
+- **Consequences & Safe Execution Options:**
+  1. *Operating System Security Policy:* Operating system security features (Smart App Control, Windows Defender Application Control) must NOT be disabled.
+  2. *Safer Alternatives for ML Execution:*
+     - **Option 1 (Recommended):** WSL2 (Windows Subsystem for Linux, Ubuntu). PyPI Linux binary `.so` wheels are not subject to Windows WDAC DLL policy.
+     - **Option 2:** Dev Container / Docker on Linux.
+     - **Option 3:** Dedicated external Linux/macOS compute machine.
+  3. *Pure Python Fallback:* Pure Python routines, configuration loaders, data auditing, OpenPyXL, PyArrow, and Pytest suites continue to execute locally with 100% determinism.
+
+---
+
+### D-014: Processed Dataset Gitignore Policy and Cryptographic Manifest
+- **Status:** PROPOSED
+- **Context:** Large processed data files (`analysis_matrix.parquet` is 7.4 MB, `sample_metadata.csv` is 603 KB) should not bloat Git commit history or risk repository drift.
+- **Policy Specification:**
+  1. `data/processed/*.parquet` and `data/processed/*.csv` are ignored by `.gitignore`.
+  2. All processed artifacts are generated deterministically by `python -m crc_analyst.data_audit` from immutable raw files.
+  3. Verifiable reproducibility is maintained by committing cryptographic SHA-256 manifests in `data/processed_manifest/checksums.json`.
+- **Consequences:** Prior commit history remains untouched (no history rewrite); future generated processed matrices are gitignored and validated against `data/processed_manifest/checksums.json`.

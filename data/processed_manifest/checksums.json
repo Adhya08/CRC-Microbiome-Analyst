@@ -1,0 +1,19 @@
+{
+  "adenoma_metadata.csv": {
+    "size_bytes": 52854,
+    "sha256": "f294c6b50cdb33f2ffc4131cb4e622c70e2336a4a6392569c3f7ff5a75701249"
+  },
+  "analysis_matrix.parquet": {
+    "size_bytes": 7429153,
+    "sha256": "3c5796f888943eead80281e9008decf7ee239f2a4bee6b560710079d24e4d2b2",
+    "content_hash": "3c5796f888943eead80281e9008decf7ee239f2a4bee6b560710079d24e4d2b2"
+  },
+  "feature_annotations.csv": {
+    "size_bytes": 748249,
+    "sha256": "ea5f8844168fe785d1281ee1fd37a5eecda033ba4186341b5f8c5467f849a78b"
+  },
+  "sample_metadata.csv": {
+    "size_bytes": 603370,
+    "sha256": "4a66b3b3c8573c7cb9541a892ca5349eb51bcd638108c144eb3a53f34fbead5c"
+  }
+}

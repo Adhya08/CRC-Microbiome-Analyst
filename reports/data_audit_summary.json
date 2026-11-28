@@ -867,7 +867,9 @@
     "sample_sum_max": 0.0003418008443230955,
     "feature_prev_min": 1,
     "feature_prev_median": 58,
-    "feature_prev_max": 2275
+    "feature_prev_max": 2275,
+    "min_nonzero_feature_value": 3.18305326836258e-10,
+    "zero_sum_sample_id": "SRS2267553"
   },
   "msp_annotation_metrics": {
     "annotation_count": 2543,
@@ -936,8 +938,8 @@
       "attribute": "Contamination Excluded Samples (excluded=yes)",
       "reported_value": "105",
       "verified_value": "105",
-      "status": "RESOLVED_DISCREPANCY",
-      "notes": "Metadata column contains exactly 105 samples flagged 'yes'. The legend text notes '104 samples contaminated'. Verified count is 105."
+      "status": "DOCUMENTED_NONMATERIAL",
+      "notes": "Workbook sheet 'legend', Cell C9 states verbatim: '104 samples contaminated (experimental contamination between samples during sample processing)'. Column 'excluded' contains exactly 105 samples flagged 'yes'. The 1-sample difference is an unexplained raw metadata curation note discrepancy. It does not affect the eligible set under D-005 because 100% (105/105) are inside to_exclude."
     },
     {
       "attribute": "Broader Excluded Samples (to_exclude=yes)",
@@ -1020,8 +1022,36 @@
       "attribute": "Abundance Measurement Semantics",
       "reported_value": "Unverified",
       "verified_value": "Meteor Mean Marker Gene Normalized Coverage Signal",
-      "status": "RESOLVED_DISCREPANCY",
-      "notes": "MetaGenoPolis pipeline calculates mean normalized coverage across core marker genes per MSP. Zero fraction is 89.80%. Values are non-negative floats, sample sums ~0.0002."
+      "status": "VERIFIED_PARTIAL",
+      "notes": "Mean signal of marker genes per MSP is VERIFIED per MetaGenoPolis publication; 100 core marker genes is UNVERIFIED in local files; exact normalization formula is UNVERIFIED; compositionality status is UNVERIFIED (sample sums vary between 0.000067 and 0.000341 in eligible set)."
     }
-  ]
+  ],
+  "eligible_cohort_metrics": {
+    "sample_count": 1953,
+    "sample_sum_min": 6.757967489327645e-05,
+    "sample_sum_p05": 0.0001703749778156512,
+    "sample_sum_median": 0.0002242859369930144,
+    "sample_sum_p95": 0.00027597895057832967,
+    "sample_sum_max": 0.0003418008443230955,
+    "min_nonzero_feature_value": 3.18305326836258e-10
+  },
+  "exclusion_breakdown": {
+    "total_to_exclude": 202,
+    "marginal_counts": {
+      "contamination": 105,
+      "pediatric_<18": 22,
+      "post_surgery_t2": 28,
+      "low_qc_read_or_mapping": 55
+    },
+    "mutually_exclusive_counts": {
+      "only_contamination": 97,
+      "only_pediatric_<18": 19,
+      "only_post_surgery_t2": 28,
+      "only_low_qc": 50,
+      "contamination_and_pediatric": 3,
+      "contamination_and_low_qc": 5
+    },
+    "samples_with_multiple_reasons": 8,
+    "non_contaminated_exclusions": 97
+  }
 }

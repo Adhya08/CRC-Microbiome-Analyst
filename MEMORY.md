@@ -2,15 +2,15 @@
 
 **Document ID:** MEM-001  
 **Project:** CRC Analyst  
-**Current Phase:** Prompt 02 (Scientific Data Audit and Verified Analysis Matrix)  
-**Status:** PROMPT 02 AUDIT COMPLETE — PENDING CLAUDE REVIEW GATE (D-005)  
+**Current Phase:** Prompt 02-R1 (Targeted Corrections to Scientific Data Audit)  
+**Status:** PROMPT 02-R1 COMPLETED / D-005 ACCEPTED / AWAITING HUMAN AUDIT ACCEPTANCE  
 **Last Verified:** 2026-11-28  
 
 ---
 
 ## 1. Current Verified Project State
 
-- **Implementation Status:** Scientific data audit completed deterministically. Processed analysis matrix, isolated adenoma records, aligned taxonomic annotations, demographic missingness reports, participant duplicate audits, cohort distribution summaries, and figures are fully generated and verified.
+- **Implementation Status:** Scientific data audit and Prompt 02-R1 targeted corrections completed. Decision Record `D-005` is formally **ACCEPTED** with three mandatory caveats. `reports/data_audit_report.md` is strictly generated from data summaries without hand-typed estimates. Reports, exclusion reason breakdowns, participant duplicate tables (single row per sample), and cohort class distributions at dual granularities are verified. Cryptographic manifest for processed data created under proposed policy `D-014`.
 - **Python Runtime:** Python 3.13.12 active in `.venv` (`C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Scripts\python.exe`).
 - **Core Library Package:** `crc-analyst` installed in editable mode (`pip install -e .` -> version `0.1.0.dev0`).
 - **Raw Data Files Verified (Read-Only in `data/raw/`):**
@@ -22,10 +22,12 @@
   - `data/processed/sample_metadata.csv` (603 KB, 2,340 samples, all 34 original columns + `target_binary`, `is_adenoma`, `eligible_primary_proposed`).
   - `data/processed/adenoma_metadata.csv` (52 KB, 211 adenoma records isolated from binary analysis).
   - `data/processed/feature_annotations.csv` (748 KB, 2,543 GTDB r220 annotations aligned to matrix columns).
+  - `data/processed_manifest/checksums.json` (SHA-256 hashes of all processed files).
 - **Automated Tests:**
-  - `tests/test_data_integrity.py`: 8/8 tests passed (100% pass rate in 26.94s).
-  - `tests/test_environment.py`: pure-Python tests passing.
-  - `ruff check src/ tests/`: clean.
+  - `tests/test_report_consistency.py`: 5/5 passed.
+  - `tests/test_data_integrity.py`: 8/8 passed.
+  - Overall test suite: 13 passed in 2.88s.
+  - `ruff check src/ tests/`: 100% clean (0 errors).
 
 ---
 

@@ -62,26 +62,29 @@ flowchart TD
 
 ---
 
-### [DONE-VERIFIED / PENDING CLAUDE REVIEW GATE] Prompt 02 — Raw Dataset Audit, Exclusions, Annotations & Matrix
+### [DONE-VERIFIED / D-005 ACCEPTED] Prompt 02 & Prompt 02-R1 — Raw Dataset Audit, Targeted Corrections & Matrix
 - [x] Prerequisite: Prompt 01 passed; raw files present with matching SHA-256 checksums.
-- [!] **CLAUDE REVIEW GATE (ACTIVE):** Audit complete; waiting for Claude / user review to accept D-005 before Prompt 03.
+- [x] **D-005 Formally ACCEPTED:** Policy excludes `to_exclude == yes`; adenomas preserved separately; 3 mandatory caveats recorded.
 - [x] Inspect metadata workbook sheets, legend, header types, and column mappings (3 sheets, 34 columns).
-- [x] Audit abundance TSV: 2,340 sample columns, 2,543 MSP rows, 89.80% zeros, sample sums median 0.00020.
+- [x] Audit abundance TSV: 2,340 sample columns, 2,543 MSP rows, 89.80% zeros, sample sums recomputed and verified.
 - [x] Verify exact join: 100% match between metadata sample IDs and abundance TSV columns (0 diff).
 - [x] Verify exact join: 100% match between abundance MSP IDs and GTDB r220 annotations (0 diff).
-- [x] Investigate abundance measurement semantics: Meteor mean normalized gene signal across 100 core marker genes.
+- [x] Investigate abundance measurement semantics: classified into verified vs unverified sub-claims with exact quotes.
 - [x] Cross-tabulate `excluded` vs. `to_exclude`: 105 contamination samples strictly subsumed in 202 `to_exclude` samples.
-- [x] Resolve 104 vs 105 discrepancy: workbook column contains 105 `yes`, legend text notes 104.
+- [x] Relabel 104 vs 105 discrepancy as `DOCUMENTED_NONMATERIAL`: legend sheet Cell C9 states 104; column contains 105.
 - [x] Audit demographic missingness: Age 218 (9.3%), Gender 240 (10.3%), BMI 270 (11.5%) (`reports/demographic_missingness.csv`).
-- [x] Identify repeated participants: 28 true longitudinal timepoint pairs (PRJDB4176), 18 cross-study local ID collisions (`reports/participant_duplicates.csv`).
-- [x] Analyze cohorts and single-class confounding: PRJNA397112 (IND healthy-only) vs PRJNA531273 (IND CRC-only) (`reports/cohort_class_distribution.csv`).
+- [x] Corrected demographic narrative: PRJNA763023 (100% Age/Gender/BMI) and PRJNA608088 (100% Age/BMI) are 100% missing cohorts.
+- [x] Identify repeated participants: 28 true longitudinal timepoint pairs (all CRC in PRJDB4176), 18 cross-study local ID collisions (`reports/participant_duplicates.csv` regenerated with 1 row per sample).
+- [x] Analyze cohorts at dual granularities: 15 study accessions vs 17 subcohort keys (`reports/cohort_class_distribution.csv`).
+- [x] Document exclusion reasons by cohort and overlaps: `reports/exclusion_reason_by_cohort.csv` produced.
 - [x] Build aligned analysis matrix: `data/processed/analysis_matrix.parquet` (2,340 samples × 2,543 MSPs).
 - [x] Save `data/processed/sample_metadata.csv` (with `target_binary`, `is_adenoma`, `eligible_primary_proposed`).
 - [x] Save `data/processed/feature_annotations.csv` and `data/processed/adenoma_metadata.csv`.
-- [x] Deliver `reports/data_audit_report.md` and `reports/data_audit_summary.json`.
+- [x] Create cryptographic manifest for processed datasets: `data/processed_manifest/checksums.json` under proposed policy `D-014`.
+- [x] Deliver `reports/data_audit_report.md` (programmatically generated) and `reports/data_audit_summary.json`.
 - [x] Generate publication-quality audit figures in `reports/figures/`.
 - [x] Implement executed Jupyter notebook `notebooks/01_data_audit.ipynb`.
-- [x] Pass automated data integrity test suite: `pytest -v tests/test_data_integrity.py` (8/8 passed).
+- [x] Pass automated test suites: `pytest -v tests/test_data_integrity.py tests/test_report_consistency.py` (13/13 passed).
 
 ---
 

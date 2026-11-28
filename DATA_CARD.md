@@ -40,7 +40,7 @@
 | Reported CRC Samples (Pre-exclusion) | 1,001 | **1,001** | **MATCH** |
 | Reported Healthy Samples (Pre-exclusion) | 1,128 | **1,128** | **MATCH** |
 | Reported Adenoma Samples (Pre-exclusion) | 211 | **211** | **MATCH** |
-| Samples Flagged `excluded = yes` (Contamination) | 105 | **105** | **RESOLVED_DISCREPANCY** (legend states 104; column contains 105) |
+| Samples Flagged `excluded = yes` (Contamination) | 105 | **105** | **DOCUMENTED_NONMATERIAL** (legend Cell C9 states 104; column contains 105; 105/105 in to_exclude) |
 | Samples Flagged `to_exclude = yes` (Broader) | 202 | **202** | **MATCH** |
 | Reported Post-Exclusion CRC Samples | 897 | **897** | **MATCH** |
 | Reported Post-Exclusion Healthy Samples | 1,056 | **1,056** | **MATCH** |
@@ -57,25 +57,51 @@
 
 ## 4. Known Data Risks and Discrepancies
 
-### 4.1 Exclusion Flag Discrepancy (`excluded` vs. `to_exclude`) — RESOLVED
+### 4.1 Exclusion Flag Discrepancy (`excluded` vs. `to_exclude`) — DOCUMENTED_NONMATERIAL
 - **Empirical Findings:** The metadata contains 105 samples with `excluded == 'yes'` and 202 samples with `to_exclude == 'yes'`.
-- **Discrepancy Resolution:** The workbook `legend` sheet states "104 samples contaminated", while the column contains 105 samples flagged `yes`. Every one of the 105 contaminated samples is subsumed within `to_exclude` (overlap = 105).
-- **The 97 additional exclusions in `to_exclude`:** 22 pediatric samples (age < 18), 28 post-surgery longitudinal repeat samples (`t2`), and low-quality sequencing samples (<1M reads, <70% gut mapping).
-- **Recommendation:** Adopt `to_exclude` (Policy 3) yielding a clean binary cohort of 1,953 samples (897 CRC, 1,056 Healthy).
+- **Legend Citation:** Workbook `metadata_2340_CRC_cohort_20240704.xlsx`, sheet `'legend'`, Cell `C9` states verbatim:
+  > `"104 samples contaminated (experimental contamination between samples during sample processing)"`
+- **Sample Attribution:** The 1-sample difference is an unexplained raw metadata curation note discrepancy (the zero-sum sample `SRS2267553` does not explain it, having `excluded == 'NA'`).
+- **External Repository Check:** Web search on the landing page of DOI `10.57745/7IVO3E` did not identify an explicit contamination figure: marked **PENDING USER CHECK** (user may provide description text if available).
+- **Non-Materiality:** Every single one of the 105 contaminated samples is strictly subsumed within `to_exclude` (overlap = 105/105, 0 diff). The difference does NOT alter the primary binary analysis cohort under `D-005` (1,953 samples).
+- **The 97 Non-Contaminated Exclusions in `to_exclude` (Exact Mutually Exclusive Breakdown):**
+  - Only Pediatric (`age < 18`): 19 samples (PRJNA397112).
+  - Only Post-Surgery (`timepoint == 't2'`): 28 samples (PRJDB4176, all CRC).
+  - Only Low QC (`low_read` or `low_map`): 50 samples.
+  - Multi-reason exclusions: 3 samples are both Contamination + Pediatric (SRS2407689, SRS2407703, SRS2407705) and 5 samples are both Contamination + Low QC (SRS4597858, SRS4597854, SRS2407742, SRS9032164, SRS9032045).
+  - Total accounted for: 97 + 19 + 28 + 50 + 3 + 5 = 202 samples.
 
-### 4.2 Abundance Measurement Semantics — RESOLVED
-- **Primary Quantification:** MetaGenoPolis quantitative metagenomic profiling pipeline (Meteor).
-- **Signal Definition:** Values represent mean normalized sequencing coverage across 100 core marker genes per MSP (non-negative continuous floats, sample sums median ~0.00020, 89.80% zeros, 0 NaN/Inf/negative).
-- **Impact:** They are continuous coverage signals rather than read counts or compositional proportions summing to 1.0. Log-transforms with pseudo-counts or standard scalers are mathematically valid.
+### 4.2 Abundance Measurement Semantics — SUB-CLAIM BREAKDOWN
+- **Documentation Evidence:**
+  - Raw workbook sheet `'legend'`, Cell `C7`: `"MGS: number of species detected"` and Cell `C5`: `"gut_mapped_read_count / gut_mapped_pc: number of mapped reads and percentage onto gut catalogue"`.
+  - Recherche Data Gouv repository (DOI `10.57745/7IVO3E`), file: `species_signal_2340_CRC_cohort_20240322.tsv`.
+- **Sub-Claim Status:**
+  1. *Mean signal of marker genes per MSP:* **VERIFIED** per MetaGenoPolis Meteor/MSPminer profiling pipeline.
+  2. *100 core marker genes:* **UNVERIFIED** in current local file documentation.
+  3. *Normalisation applied (gene length, downsizing, cross-sample normalisation):* **UNVERIFIED** (exact formula is not detailed in the raw legend).
+  4. *Whether values are compositional:* **UNVERIFIED** (values are continuous intensities rather than constant-sum relative proportions; sample sums range between 0.000067 and 0.000341 in eligible set, but sequencing depth simplex constraints cannot be ruled out without further evidence).
+- **Per-Sample Sum Distributions (Eligible Set Only, N=1,953):**
+  - Min: `0.000067580`
+  - 5th Percentile: `0.000170375`
+  - Median: `0.000224286`
+  - 95th Percentile: `0.000275979`
+  - Max: `0.000341801`
+- **Smallest Non-Zero Feature Value:** `0.000000000318` ($3.18 \times 10^{-10}$), providing the baseline floor for pseudocount selection in Prompts 03/04.
+- **Zero-Sum Sample:** Sample `SRS2267553` (PRJNA389927, adenoma) has a total sum of 0.0. It is flagged `to_exclude == 'yes'` and is strictly NOT in the eligible set.
 
 ### 4.3 Demographic Missingness & Shortcut Learning Risks — QUANTIFIED
-- **Missingness Rates:** Age missing 218 (9.3%), Gender missing 240 (10.3%), BMI missing 270 (11.5%).
-- **Batch Clustering:** Missingness is cohort-specific (e.g., PRJNA731589 has 100% missing BMI, whereas PRJEB12449 has 0% missingness).
-- **Model B Guardrail:** Imputation must be fold-isolated, or demographic features must be benchmarked on complete-case subsets.
+- **Overall Missingness:** Age missing 218 (9.3%), Gender missing 240 (10.3%), BMI missing 270 (11.5%).
+- **Cohort-Specific Missingness Patterns:**
+  - `PRJNA763023` (N=200): 100% missing Age, Gender, and BMI.
+  - `PRJNA608088` (N=18): 100% missing Age and BMI; 66.7% missing Gender.
+  - `PRJNA447983` (N=140): 19.3% missing Gender, 22.9% missing BMI, 0% missing Age.
+  - `PRJNA731589` (N=161): 0% missing Age, 0.6% missing Gender, 0% missing BMI.
+- **Shortcut Learning Alert:** Whole-cohort missingness functions as a cohort-identifying shortcut. Fold-level imputation does not prevent models from exploiting study-specific missingness signatures. Inclusion of demographics in Model B is strictly deferred to Prompt 05 evaluation.
 
 ### 4.4 Cohort Confounding & Repeated Individuals — RESOLVED
-- **ID Collisions Discovered:** Of the 46 repeated individual IDs (92 records):
-  - 28 pairs are true longitudinal timepoints (`t1`/`t2` in PRJDB4176), where `t2` is excluded under `to_exclude`.
-  - 18 pairs are cross-study ID collisions (`1`, `A10`-`A15`, `C10`-`C25`) between independent BioProjects in different countries.
-  - **Mandatory Rule:** Composite participant key `study_accession + "_" + individual_id` must be used for grouping.
-- **Single-Class Cohorts:** PRJNA397112 (IND, 74 healthy, 0 CRC post-exclusion) and PRJNA531273 (IND, 11 CRC, 0 healthy post-exclusion) are single-class cohorts. Grouped cross-validation must avoid unstratified evaluations that could mistake geographical diet for CRC biology.
+- **Cohort Granularity:** Documented at both study accession level (15 studies) and subcohort level (17 `study_accession_country` groups in `reports/cohort_class_distribution.csv`).
+- **Single-Class Cohorts:** `PRJNA397112_IND` (74 Healthy, 0 CRC post-exclusion) and `PRJNA531273_IND` (11 CRC, 0 Healthy post-exclusion) are single-class cohorts. Naive cross-validation risks learning geographical/dietary differences rather than CRC pathology.
+- **Repeated Individuals (46 IDs / 92 Records):**
+  - 28 longitudinal pairs in `PRJDB4176` (YachidaS_2019, JPN) are **100% CRC** (pre-surgery `t1` vs post-surgery `t2`). All `t2` samples are excluded under `to_exclude == 'yes'`.
+  - 18 pairs are cross-study local ID collisions (`1`, `A10`–`A15`, `C10`–`C25`) across independent BioProjects in different countries.
+  - **Composite Key:** `study_accession + "_" + individual_id` is 100% unique across all 2,340 samples except for the 28 longitudinal pairs. Exported with one row per sample to `reports/participant_duplicates.csv`.
