@@ -48,6 +48,8 @@ The following commands represent the canonical project CLI interface. Until Prom
 | **Code Linting** | `ruff check src/ app/ tests/` | [TO BE VERIFIED in Prompt 01] |
 | **Data Integrity Audit**| `python -m crc_analyst.data_audit` | [TO BE VERIFIED in Prompt 02] |
 | **Generate Splits** | `python -m crc_analyst.splits.generate`| [TO BE VERIFIED in Prompt 03] |
+| **Package for Kaggle** | `python scripts/package_for_kaggle.py --mode <mode>` | [VERIFIED in Prompt K00] |
+| **Ingest Kaggle Run** | `python scripts/ingest_kaggle_run.py --phase <phase>` | [VERIFIED in Prompt K00] |
 | **Check Kaggle Auth** | `python scripts/check_kaggle_auth.py` | [VERIFIED in Prompt 03A] |
 | **Stage Kaggle Dataset** | `python scripts/kaggle_prepare_dataset.py` | [VERIFIED in Prompt 03A] |
 | **Push Kaggle Kernel** | `python scripts/kaggle_push.py --all --confirm` | [VERIFIED in Prompt 03A] |

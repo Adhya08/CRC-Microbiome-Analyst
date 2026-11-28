@@ -1,0 +1,125 @@
+"""Kaggle Run Ingest Utility for CRC Analyst.
+
+Verifies SHA-256 hashes of returned Kaggle artifacts, extracts environments,
+records provenance, and populates destination folders.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import zipfile
+from pathlib import Path
+from typing import Any
+
+from crc_analyst.config import REPO_ROOT
+
+
+def compute_sha256(filepath: Path) -> str:
+    h = hashlib.sha256()
+    with open(filepath, "rb") as f:
+        while chunk := f.read(65536):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ingest_phase_outputs(phase_name: str, zip_path: Path | None = None) -> dict[str, Any]:
+    print(f"=== Ingesting Kaggle Run Outputs for Phase: {phase_name} ===")
+    run_dir = REPO_ROOT / "reports" / "kaggle_runs" / phase_name
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    if zip_path is None:
+        cand_zip = run_dir / f"{phase_name}_outputs.zip"
+        if cand_zip.exists():
+            zip_path = cand_zip
+        else:
+            # Check if files already extracted
+            cand_manifest = run_dir / "outputs_manifest.json"
+            if not cand_manifest.exists():
+                raise FileNotFoundError(
+                    f"No output zip or manifest found for phase {phase_name} in {run_dir}. "
+                    f"Please place {phase_name}_outputs.zip in {run_dir}"
+                )
+
+    if zip_path and zip_path.exists():
+        print(f"Extracting output archive: {zip_path}")
+        with zipfile.ZipFile(zip_path, "r") as zf:
+            zf.extractall(run_dir)
+
+    manifest_path = run_dir / "outputs_manifest.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Missing outputs_manifest.json in {run_dir}")
+
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        manifest = json.load(f)
+
+    files_meta = manifest.get("files", {})
+    verified_files = []
+
+    print("\n--- Verifying Cryptographic Hashes (SHA-256) ---")
+    for rel_path, meta in files_meta.items():
+        actual_path = run_dir / rel_path
+        if not actual_path.exists():
+            raise FileNotFoundError(f"Verification Failed: Missing artifact '{rel_path}'")
+        actual_hash = compute_sha256(actual_path)
+        expected_hash = meta["sha256"]
+        if actual_hash != expected_hash:
+            raise ValueError(
+                f"SECURITY ABORT: Hash mismatch for '{rel_path}'!\n"
+                f"Expected: {expected_hash}\n"
+                f"Actual:   {actual_hash}"
+            )
+        verified_files.append(rel_path)
+        print(f"  PASS: {rel_path} ({actual_hash[:16]}...)")
+
+    # Ingest environment info
+    env_path = run_dir / "kaggle_env.json"
+    env_info = {}
+    if env_path.exists():
+        with open(env_path, "r", encoding="utf-8") as f:
+            env_info = json.load(f)
+        print("\n--- Kaggle Environment Recorded ---")
+        print(f"  Platform: {env_info.get('platform')}")
+        libs = env_info.get("library_versions", {})
+        print(f"  scikit-learn : {libs.get('sklearn')}")
+        print(f"  numpy        : {libs.get('numpy')}")
+        print(f"  pandas       : {libs.get('pandas')}")
+
+        # Update candidate requirements-inference.txt
+        if libs.get("sklearn") and libs.get("numpy") and libs.get("pandas"):
+            inf_req = REPO_ROOT / "requirements-inference.txt"
+            with open(inf_req, "w", encoding="utf-8") as f:
+                f.write("# Pinned runtime inference dependencies recorded from Kaggle training run\n")
+                f.write(f"numpy=={libs.get('numpy')}\n")
+                f.write(f"pandas=={libs.get('pandas')}\n")
+                f.write(f"scikit-learn=={libs.get('sklearn')}\n")
+                if libs.get("pyarrow"):
+                    f.write(f"pyarrow=={libs.get('pyarrow')}\n")
+            print(f"  Updated: {inf_req}")
+
+    print(f"\nSUCCESS: Phase {phase_name} outputs verified ({len(verified_files)} files).")
+    return {
+        "phase": phase_name,
+        "verified_files": verified_files,
+        "env_info": env_info,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Ingest and verify Kaggle run outputs.")
+    parser.add_argument("--phase", required=True, help="Phase identifier (e.g. K00, 03, 04, 05, 06A, 06B).")
+    parser.add_argument("--zip", default=None, help="Path to outputs zip archive.")
+    args = parser.parse_args()
+
+    zip_p = Path(args.zip) if args.zip else None
+    try:
+        ingest_phase_outputs(args.phase, zip_p)
+    except (ValueError, FileNotFoundError, OSError) as e:
+        print(f"ERROR: Ingestion failed: {e}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

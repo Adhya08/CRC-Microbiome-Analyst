@@ -1,0 +1,26 @@
+{
+  "package_type": "full-processed",
+  "intended_use": "Prompt 03-K split generation ONLY",
+  "created_at_utc": "2026-11-28T12:36:38.267220+00:00",
+  "git_commit": "9b5aa190c8c10cd448d4bfcd55eccf4bdf321536",
+  "zip_sha256": "d102a52e0bcb1c95f8969b837a2fe5c55a70f399df36be3fedf5415389d5b9e1",
+  "file_count": 4,
+  "files": {
+    "analysis_matrix.parquet": {
+      "size_bytes": 7429153,
+      "sha256": "3c5796f888943eead80281e9008decf7ee239f2a4bee6b560710079d24e4d2b2"
+    },
+    "sample_metadata.csv": {
+      "size_bytes": 603370,
+      "sha256": "4a66b3b3c8573c7cb9541a892ca5349eb51bcd638108c144eb3a53f34fbead5c"
+    },
+    "feature_annotations.csv": {
+      "size_bytes": 748249,
+      "sha256": "ea5f8844168fe785d1281ee1fd37a5eecda033ba4186341b5f8c5467f849a78b"
+    },
+    "raw_checksums.json": {
+      "size_bytes": 1440,
+      "sha256": "4ec49b7a88c4d960fec24a0e69d63de33b046526614a5cadd9ab9e3b6af36eea"
+    }
+  }
+}

@@ -10,10 +10,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 03:** Participant/cohort-aware splits and cryptographic test-set lock implementation (gated on human review of Prompt 02/02-R1 audit).
-- **Prompt 04:** Baseline Model A training (microbiome-only) using local WSL or Kaggle cloud.
+- **Prompt K00 (INGEST):** Ingest and verify smoke test outputs from Kaggle, pin `requirements-inference.txt`.
+- **Prompt 03-K:** Participant/cohort-aware splits and cryptographic test-set lock implementation on Kaggle.
 
 ---
+
+## [0.3.1-dev] - 2026-11-28
+
+### Added (Prompt K00: Kaggle Execution Protocol & Packaging Tools — MODE: BUILD)
+- Implemented multi-mode packaging tool `scripts/package_for_kaggle.py` supporting `code`, `full-processed`, `dev-data`, `test-only`, and `artifacts` modes with SHA-256 manifests.
+- Implemented packaging test suite `tests/test_packaging.py` (6/6 passed): verified exclusion of `.env`, secrets, `.git`, `__pycache__`, and verified anti-leakage invariant that `dev-data` contains zero test partition rows.
+- Implemented Kaggle runtime runner `src/crc_analyst/kaggle_runtime.py` and `notebooks/kaggle/_runner_template.py`: automated telemetry capture (`kaggle_env.json`), input SHA-256 manifest validation, `sys.path` injection, and output packaging with `outputs_manifest.json`.
+- Implemented smoke test CLI `python -m crc_analyst.kaggle_runtime smoke` to verify environment, imports, and StratifiedGroupKFold in Kaggle runtime.
+- Implemented ingest automation tool `scripts/ingest_kaggle_run.py` to verify output hashes and record runtime library versions.
+- Authored comprehensive Kaggle manual `docs/KAGGLE_RUNBOOK.md` covering UI procedures, checklists, and safety boundaries.
+- Built initial packages `crc_analyst_code.zip` (47,824 B, SHA-256: `96eeeba5...`) and `crc_analyst_data_full.zip` (6,652,154 B, SHA-256: `d102a52e...`).
+- Formulated `D-016` (PROPOSED: CPU default) and `D-017` (PROPOSED: Pinned inference requirements & portable export) in `DECISIONS.md`.
+- Updated `ARCHITECTURE.md`, `AGENTS.md`, `TESTING.md`, `TASKS.md`, and `MEMORY.md`.
 
 ## [0.3.0-dev] - 2026-11-28
 

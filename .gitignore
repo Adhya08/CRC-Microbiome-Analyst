@@ -88,6 +88,8 @@ data/processed/*.parquet
 data/processed/*.csv
 kaggle/dataset/staging/
 reports/kaggle_runs/
+kaggle/packages/*.zip
+kaggle/downloaded_output/
 artifacts/
 *.log
 
