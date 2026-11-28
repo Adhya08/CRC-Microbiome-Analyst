@@ -1,0 +1,17 @@
+# robots.txt template for CRC Analyst Research Prototype
+# =====================================================================
+# PURPOSE:
+# Discourage public search engine crawlers from indexing the research prototype
+# to prevent confusion with clinical diagnostic services.
+#
+# DEPLOYMENT PLAN:
+# 1. This file must be served at the root URL (https://<host>/robots.txt)
+#    by the chosen hosting stack (reverse proxy, web server, or static asset host).
+# 2. Prompt 14 verifies the live HTTP 200 response upon deployment.
+# 3. NOTICE: robots.txt is NOT an access control mechanism. It provides
+#    advisory instructions to compliant search engine crawlers. It does not
+#    restrict unauthorized HTTP access and MUST NOT list sensitive private URLs.
+# =====================================================================
+
+User-agent: *
+Disallow: /
