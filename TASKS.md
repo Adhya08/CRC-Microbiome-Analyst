@@ -230,8 +230,13 @@ flowchart TD
 
 ---
 
-### [NOT STARTED] Prompt 15 — Demo, README, Model Card, Limitations & Pitch
-- [ ] Prerequisite: Prompt 14 complete.
+### [COMPLETED] Prompt 15 — Demo, README, Model Card, Limitations & Pitch
+- [x] Publication-grade `README.md` with full measured performance, architecture diagram, and quickstart instructions.
+- [x] Comprehensive `MODEL_CARD.md` with empirical test metrics ($N=391$), calibration, ethical considerations, and artifact hashes.
+- [x] Verified `DATA_CARD.md` with MetaGenoPolis v16.0 provenance, sample audit tables, and exclusion criteria.
+- [x] Interactive demonstration script `docs/DEMO_WALKTHROUGH.md` for live testing of all three pre-loaded demo profiles.
+- [x] Hackathon pitch presentation package `reports/pitch_presentation.md` with executive summary, technical innovations, and clinical roadmap.
+- [x] All 16 prompts (00 through 15) complete and verified.
 
 ---
 

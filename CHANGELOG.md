@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [1.0.0-rc1] - 2026-11-28
 
-### Planned / Upcoming
-- **Prompt 15:** Submission package, comprehensive README, Model Card, Data Card, pitch presentation, and demo walkthrough.
+### Added (Prompt 15: Final Submission Package, Pitch Presentation & Complete Documentation)
+- Authored publication-grade `README.md` with system architecture diagrams, quickstart instructions, and measured empirical test performance ($N=391$, ROC-AUC 0.6935, AP 0.6330, Brier 0.2193, Abstention band `[0.425, 0.525]`).
+- Authored comprehensive `MODEL_CARD.md` adhering to Mitchell et al. format with full measured test metrics, 95% bootstrap confidence intervals, calibration curves, cohort generalizability, ethical considerations, and computational carbon footprint (< 0.05 kg CO₂eq).
+- Completed curated `DATA_CARD.md` adhering to Gebru et al. format detailing MetaGenoPolis v16.0 provenance, sample audit tables, inclusion/exclusion criteria, and participant grouping.
+- Authored interactive judge demonstration guide `docs/DEMO_WALKTHROUGH.md` with a step-by-step narrative for testing all three pre-loaded demo personas (`demo_crc_sample.csv`, `demo_inconclusive_sample.csv`, `demo_control_sample.csv`).
+- Authored hackathon pitch package `reports/pitch_presentation.md` featuring problem statement, four core technical innovations, clinical safety architecture, live demo progression, and multi-year translational roadmap.
+- Formally verified all 16 project phases (Prompts 00 through 15) complete.
 
 ---
 

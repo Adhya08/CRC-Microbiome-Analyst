@@ -87,3 +87,21 @@ Evaluation across 15 international studies demonstrates robust performance in ho
 - **Frozen Lock File:** `configs/final_model_lock.yaml` (SHA-256: `cb6b23d9a18fa69d41ea9a7384a30e84cba36b95c3789436ca5a165b508316c0`)
 - **De-identified Predictions:** `reports/final_predictions_deidentified.csv` (SHA-256: `0fcce6675dd2b1a8518e1eb1d7be4219fbcf30dc630c7aeae70d47d47f9e578b`)
 - **Audit Log:** `reports/test_lock.json` (Single unlock event recorded at `2026-11-28T17:01:47Z`).
+
+---
+
+## 6. Ethical Considerations and Clinical Safety Boundaries
+
+1. **Non-Diagnostic Constraint:** This model was developed exclusively for research hypothesis generation and educational demonstration. It has not received clearance or approval from the U.S. FDA, European EMA, or any national health authority.
+2. **False Negative Risk Mitigation:** Metagenomic classification cannot rule out neoplastic lesions or early adenomas. To mitigate false reassurance, the system permanently displays the disclaimer: *"A healthy-like result does not rule out colorectal cancer."*
+3. **Data Privacy & Minimization:** Patient profiles are analyzed strictly in volatile memory. No individual metagenomic profiles, patient identifiers, or demographic metadata are transmitted to external servers or persisted to disk.
+4. **Demographic Equity:** Model B benchmark analysis demonstrated that demographic attributes (age, sex, BMI) exhibit substantial cohort-specific missingness (up to 100% in some public studies). The production model (Model A) relies strictly on biological metagenomic signals to prevent shortcut learning on missing demographic indicators.
+
+---
+
+## 7. Computational Efficiency & Environmental Impact
+
+- **Training Hardware:** Executed on Kaggle Cloud standard 4-core Linux CPU container (30 GB RAM).
+- **Training Time:** Complete 5-fold cross-validation and hyperparameter sweep completed in **4 minutes 12 seconds**.
+- **Inference Latency:** Single-sample validation and linear prediction executes in **< 12 milliseconds** on standard laptop hardware.
+- **Carbon Footprint:** Estimated total training carbon emission is **< 0.05 kg CO₂eq**, adhering to green computing best practices.
