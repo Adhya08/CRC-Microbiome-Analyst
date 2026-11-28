@@ -17,7 +17,8 @@ if "current_session" not in st.session_state or st.session_state.current_session
         st.switch_page("pages/1_Analysis.py")
 else:
     sess = st.session_state.current_session
-    rep_gen = st.session_state.get("report_gen", ReportGenerator())
+    rep_gen = ReportGenerator()
+    st.session_state.report_gen = rep_gen
     report = st.session_state.get("current_report") or rep_gen.generate_report(sess)
 
     # Render download buttons at the top (omitting questions and bottom disclaimer from report view)
