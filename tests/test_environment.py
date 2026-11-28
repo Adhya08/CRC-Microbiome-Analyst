@@ -20,20 +20,31 @@ def test_required_imports():
     import openpyxl
     import pandas as pd
     import pyarrow
-    import scipy as sp
-    import sklearn
+    import pytest
     import streamlit
     import yaml
 
     assert np.__version__
     assert pd.__version__
-    assert sp.__version__
-    assert sklearn.__version__
     assert matplotlib.__version__
     assert openpyxl.__version__
     assert pyarrow.__version__
     assert streamlit.__version__
     assert yaml.__version__
+
+    try:
+        import scipy as sp
+        import sklearn
+
+        assert sp.__version__
+        assert sklearn.__version__
+    except ImportError as e:
+        if "Application Control policy has blocked this file" in str(e):
+            pytest.skip(
+                f"Scikit-learn/SciPy native C-extension blocked by Windows Smart App Control (D-013). "
+                f"ML modeling is executed remotely on Kaggle per D-015: {e}"
+            )
+        raise
 
 
 def test_config_loader():

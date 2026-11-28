@@ -13,19 +13,19 @@
 flowchart TD
     P00["Prompt 00: Governance & Specs"] --> P01["Prompt 01: Reproducibility & Env"]
     P01 --> P02["Prompt 02: Scientific Data Audit"]
-    P02 -->|CLAUDE REVIEW GATE| P03["Prompt 03: Splits & Evaluation Protocol"]
-    P03 --> P03A["Prompt 03A: Kaggle Cloud Training Integration"]
-    P03A -->|CLAUDE REVIEW GATE| P04["Prompt 04: Baseline Model A"]
-    P04 --> P05["Prompt 05: Model B & Comparators"]
-    P05 -->|CLAUDE REVIEW GATE| P06["Prompt 06: Calibration & Test Lock"]
-    P06 --> P07["Prompt 07: Explainable AI & XAI"]
-    P06 --> P08["Prompt 08: Inference Engine"]
+    P02 --> K00["Prompt K00: Kaggle Packaging & Runner Protocol"]
+    K00 --> P03K["Prompt 03-K: Splits & Protocol on Kaggle"]
+    P03K -->|CLAUDE REVIEW GATE| P04K["Prompt 04-K: Baseline Model A on Kaggle (CPU)"]
+    P04K --> P05K["Prompt 05-K: Model B & Comparators on Kaggle"]
+    P05K -->|CLAUDE REVIEW GATE| P06K["Prompt 06-K: Calibration & Locked Final Evaluation"]
+    P06K --> P07K["Prompt 07-K: Explainable AI & Evidence on Kaggle"]
+    P06K --> P08["Prompt 08: Inference Engine & Portable Export"]
     P01 -.-> P09["Prompt 09: Symptom Rules & Education"]
     P08 --> P10["Prompt 10: Deterministic Agent"]
     P09 --> P10
-    P07 --> P11["Prompt 11: Final Report & Questions"]
+    P07K --> P11["Prompt 11: Final Report & Questions"]
     P10 --> P11
-    P09 --> P12["Prompt 12: Hybrid Assistant Router"]
+    P09 --> P12["Hybrid Assistant Router"]
     P11 --> P12
     P08 & P10 & P11 & P12 --> P13["Prompt 13: Streamlit UI"]
     P13 -->|CLAUDE REVIEW GATE| P14["Prompt 14: E2E Integration & Security"]
@@ -95,54 +95,71 @@ flowchart TD
 
 ---
 
-### [DONE-VERIFIED] Prompt 03A — Kaggle Cloud Training Integration
-- [x] Prerequisite: Prompt 02/02-R1 data audit complete, Prompt 03 splits architecture prepared.
-- [x] Verified Kaggle CLI installation (`kaggle.exe` 2.2.5).
-- [x] Verified authentication checking script (`scripts/check_kaggle_auth.py`) masking credentials.
+### [DONE-VERIFIED] Prompt 03A — Initial Kaggle Cloud Training Integration
+- [x] Verified Kaggle CLI installation (`kaggle.exe` 2.2.5) and authentication (`adhyakulshreshtha`).
 - [x] Assessed compute resources and quotas (4-core CPU, 30 GB RAM, unlimited runtime vs Nvidia GPU 30 hrs/wk).
 - [x] Created private dataset metadata (`kaggle/dataset-metadata.json`) with CC-BY-4.0 license.
-- [x] Created kernel metadata (`kaggle/kernel-metadata.json`) pointing to `crc-analyst-model-training`.
+- [x] Created kernel metadata (`kaggle/kernel-metadata.json`) pointing to `adhyakulshreshtha/crc-analyst-model-training`.
 - [x] Pinned runtime dependencies in `kaggle/requirements.txt`.
-- [x] Created standalone reproducible training kernel `kaggle/training_pipeline.ipynb`:
-  - Zero test-set verification (asserts no test samples present in input dataset).
-  - 5-fold StratifiedGroupKFold on development folds preserving participant/cohort boundaries.
-  - Model A LogisticRegression baseline with liblinear/l2 regularisation.
-  - Dual artifact export: Scikit-learn `.joblib` pipelines AND pure-JSON model weights (`model_a_weights.json`, `feature_schema.json`).
-  - Cryptographic SHA-256 `training_manifest.json` generation.
 - [x] Implemented dataset staging script (`scripts/kaggle_prepare_dataset.py`) strictly excluding locked test partition.
-- [x] Implemented push CLI tool (`scripts/kaggle_push.py`) with explicit `--confirm` safeguards.
-- [x] Implemented monitoring and retrieval CLI (`scripts/kaggle_monitor.py`) for status, logs, and artifact downloading.
-- [x] Implemented cryptographic artifact verifier (`scripts/verify_artifacts.py`) checking SHA-256 hashes against cloud manifest.
-- [x] Verified Windows Smart App Control compatibility via dual JSON model weight export (`D-015`).
-- [x] Documented end-to-end execution workflow in `kaggle/README.md` and `docs/KAGGLE_TRAINING_GUIDE.md`.
-- [x] Recorded Architectural Decision Record `D-015` in `DECISIONS.md`.
+- [x] Implemented push CLI tool (`scripts/kaggle_push.py`) and monitoring CLI (`scripts/kaggle_monitor.py`).
+- [x] Verified initial cloud execution and end-to-end artifact download / cryptographic verification.
 
 ---
 
-### [NOT STARTED] Prompt 04 — Baseline Model A (Microbiome Only)
-- [ ] Prerequisite: Prompt 03 approved; test lock active.
+### [READY TO EXECUTE] Prompt K00 — Kaggle Execution Protocol, Packaging & Runner (BUILD / INGEST)
+- [ ] Prerequisite: Prompt 02-R1 completed, initial Kaggle auth active.
+- [ ] Add D-015 (ACCEPTED), D-016 (PROPOSED), D-017 (PROPOSED) in `DECISIONS.md`.
+- [ ] Implement `scripts/package_for_kaggle.py` supporting package modes: `code`, `full-processed`, `dev-data`, `test-only`, and `artifacts` with SHA-256 manifests.
+- [ ] Implement `tests/test_packaging.py` validating zero-test rows in `dev-data` and refusal of `test-only` without confirmation flag.
+- [ ] Implement runtime runner `src/crc_analyst/kaggle_runtime.py` and `notebooks/kaggle/_runner_template.py` with `kaggle_env.json` logging.
+- [ ] Implement smoke test CLI `python -m crc_analyst.kaggle_runtime smoke`.
+- [ ] Author human step manual `docs/KAGGLE_RUNBOOK.md`.
+- [ ] Execute smoke test on Kaggle (RUN), return outputs and execute INGEST.
 
 ---
 
-### [NOT STARTED] Prompt 05 — Model B (Demographics) & Optional Comparator
-- [ ] Prerequisite: Prompt 04 passed review.
-- [ ] **CLAUDE REVIEW GATE:** Model selection decision before Prompt 06.
+### [PENDING K00] Prompt 03-K — Participant/Cohort-Aware Splits on Kaggle (BUILD / INGEST)
+- [ ] Prerequisite: K00 INGEST complete; AUDIT ACCEPTED by user.
+- [ ] **CLAUDE REVIEW GATE:** Splits protocol and evaluation strategy must be approved before Prompt 04-K.
+- [ ] Evaluate cohort granularity options and single-class India cohorts in `reports/evaluation_protocol.md`.
+- [ ] Near-duplicate profile scan (composite participant key `study_accession_individual_id`).
+- [ ] Generate split manifest on Kaggle twice using `full-processed` package to prove determinism.
+- [ ] Build and verify `dev-data` package contains zero test samples.
 
 ---
 
-### [NOT STARTED] Prompt 06 — Calibration, Uncertainty, Threshold & Locked Final Evaluation
-- [ ] Prerequisite: Prompt 05 reviewed and model selected.
-- [ ] **STAGE A (Freeze):** Configuration locked; stop and wait for human command: `"PROCEED TO FINAL TEST"`.
-- [ ] **STAGE B (Locked Evaluation):** Single unlock logged; final metrics computed.
+### [PENDING 03-K] Prompt 04-K — Baseline Model A on Kaggle (CPU) (BUILD / INGEST)
+- [ ] Prerequisite: Claude approved evaluation protocol; `reports/split_manifest.csv` committed; `dev-data` verified test-free.
+- [ ] CPU only execution (`D-016`), fixed `n_jobs`, threadpool info recorded in `kaggle_env.json`.
+- [ ] Two identical runs on Kaggle proving deterministic predictions.
+- [ ] Label permutation sanity test and dummy baseline.
+- [ ] INGEST: verify outputs manifest and hashes; confirm test lock remains intact.
 
 ---
 
-### [NOT STARTED] Prompt 07 — Explainable AI, Taxonomy Mapping & Evidence Artifacts
-- [ ] Prerequisite: Prompt 06 complete.
+### [PENDING 04-K] Prompt 05-K — Model B and Optional Comparator on Kaggle (BUILD / INGEST)
+- [ ] Prerequisite: Prompt 04-K passed review.
+- [ ] Complete-case demographic eligibility analysis (PRJNA763023 / PRJNA608088 whole-cohort missingness handling).
+- [ ] Optional comparator (Scikit-learn Random Forest on CPU; GPU comparator only per `D-016` with CPU confirmation).
+- [ ] **CLAUDE REVIEW GATE:** Model selection decision before Prompt 06-K.
 
 ---
 
-### [NOT STARTED] Prompt 08 — Inference Service, Schema Validation & Packaging
+### [PENDING 05-K] Prompt 06-K — Calibration, Lock & Locked Final Evaluation (BUILD-A/INGEST-A, BUILD-B/INGEST-B)
+- [ ] **Stage A (Freeze):** Fit calibration on validation folds, lock configuration in `configs/final_model_lock.yaml`. Stop and tag `pre-final-test-lock`.
+- [ ] **Review Gate:** Stop and wait for explicit human command: `"PROCEED TO FINAL TEST"`.
+- [ ] **Stage B (Final Test Unlock):** Build `test-only` package with `--i-confirm-final-test`. Single unlock logged on Kaggle; evaluate final metrics. No refit.
+
+---
+
+### [PENDING 06-K] Prompt 07-K — Explainable AI & Evidence Artifacts on Kaggle (BUILD / INGEST)
+- [ ] Compute logit reconstruction, GTDB mapping, and fidelity verifications on Kaggle using held-out example rows.
+- [ ] Feature contributions and schema validation artifacts.
+
+---
+
+### [NOT STARTED] Prompt 08 — Inference Service, Schema Validation & Portable Export (D-017)
 - [ ] Prerequisite: Prompt 06 complete.
 
 ---

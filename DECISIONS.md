@@ -27,6 +27,8 @@
 | **D-013** | Windows Smart App Control (SAC) Impact on Python C-Extensions | **RECORDED / BLOCKED** | 2026-11-28 |
 | **D-014** | Processed Dataset Gitignore Policy and Cryptographic Manifest | **PROPOSED** | 2026-11-28 |
 | **D-015** | Kaggle Cloud Training as Remote Execution Environment | **ACCEPTED** | 2026-11-28 |
+| **D-016** | Kaggle Hardware Allocation: CPU Default, GPU Restricted to Comparators | **PROPOSED** | 2026-11-28 |
+| **D-017** | Pinned Inference Environment & Portable Model Export (Prompt 08-K) | **PROPOSED** | 2026-11-28 |
 
 ---
 
@@ -156,10 +158,10 @@
 - **Consequences & Safe Execution Options:**
   1. *Operating System Security Policy:* Operating system security features (Smart App Control, Windows Defender Application Control) must NOT be disabled.
   2. *Safer Alternatives for ML Execution:*
-     - **Option 1 (Recommended):** WSL2 (Windows Subsystem for Linux, Ubuntu). PyPI Linux binary `.so` wheels are not subject to Windows WDAC DLL policy.
-     - **Option 2:** Dev Container / Docker on Linux.
-     - **Option 3:** Dedicated external Linux/macOS compute machine.
-  3. *Pure Python Fallback:* Pure Python routines, configuration loaders, data auditing, OpenPyXL, PyArrow, and Pytest suites continue to execute locally with 100% determinism.
+     - **Option 1 (Primary):** Kaggle Cloud Remote Execution (ACCEPTED per `D-015`). Model training and evaluation run on Kaggle Linux environment; local machine builds, packages, ingests, and verifies.
+     - **Option 2:** WSL2 (Windows Subsystem for Linux, Ubuntu). PyPI Linux binary `.so` wheels are not subject to Windows WDAC DLL policy.
+     - **Option 3:** Dev Container / Docker on Linux.
+  3. *Inference & App Impact:* Training no longer depends on the local Smart App Control issue. However, local inference and Streamlit deployment still require a working environment: either via WSL2/container or via the portable pure-Python JSON model export (`D-017`). Pure Python routines, configuration loaders, data auditing, OpenPyXL, PyArrow, and Pytest suites continue to execute locally with 100% determinism.
 
 ---
 
@@ -187,3 +189,22 @@
   3. *Dual Artifact Export:* Cloud training exports standard Scikit-learn `.joblib` pipelines AND pure JSON model weights/feature schemas (`model_a_weights.json`, `feature_schema.json`). This ensures that local inference on Windows can execute in pure Python without needing native C-extensions if SAC remains enforced.
   4. *Cryptographic Verification:* All downloaded model weights, metrics, and logs must match SHA-256 hashes registered in `training_manifest.json` prior to ingestion into `models/`.
 - **Consequences:** Offline model training for Prompts 04–06 can execute seamlessly via `kaggle kernels push/status/output` or locally in WSL2. Runtime inference in Prompts 08–14 remains 100% functional locally on Windows via dual pure-Python JSON model loading.
+
+---
+
+### D-016: Kaggle Hardware Allocation: CPU Default, GPU Restricted to Comparators
+- **Status:** PROPOSED
+- **Context:** Scikit-learn Logistic Regression (Model A baseline) and Random Forest are inherently CPU models. Running them on a GPU does not accelerate training and introduces non-deterministic execution kernels.
+- **Policy:** Kaggle execution sessions default to CPU (4 cores, 30 GB RAM). GPU acceleration (Nvidia T4/P100) is permitted strictly and only for an optional GPU-capable comparator (e.g. XGBoost/LightGBM per Prompt 05-K), never for Model A. Model A results must remain 100% deterministic and aligned with the CPU inference environment.
+- **Consequences:** `enable_gpu: false` remains default in `kernel-metadata.json`. Any GPU run must be documented with an explicit comparison confirming CPU equivalence.
+
+---
+
+### D-017: Pinned Inference Environment & Portable Model Export (Prompt 08-K)
+- **Status:** PROPOSED
+- **Context:** To ensure long-term inference reliability and prevent version drift between training on Kaggle and inference locally or in deployment:
+- **Policy:**
+  1. The inference environment must pin the exact `scikit-learn`, `numpy`, and `pandas` versions recorded in `kaggle_env.json` (`requirements-inference.txt`).
+  2. Model loaders will verify or warn loudly if installed library versions differ from training provenance.
+  3. Under Prompt 08-K, an optional portable model export will serialize the linear model pipeline to pure JSON/NPZ (ordered feature IDs, prevalence filter mask, CLR/pseudocount parameters, coefficients, intercept, calibrator, thresholds), accompanied by a pure-Python predictor and equivalence test.
+- **Consequences:** Enables local Windows runtime inference without binary C-extension dependencies, resolving `D-013` for application serving.

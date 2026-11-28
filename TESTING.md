@@ -17,11 +17,13 @@ Testing is central to the scientific integrity, privacy, and software reliabilit
 tests/
   test_environment.py       # Python version, dependency imports, config loader (Prompt 01)
   test_data_integrity.py    # Raw data checks, ID alignments, matrix hashes (Prompt 02)
-  test_splits.py            # Group isolation, zero overlap, test-lock enforcement (Prompt 03)
-  test_model_a.py           # Model A training pipeline, fold consistency, dummy baseline (Prompt 04)
-  test_model_b.py           # Model B comparison, identical folds, missingness handling (Prompt 05)
-  test_final_eval.py        # Locked test reproducibility, single unlock verification (Prompt 06)
-  test_xai.py               # Transformed logit reconstruction fidelity (|residual| <= 1e-6) (Prompt 07)
+  test_report_consistency.py# Numerical consistency checks between CSVs and JSONs (Prompt 02-R1)
+  test_packaging.py         # Kaggle package creation, zero-test verification, test lock (Prompt K00)
+  test_splits.py            # Group isolation, zero overlap, test-lock enforcement (Prompt 03-K)
+  test_model_a.py           # Model A training pipeline, fold consistency, dummy baseline (Prompt 04-K)
+  test_model_b.py           # Model B comparison, identical folds, missingness handling (Prompt 05-K)
+  test_final_eval.py        # Locked test reproducibility, single unlock verification (Prompt 06-K)
+  test_xai.py               # Transformed logit reconstruction fidelity (|residual| <= 1e-6) (Prompt 07-K)
   test_inference.py         # CSV parsing, schema validation, error codes, offline agreement (Prompt 08)
   test_symptoms.py          # Symptom rule engine, source links, import boundaries (Prompt 09)
   test_agent.py             # State machine transitions, tool registry, session memory (Prompt 10)
@@ -31,6 +33,13 @@ tests/
   test_security.py          # Threat model tests, formula injection, memory clearing (Prompt 14)
   fixtures/                 # Valid/invalid synthetic CSVs, mock LLM responses, FAQ paraphrases
 ```
+
+### 1.2 Dual Test Execution Architecture: Local vs. Kaggle-Executed
+
+Under Architectural Decision Record `D-015` and the Kaggle Edition Addendum:
+- **Locally Executed Tests:** Tests that do not require compiled binary C-extensions (pure-Python logic, configuration loading, raw data hashes, CSV parsing, data auditing, symptom rules, state machines, report formatting) execute locally on the host with 100% determinism.
+- **Kaggle-Executed Tests:** Tests requiring `scikit-learn`, `scipy`, or `xgboost` are executed inside Kaggle Cloud batches (`notebooks/kaggle/`). When run on host machines where Smart App Control (`D-013`) blocks native DLLs, these tests are recorded as `"Kaggle-executed"`, with the cloud run execution log path (e.g. `reports/kaggle_runs/<phase>/`) cited as authoritative empirical evidence.
+
 
 ---
 

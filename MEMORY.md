@@ -2,15 +2,21 @@
 
 **Document ID:** MEM-001  
 **Project:** CRC Analyst  
-**Current Phase:** Prompt 03A (Kaggle Cloud Training Integration)  
-**Status:** PROMPT 03A COMPLETED / D-015 ACCEPTED / READY FOR PROMPT 03 SPLITS REVIEW & CLUSTER EXECUTION  
+**Current Phase:** Prompt K00 (Kaggle Execution Protocol, Packaging & Runner — BUILD Mode)  
+**Status:** READY TO EXECUTE PROMPT K00 (BUILD) / ADDENDUM RECEIVED / ZERO TEST-SET LEAKAGE ENFORCED  
 **Last Verified:** 2026-11-28  
 
 ---
 
 ## 1. Current Verified Project State
 
-- **Implementation Status:** Kaggle cloud training integration (`Prompt 03A`) is complete and verified. Architectural Decision Record `D-015` is **ACCEPTED**. Scripts for Kaggle CLI authentication check, test-set-excluded dataset staging, kernel pushing, status monitoring, log streaming, and SHA-256 artifact verification are implemented and tested. Standalone kernel `kaggle/training_pipeline.ipynb` includes zero-test verification, 5-fold StratifiedGroupKFold, Model A LogisticRegression, and dual artifact export (Joblib + JSON).
+- **Implementation Status:** Kaggle cloud training integration (`Prompt 03A`) is complete and verified. Kaggle Edition Addendum (`docs/source/CRC_Analyst_Kaggle_Addendum.md`) has been formally received and integrated into `TASKS.md` and `DECISIONS.md` (`D-015` ACCEPTED, `D-016` PROPOSED, `D-017` PROPOSED).
+- **Kaggle Infrastructure Established:**
+  - Active Kaggle User: `adhyakulshreshtha` (authenticated via `C:\Users\adhya\.kaggle\kaggle.json`).
+  - Private Dataset: `adhyakulshreshtha/crc-microbiome-training-data` (status: `ready`, contains 2,340 processed development samples equivalent to `full-processed` package).
+  - Training Kernel: `adhyakulshreshtha/crc-analyst-model-training` (verified execution, completed in cloud).
+  - Cloud Run Nature: The initial 03A cloud execution was strictly an integration and environment verification test; no official models have been accepted or promoted. Official model training is strictly forbidden until Prompt 03-K is completed and the evaluation protocol is approved by Claude.
+  - Automated Tooling: Dataset staging, push automation, monitor/log retrieval, and SHA-256 verification scripts are operational.
 - **Python Runtime:** Python 3.13.12 active in `.venv` (`C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Scripts\python.exe`).
 - **Core Library Package:** `crc-analyst` installed in editable mode (`pip install -e .` -> version `0.1.0.dev0`).
 - **Raw Data Files Verified (Read-Only in `data/raw/`):**
@@ -73,9 +79,13 @@
 
 ## 4. Pending Tasks and Near-Term Roadmap
 
-- **Immediate Review Gate:** Prompt 02/02-R1 data audit review by user/Claude (`D-005` accepted).
-- **Next Phase:** **Prompt 03 — Participant/Cohort-Aware Splits & Preprocessing Design.**
-  - Generate StratifiedGroupKFold manifests (`reports/splits/split_manifest.csv`).
-  - Lock final test partition with cryptographic SHA-256 lock (`src/crc_analyst/splits/test_lock.py`).
-- **Subsequent Training Phases (Prompts 04–06):**
-  - Execute via Kaggle CLI automation (`scripts/kaggle_prepare_dataset.py` -> `scripts/kaggle_push.py` -> `scripts/kaggle_monitor.py` -> `scripts/verify_artifacts.py`).
+- **Immediate Next Step:** **Prompt K00 — Kaggle Execution Protocol, Packaging & Runner (MODE: BUILD).**
+  - Implement `scripts/package_for_kaggle.py` (modes: `code`, `full-processed`, `dev-data`, `test-only`, `artifacts`).
+  - Implement `tests/test_packaging.py` validating anti-leakage invariants.
+  - Implement `src/crc_analyst/kaggle_runtime.py`, runner template, and smoke-test CLI.
+  - Author `docs/KAGGLE_RUNBOOK.md`.
+  - Execute Kaggle smoke test and INGEST `kaggle_env.json`.
+- **Subsequent Phase:** **Prompt 03-K — Participant/Cohort-Aware Splits on Kaggle.**
+  - Prerequisite: K00 INGEST complete; user writes `AUDIT ACCEPTED`.
+  - Claude Review Gate: Protocol and splits approved before any model fitting.
+- **Strict Prohibition:** NO models may be trained until Prompt 03-K evaluation protocol is formally approved by Claude.
