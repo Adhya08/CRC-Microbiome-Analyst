@@ -1,7 +1,6 @@
 """Data schemas for Explainable AI (XAI) feature contributions."""
 
 from dataclasses import dataclass, field
-from typing import List, Optional
 
 
 @dataclass(frozen=True)
@@ -19,12 +18,12 @@ class FeatureContribution:
 @dataclass(frozen=True)
 class ExplanationResult:
     """Structured per-sample explanation with mathematical fidelity verification."""
-    sample_id: Optional[str]
+    sample_id: str | None
     model_sha256: str
     model_intercept: float
     calculated_logit: float
-    top_positive_contributions: List[FeatureContribution] = field(default_factory=list)
-    top_negative_contributions: List[FeatureContribution] = field(default_factory=list)
+    top_positive_contributions: list[FeatureContribution] = field(default_factory=list)
+    top_negative_contributions: list[FeatureContribution] = field(default_factory=list)
     reconstruction_residual: float = 0.0  # |logit - (intercept + sum(contrib))|
     fidelity_verified: bool = False       # True if residual <= 1e-6
     method_name: str = "Transformed Linear Decomposition"

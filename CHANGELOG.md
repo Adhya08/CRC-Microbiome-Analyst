@@ -10,8 +10,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 02:** Scientific data audit of MetaGenoPolis V16.0, exclusion flag cross-tabulation, and verified analysis matrix creation.
-- **Prompt 03:** Participant/cohort-aware splits and cryptographic test-set lock implementation.
+- **Prompt 03:** Participant/cohort-aware splits and cryptographic test-set lock implementation (gated on Claude acceptance of Prompt 02 audit).
+
+---
+
+## [0.2.0-dev] - 2026-11-28
+
+### Added (Prompt 02: Scientific Data Audit & Verified Analysis Matrix)
+- Implemented reusable data audit engine `src/crc_analyst/data_audit.py` to audit metadata, abundance signals, and annotations.
+- Generated processed analysis matrix in Parquet format: `data/processed/analysis_matrix.parquet` (2,340 samples × 2,543 MSPs, 0 NaN/Inf/negatives, 89.80% zeros).
+- Generated aligned metadata tables: `data/processed/sample_metadata.csv` (with `target_binary`, `is_adenoma`, `eligible_primary_proposed`), `data/processed/adenoma_metadata.csv` (211 isolated adenomas), and `data/processed/feature_annotations.csv` (2,543 GTDB r220 annotations).
+- Verified exact 100% joins between sample IDs (2,340 samples) and MSP IDs (2,543 features) across all files (0 diff).
+- Cross-tabulated exclusion flags: confirmed 105 `excluded` contamination samples are a strict subset of 202 `to_exclude` samples; resolved the 104 vs 105 legend documentation discrepancy.
+- Verified primary binary analysis cohort count: exactly 1,953 samples (897 CRC, 1,056 Healthy) under `to_exclude` filter.
+- Discovered and differentiated participant duplicate types: 28 true longitudinal timepoint pairs (`t1`/`t2` in PRJDB4176, where `t2` is excluded) vs 18 cross-study local ID collisions requiring a composite participant key (`study_accession + "_" + individual_id`).
+- Identified and alerted on critical single-class cohort confounding in India (`PRJNA397112` 74 healthy vs `PRJNA531273` 11 CRC).
+- Quantified demographic missingness across cohorts: Age 218 (9.3%), Gender 240 (10.3%), BMI 270 (11.5%).
+- Verified abundance measurement semantics: Meteor mean normalized gene coverage signal across 100 core marker genes per MSP (non-negative continuous floats, median sample sum ~0.00020).
+- Published four diagnostic figures in `reports/figures/`: `cohort_class_distribution.png`, `sample_sums_distribution.png`, `feature_prevalence_distribution.png`, `demographic_missingness.png`.
+- Authored comprehensive audit reports: `reports/data_audit_report.md` and machine-readable `reports/data_audit_summary.json`.
+- Implemented executed Jupyter exploration notebook: `notebooks/01_data_audit.ipynb`.
+- Implemented and passed automated test suite: `tests/test_data_integrity.py` (8/8 passed).
 
 ---
 

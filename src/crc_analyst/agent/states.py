@@ -1,7 +1,6 @@
 """Assessment agent state machine enum and transition definitions."""
 
 from enum import Enum
-from typing import Dict, Set
 
 
 class AssessmentState(str, Enum):
@@ -35,7 +34,7 @@ class AssessmentState(str, Enum):
 
 
 # Explicit transition dictionary: CurrentState -> Set of Permitted NextStates
-STATE_TRANSITIONS: Dict[AssessmentState, Set[AssessmentState]] = {
+STATE_TRANSITIONS: dict[AssessmentState, set[AssessmentState]] = {
     AssessmentState.HOME: {AssessmentState.ROUTE_SELECT},
     AssessmentState.ROUTE_SELECT: {
         AssessmentState.SYMPTOM_INTRO,

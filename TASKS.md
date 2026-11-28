@@ -62,19 +62,26 @@ flowchart TD
 
 ---
 
-### [NOT STARTED] Prompt 02 — Raw Dataset Audit, Exclusions, Annotations & Matrix
-- [ ] Prerequisite: Prompt 01 passed; C-extension environment unblocked.
-- [ ] **CLAUDE REVIEW GATE:** Audit must be accepted before Prompt 03.
-- [ ] Inspect metadata workbook sheets, legend, header types, and column mappings.
-- [ ] Audit abundance TSV: sample columns, MSP rows, zero fraction, per-sample sums.
-- [ ] Verify exact join between metadata sample IDs and abundance TSV columns.
-- [ ] Investigate abundance measurement semantics from official documentation.
-- [ ] Cross-tabulate `excluded` vs. `to_exclude` and document exclusion reasons.
-- [ ] Audit demographic missingness (age, gender, BMI) by class and cohort.
-- [ ] Identify repeated participants and evaluate single-class cohorts.
-- [ ] Build aligned analysis matrix: `data/processed/analysis_matrix.parquet`.
-- [ ] Save `sample_metadata.csv`, `feature_annotations.csv`, and `adenoma_metadata.csv`.
-- [ ] Deliver `reports/data_audit_report.md` and `reports/data_audit_summary.json`.
+### [DONE-VERIFIED / PENDING CLAUDE REVIEW GATE] Prompt 02 — Raw Dataset Audit, Exclusions, Annotations & Matrix
+- [x] Prerequisite: Prompt 01 passed; raw files present with matching SHA-256 checksums.
+- [!] **CLAUDE REVIEW GATE (ACTIVE):** Audit complete; waiting for Claude / user review to accept D-005 before Prompt 03.
+- [x] Inspect metadata workbook sheets, legend, header types, and column mappings (3 sheets, 34 columns).
+- [x] Audit abundance TSV: 2,340 sample columns, 2,543 MSP rows, 89.80% zeros, sample sums median 0.00020.
+- [x] Verify exact join: 100% match between metadata sample IDs and abundance TSV columns (0 diff).
+- [x] Verify exact join: 100% match between abundance MSP IDs and GTDB r220 annotations (0 diff).
+- [x] Investigate abundance measurement semantics: Meteor mean normalized gene signal across 100 core marker genes.
+- [x] Cross-tabulate `excluded` vs. `to_exclude`: 105 contamination samples strictly subsumed in 202 `to_exclude` samples.
+- [x] Resolve 104 vs 105 discrepancy: workbook column contains 105 `yes`, legend text notes 104.
+- [x] Audit demographic missingness: Age 218 (9.3%), Gender 240 (10.3%), BMI 270 (11.5%) (`reports/demographic_missingness.csv`).
+- [x] Identify repeated participants: 28 true longitudinal timepoint pairs (PRJDB4176), 18 cross-study local ID collisions (`reports/participant_duplicates.csv`).
+- [x] Analyze cohorts and single-class confounding: PRJNA397112 (IND healthy-only) vs PRJNA531273 (IND CRC-only) (`reports/cohort_class_distribution.csv`).
+- [x] Build aligned analysis matrix: `data/processed/analysis_matrix.parquet` (2,340 samples × 2,543 MSPs).
+- [x] Save `data/processed/sample_metadata.csv` (with `target_binary`, `is_adenoma`, `eligible_primary_proposed`).
+- [x] Save `data/processed/feature_annotations.csv` and `data/processed/adenoma_metadata.csv`.
+- [x] Deliver `reports/data_audit_report.md` and `reports/data_audit_summary.json`.
+- [x] Generate publication-quality audit figures in `reports/figures/`.
+- [x] Implement executed Jupyter notebook `notebooks/01_data_audit.ipynb`.
+- [x] Pass automated data integrity test suite: `pytest -v tests/test_data_integrity.py` (8/8 passed).
 
 ---
 

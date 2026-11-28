@@ -1,0 +1,1027 @@
+{
+  "dataset_name": "MetaGenoPolis V16.0",
+  "doi": "10.57745/7IVO3E",
+  "license": "Etalab 2.0 (Open Licence for French Public Data, CC-BY compatible)",
+  "metadata_metrics": {
+    "total_samples": 2340,
+    "class_counts": {
+      "CRC": 1001,
+      "healthy": 1128,
+      "adenoma": 211
+    },
+    "excluded_counts": {
+      "NA": 2235,
+      "yes": 105
+    },
+    "to_exclude_counts": {
+      "NA": 2138,
+      "yes": 202
+    },
+    "crosstab": {
+      "excluded=NA | to_exclude=NA | class=CRC": 897,
+      "excluded=NA | to_exclude=NA | class=healthy": 1056,
+      "excluded=yes | to_exclude=yes | class=healthy": 38,
+      "excluded=yes | to_exclude=yes | class=CRC": 60,
+      "excluded=NA | to_exclude=yes | class=healthy": 34,
+      "excluded=NA | to_exclude=yes | class=CRC": 44,
+      "excluded=NA | to_exclude=NA | class=adenoma": 185,
+      "excluded=yes | to_exclude=yes | class=adenoma": 7,
+      "excluded=NA | to_exclude=yes | class=adenoma": 19
+    },
+    "policy_none": {
+      "CRC": 1001,
+      "healthy": 1128,
+      "adenoma": 211
+    },
+    "policy_excluded": {
+      "CRC": 941,
+      "healthy": 1090,
+      "adenoma": 204
+    },
+    "policy_to_exclude": {
+      "CRC": 897,
+      "healthy": 1056,
+      "adenoma": 185
+    },
+    "policy_union": {
+      "CRC": 897,
+      "healthy": 1056,
+      "adenoma": 185
+    },
+    "demographics_missing": {
+      "age": 218,
+      "gender": 240,
+      "bmi": 270
+    },
+    "under_18_count": 22,
+    "under_18_samples": [
+      "SRS2407763",
+      "SRS2407761",
+      "SRS2407760",
+      "SRS2407735",
+      "SRS2407705",
+      "SRS2407704",
+      "SRS2407703",
+      "SRS2407702",
+      "SRS2407701",
+      "SRS2407700",
+      "SRS2407699",
+      "SRS2407698",
+      "SRS2407697",
+      "SRS2407696",
+      "SRS2407695",
+      "SRS2407694",
+      "SRS2407693",
+      "SRS2407692",
+      "SRS2407691",
+      "SRS2407690",
+      "SRS2407689",
+      "SRS2407688"
+    ],
+    "repeated_individuals_count": 46,
+    "repeated_records_total": 92,
+    "true_timepoints_pairs_count": 28,
+    "study_id_collisions_count": 18,
+    "true_timepoints": [
+      {
+        "individual_id": 10603,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091156",
+          "DRS091155"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10595,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091152",
+          "DRS091151"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10030,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091123",
+          "DRS091122"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10646,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091120",
+          "DRS087559"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10099,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091119",
+          "DRS087593"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10103,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091118",
+          "DRS087584"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10532,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091117",
+          "DRS090918"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10260,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091116",
+          "DRS090883"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10303,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091115",
+          "DRS087535"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10307,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091114",
+          "DRS090866"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10118,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091113",
+          "DRS087524"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10091,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091112",
+          "DRS091062"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10505,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091111",
+          "DRS090931"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10308,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091110",
+          "DRS090867"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10185,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091109",
+          "DRS090858"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10267,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091108",
+          "DRS090852"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10323,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091107",
+          "DRS090833"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10333,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091106",
+          "DRS090830"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10745,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091105",
+          "DRS090983"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10717,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091104",
+          "DRS090973"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10097,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091103",
+          "DRS091065"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10067,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091102",
+          "DRS091060"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10480,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091101",
+          "DRS090896"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10462,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091100",
+          "DRS090889"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10199,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091099",
+          "DRS090859"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10126,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091098",
+          "DRS090843"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10147,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091097",
+          "DRS090839"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      },
+      {
+        "individual_id": 10236,
+        "study": "PRJDB4176",
+        "classes": [
+          "CRC"
+        ],
+        "samples": [
+          "DRS091096",
+          "DRS090827"
+        ],
+        "to_exclude_flags": [
+          "yes",
+          "NA"
+        ]
+      }
+    ],
+    "study_id_collisions": [
+      {
+        "individual_id": 1,
+        "studies": [
+          "PRJDB4176",
+          "PRJNA961076"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS17441248",
+          "DRS091121"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "A13",
+        "studies": [
+          "PRJNA531273",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "adenoma",
+          "CRC"
+        ],
+        "samples": [
+          "SRS4597852",
+          "SRS2267532"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "A14",
+        "studies": [
+          "PRJNA531273",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "adenoma",
+          "CRC"
+        ],
+        "samples": [
+          "SRS4597851",
+          "SRS2267533"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "A15",
+        "studies": [
+          "PRJNA531273",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "adenoma",
+          "CRC"
+        ],
+        "samples": [
+          "SRS4597850",
+          "SRS2267538"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "A10",
+        "studies": [
+          "PRJNA531273",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "adenoma",
+          "CRC"
+        ],
+        "samples": [
+          "SRS4597847",
+          "SRS2267560"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "A11",
+        "studies": [
+          "PRJNA531273",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "adenoma",
+          "CRC"
+        ],
+        "samples": [
+          "SRS4597846",
+          "SRS2267534"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "A12",
+        "studies": [
+          "PRJNA531273",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "adenoma",
+          "CRC"
+        ],
+        "samples": [
+          "SRS4597845",
+          "SRS2267535"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C25",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407705",
+          "SRS2267645"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C24",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407704",
+          "SRS2267647"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C13",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407697",
+          "SRS2267616"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C15",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407696",
+          "SRS2267622"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C10",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407695",
+          "SRS2267621"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C18",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407694",
+          "SRS2267648"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C14",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407693",
+          "SRS2267617"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C16",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407691",
+          "SRS2267572"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C19",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407690",
+          "SRS2267650"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C23",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407689",
+          "SRS2267646"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      },
+      {
+        "individual_id": "C22",
+        "studies": [
+          "PRJNA397112",
+          "PRJNA389927"
+        ],
+        "classes": [
+          "CRC",
+          "healthy"
+        ],
+        "samples": [
+          "SRS2407688",
+          "SRS2267644"
+        ],
+        "timepoints": [
+          "t1",
+          "t1"
+        ]
+      }
+    ]
+  },
+  "abundance_metrics": {
+    "feature_count": 2543,
+    "sample_count": 2340,
+    "metadata_diff_count": 0,
+    "tsv_diff_count": 0,
+    "total_values": 5950620,
+    "zero_values": 5343748,
+    "zero_percentage": 89.8015,
+    "nan_count": 0,
+    "inf_count": 0,
+    "neg_count": 0,
+    "sample_sum_min": 0.0,
+    "sample_sum_p05": 0.0001688690052038028,
+    "sample_sum_median": 0.00022483618501166898,
+    "sample_sum_p95": 0.00027743161574389383,
+    "sample_sum_max": 0.0003418008443230955,
+    "feature_prev_min": 1,
+    "feature_prev_median": 58,
+    "feature_prev_max": 2275
+  },
+  "msp_annotation_metrics": {
+    "annotation_count": 2543,
+    "fieldnames": [
+      "msp_name_corrected",
+      "itol",
+      "ref_MSP",
+      "msp_id",
+      "catalogue",
+      "size",
+      "completeness",
+      "cultured",
+      "oxygen",
+      "opp_path",
+      "MSP_class",
+      "gtdb_r220_classification",
+      "superkingdom",
+      "phylum",
+      "class",
+      "order",
+      "family",
+      "genus",
+      "species",
+      "msp"
+    ],
+    "abund_diff_count": 0,
+    "annot_diff_count": 0
+  },
+  "reported_vs_verified_checklist": [
+    {
+      "attribute": "Total Raw Samples in Metadata",
+      "reported_value": "2,340",
+      "verified_value": "2340",
+      "status": "MATCH",
+      "notes": "Exact match across all metadata rows."
+    },
+    {
+      "attribute": "Total MSP Feature Rows in Abundance TSV",
+      "reported_value": "2,543",
+      "verified_value": "2543",
+      "status": "MATCH",
+      "notes": "Exact match across all TSV rows."
+    },
+    {
+      "attribute": "Pre-exclusion CRC Samples",
+      "reported_value": "1,001",
+      "verified_value": "1001",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Pre-exclusion Healthy Samples",
+      "reported_value": "1,128",
+      "verified_value": "1128",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Pre-exclusion Adenoma Samples",
+      "reported_value": "211",
+      "verified_value": "211",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Contamination Excluded Samples (excluded=yes)",
+      "reported_value": "105",
+      "verified_value": "105",
+      "status": "RESOLVED_DISCREPANCY",
+      "notes": "Metadata column contains exactly 105 samples flagged 'yes'. The legend text notes '104 samples contaminated'. Verified count is 105."
+    },
+    {
+      "attribute": "Broader Excluded Samples (to_exclude=yes)",
+      "reported_value": "202",
+      "verified_value": "202",
+      "status": "MATCH",
+      "notes": "Exact match. 100% of excluded=yes are encompassed within to_exclude=yes."
+    },
+    {
+      "attribute": "Post-exclusion CRC Samples (to_exclude filter)",
+      "reported_value": "897",
+      "verified_value": "897",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Post-exclusion Healthy Samples (to_exclude filter)",
+      "reported_value": "1,056",
+      "verified_value": "1056",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Post-exclusion Adenoma Samples (to_exclude filter)",
+      "reported_value": "185",
+      "verified_value": "185",
+      "status": "MATCH",
+      "notes": "Exact match. Preserved separately in adenoma_metadata.csv."
+    },
+    {
+      "attribute": "Primary Binary Analysis Matrix Samples",
+      "reported_value": "1,953",
+      "verified_value": "1953",
+      "status": "MATCH",
+      "notes": "Exact match: 897 CRC + 1,056 Healthy."
+    },
+    {
+      "attribute": "Missing Age Count",
+      "reported_value": "218",
+      "verified_value": "218",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Missing Gender Count",
+      "reported_value": "240",
+      "verified_value": "240",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Missing BMI Count",
+      "reported_value": "270",
+      "verified_value": "270",
+      "status": "MATCH",
+      "notes": "Exact match."
+    },
+    {
+      "attribute": "Repeated Individual IDs",
+      "reported_value": "46 IDs (92 records)",
+      "verified_value": "46 IDs (92 records)",
+      "status": "MATCH",
+      "notes": "Exact match. 28 pairs are longitudinal t1/t2 timepoints (PRJDB4176); 18 are cross-study local ID collisions."
+    },
+    {
+      "attribute": "Exact ID Join: Metadata vs TSV Columns",
+      "reported_value": "100% Match",
+      "verified_value": "100% Match (0 diff)",
+      "status": "MATCH",
+      "notes": "All 2,340 samples exist in both files."
+    },
+    {
+      "attribute": "Exact ID Join: TSV Rows vs MSP Annotations",
+      "reported_value": "100% Match",
+      "verified_value": "100% Match (0 diff)",
+      "status": "MATCH",
+      "notes": "All 2,543 MSP IDs exist in both files."
+    },
+    {
+      "attribute": "Abundance Measurement Semantics",
+      "reported_value": "Unverified",
+      "verified_value": "Meteor Mean Marker Gene Normalized Coverage Signal",
+      "status": "RESOLVED_DISCREPANCY",
+      "notes": "MetaGenoPolis pipeline calculates mean normalized coverage across core marker genes per MSP. Zero fraction is 89.80%. Values are non-negative floats, sample sums ~0.0002."
+    }
+  ]
+}

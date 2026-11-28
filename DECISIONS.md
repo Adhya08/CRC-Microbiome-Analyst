@@ -72,14 +72,15 @@
 ---
 
 ### D-005: Sample Exclusion Policy: `to_exclude` vs. `excluded` Handling
-- **Status:** PROPOSED (Pending Audit in Prompt 02)
-- **Context:** In MetaGenoPolis V16.0, metadata contains two separate flags: `excluded` (reported 105 samples, contamination) and `to_exclude` (reported 202 samples, broader reasons including low reads, age < 18, post-surgery). There is also an unresolved discrepancy with the repository text.
+- **Status:** PROPOSED (AUDIT COMPLETE — PENDING CLAUDE REVIEW GATE)
+- **Context:** In MetaGenoPolis V16.0, metadata contains two separate flags: `excluded` (105 samples, experimental contamination) and `to_exclude` (202 samples, broader quality flag including contamination, read counts < 1M, mapping < 70%, pediatric patients < 18 yrs, and longitudinal post-surgery repeat samples `t2`).
+- **Audit Findings:** Prompt 02 verified that all 105 `excluded` samples are a strict subset of `to_exclude` (overlap = 105, diff = 0). The 97 additional exclusions in `to_exclude` comprise 22 pediatric samples (all from PRJNA397112), 28 post-surgery duplicate timepoints (PRJDB4176, `t2`), and low read depth / mapping failures.
 - **Alternatives Considered:**
-  1. Filter solely by `excluded` (risks keeping low-quality and non-eligible samples).
-  2. Filter by `to_exclude` (reported to yield 1,953 binary samples: 897 CRC, 1,056 Healthy).
-  3. Union of both flags.
-- **Rationale:** `to_exclude` appears to represent the authors' curated recommendation, but the exact counts and reasons must be independently verified by programmatic cross-tabulation before locking.
-- **Consequences:** Flagged as PROPOSED. Prompt 02 will compute the exact cross-tabulation table. Claude and the user must formally accept the audit before splits are generated.
+  1. Filter solely by `excluded` (CRC: 941, Healthy: 1,090, Adenoma: 204 — retains pediatric samples, post-surgery samples, and low-depth artifacts).
+  2. Filter by `to_exclude` (CRC: 897, Healthy: 1,056, Adenoma: 185 — primary binary cohort: 1,953).
+  3. Union of both flags (identical to `to_exclude`, exactly 202 excluded samples).
+- **Recommendation:** Adopt Alternative 2 (`to_exclude == 'yes'`). It cleanly removes known biological confounders and technical artifacts without discarding valid adult pre-treatment profiles.
+- **Consequences:** Once reviewed and accepted by Claude, `D-005` will transition to **ACCEPTED**, unlocking split generation in Prompt 03. All 211 adenoma samples remain strictly excluded from the binary training matrix.
 
 ---
 

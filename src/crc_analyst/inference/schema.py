@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Optional
 
 
 class ErrorCode(str, Enum):
@@ -30,10 +29,10 @@ class ErrorCode(str, Enum):
 class ValidationResult:
     """Structured result of input CSV profile validation."""
     is_valid: bool
-    error_codes: List[ErrorCode] = field(default_factory=list)
-    messages: List[str] = field(default_factory=list)
-    warnings: List[str] = field(default_factory=list)
-    sample_id: Optional[str] = None
+    error_codes: list[ErrorCode] = field(default_factory=list)
+    messages: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    sample_id: str | None = None
     feature_count: int = 0
     schema_version: str = "1.0.0"
 

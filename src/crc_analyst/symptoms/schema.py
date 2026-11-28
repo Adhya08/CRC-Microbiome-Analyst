@@ -2,7 +2,6 @@
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List
 
 
 class GuidanceLevel(str, Enum):
@@ -20,7 +19,7 @@ class GuidanceItem:
     guidance_level: GuidanceLevel
     headline: str
     recommended_action: str
-    source_ids: List[str] = field(default_factory=list)
+    source_ids: list[str] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -28,8 +27,8 @@ class SymptomAssessmentResult:
     """Structured output of independent symptom evaluation."""
     assessment_id: str
     has_urgent_escalation: bool
-    guidance_items: List[GuidanceItem] = field(default_factory=list)
-    collected_symptoms: List[str] = field(default_factory=list)
+    guidance_items: list[GuidanceItem] = field(default_factory=list)
+    collected_symptoms: list[str] = field(default_factory=list)
     disclaimer: str = (
         "This evaluation is strictly educational and does not provide a medical diagnosis. "
         "The absence of symptoms does not rule out colorectal cancer."
