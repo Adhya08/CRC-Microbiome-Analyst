@@ -1,0 +1,28 @@
+{
+    "manifest_version":  "1.0.0",
+    "computed_at":  "2026-11-28T14:32:06.3057113+05:30",
+    "files":  [
+                  {
+                      "is_read_only":  true,
+                      "size_bytes":  513091,
+                      "relative_path":  "data/raw/metadata_2340_CRC_cohort_20240704.xlsx",
+                      "filename":  "metadata_2340_CRC_cohort_20240704.xlsx",
+                      "sha256":  "f32549406bb835d21a2eb0fcb959e0158de5c85c33045cfb05dd89a53a1750c4"
+                  },
+                  {
+                      "is_read_only":  true,
+                      "size_bytes":  23411800,
+                      "relative_path":  "data/raw/species_signal_2340_CRC_cohort_20240322.tsv",
+                      "filename":  "species_signal_2340_CRC_cohort_20240322.tsv",
+                      "sha256":  "dcfc766c0ec6479b53995c772e9fef736bb6aafb6a77ee2fd725ebc7b55c0342"
+                  },
+                  {
+                      "is_read_only":  true,
+                      "size_bytes":  745705,
+                      "relative_path":  "data/raw/MSP_set_ref_oss_gss_status_612_ref_paper_20250220_gtdb_220.tsv",
+                      "filename":  "MSP_set_ref_oss_gss_status_612_ref_paper_20250220_gtdb_220.tsv",
+                      "sha256":  "06ad81f0fc84acb3e7f97ed829bfd3e52f73f6b857341c4c07c5abbe51b71d4d"
+                  }
+              ],
+    "algorithm":  "SHA-256"
+}
