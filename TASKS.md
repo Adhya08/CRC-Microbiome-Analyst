@@ -107,19 +107,20 @@ flowchart TD
 
 ---
 
-### [READY TO EXECUTE] Prompt K00 — Kaggle Execution Protocol, Packaging & Runner (BUILD / INGEST)
-- [ ] Prerequisite: Prompt 02-R1 completed, initial Kaggle auth active.
-- [ ] Add D-015 (ACCEPTED), D-016 (PROPOSED), D-017 (PROPOSED) in `DECISIONS.md`.
-- [ ] Implement `scripts/package_for_kaggle.py` supporting package modes: `code`, `full-processed`, `dev-data`, `test-only`, and `artifacts` with SHA-256 manifests.
-- [ ] Implement `tests/test_packaging.py` validating zero-test rows in `dev-data` and refusal of `test-only` without confirmation flag.
-- [ ] Implement runtime runner `src/crc_analyst/kaggle_runtime.py` and `notebooks/kaggle/_runner_template.py` with `kaggle_env.json` logging.
-- [ ] Implement smoke test CLI `python -m crc_analyst.kaggle_runtime smoke`.
-- [ ] Author human step manual `docs/KAGGLE_RUNBOOK.md`.
-- [ ] Execute smoke test on Kaggle (RUN), return outputs and execute INGEST.
+### [DONE-VERIFIED] Prompt K00 — Kaggle Execution Protocol, Packaging & Runner (BUILD / INGEST)
+- [x] Prerequisite: Prompt 02-R1 completed, initial Kaggle auth active.
+- [x] Added D-015 (ACCEPTED), D-016 (PROPOSED), D-017 (PROPOSED) in `DECISIONS.md`.
+- [x] Implemented `scripts/package_for_kaggle.py` supporting package modes: `code`, `full-processed`, `dev-data`, `test-only`, and `artifacts` with SHA-256 manifests.
+- [x] Implemented `tests/test_packaging.py` validating zero-test rows in `dev-data` and refusal of `test-only` without confirmation flag (6/6 passed).
+- [x] Implemented runtime runner `src/crc_analyst/kaggle_runtime.py` and `notebooks/kaggle/_runner_template.py` with `kaggle_env.json` logging.
+- [x] Implemented smoke test CLI `python -m crc_analyst.kaggle_runtime smoke` and standalone notebook `kaggle/k00_smoke_test.ipynb`.
+- [x] Authored human step manual `docs/KAGGLE_RUNBOOK.md`.
+- [x] Executed smoke test on Kaggle (RUN mode): kernel version 4 completed cleanly (`KernelWorkerStatus.COMPLETE`).
+- [x] Executed K00 INGEST mode via `scripts/ingest_kaggle_run.py`: verified SHA-256 hashes against `outputs_manifest.json`, recorded `kaggle_env.json` (Python 3.13.18, Scikit-learn 1.6.1, NumPy 2.1.3), and pinned `requirements-inference.txt`.
 
 ---
 
-### [PENDING K00] Prompt 03-K — Participant/Cohort-Aware Splits on Kaggle (BUILD / INGEST)
+### [READY TO EXECUTE] Prompt 03-K — Participant/Cohort-Aware Splits on Kaggle (BUILD / INGEST)
 - [ ] Prerequisite: K00 INGEST complete; AUDIT ACCEPTED by user.
 - [ ] **CLAUDE REVIEW GATE:** Splits protocol and evaluation strategy must be approved before Prompt 04-K.
 - [ ] Evaluate cohort granularity options and single-class India cohorts in `reports/evaluation_protocol.md`.

@@ -1,0 +1,5 @@
+# Pinned runtime inference dependencies recorded from Kaggle training run
+numpy==2.1.3
+pandas==2.3.3
+scikit-learn==1.6.1
+pyarrow==23.0.1

@@ -1,0 +1,25 @@
+[{"stream_name":"stderr","time":10.706158317,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":10.706227449,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":10.706237381,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":10.706241172,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":11.55312689,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.553165825,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.553171537,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.553175357,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":13.194644282,"data":"=== CRC Analyst: Prompt K00 Smoke Test Starting ===\n"}
+,{"stream_name":"stdout","time":23.35889674,"data":"Environment captured: Python 3.13.18 on Linux\n"}
+,{"stream_name":"stdout","time":23.358954297,"data":"Scikit-learn: 1.6.1, NumPy: 2.1.3\n"}
+,{"stream_name":"stdout","time":23.390652148,"data":"Testing StratifiedGroupKFold instantiation...\n"}
+,{"stream_name":"stdout","time":23.390689723,"data":"StratifiedGroupKFold verified: successfully produced 5 splits!\n"}
+,{"stream_name":"stdout","time":23.390696429,"data":"Recorded smoke_test_result.json\n"}
+,{"stream_name":"stdout","time":23.411214355,"data":"Outputs packaged successfully: /kaggle/working/K00_outputs.zip (8,701 bytes)\n"}
+,{"stream_name":"stdout","time":23.411243846,"data":"=== CRC Analyst: Prompt K00 Smoke Test Finished Cleanly ===\n"}
+,{"stream_name":"stderr","time":27.311658909,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27.311699414,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":27.515102467,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":27.515132339,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28.411327268,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":28.500283844,"data":"[NbConvertApp] Writing 9877 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":31.765329511,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":32.432357666,"data":"[NbConvertApp] Writing 300445 bytes to __results__.html\n"}
+]

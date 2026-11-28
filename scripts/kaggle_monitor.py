@@ -18,7 +18,7 @@ def get_kernel_id() -> str:
     return meta.get("id", "crc-analyst/crc-analyst-model-training")
 
 
-def monitor_kernel(action: str) -> None:
+def monitor_kernel(action: str, dest_dir: Path | None = None) -> None:
     kaggle_bin = Path(sys.prefix) / "Scripts" / "kaggle.exe"
     if not kaggle_bin.exists():
         kaggle_bin = Path("kaggle")
@@ -47,13 +47,10 @@ def monitor_kernel(action: str) -> None:
         print(res.stdout or res.stderr)
 
     elif action == "download":
-        cfg = get_paths_config()
-        models_dir = resolve_path(cfg["models"]["dev_dir"])
-        evidence_dir = resolve_path(cfg["reports"]["evidence_dir"])
-        models_dir.mkdir(parents=True, exist_ok=True)
-        evidence_dir.mkdir(parents=True, exist_ok=True)
-
-        download_staging = REPO_ROOT / "kaggle" / "downloaded_output"
+        if dest_dir is not None:
+            download_staging = dest_dir
+        else:
+            download_staging = REPO_ROOT / "kaggle" / "downloaded_output"
         download_staging.mkdir(parents=True, exist_ok=True)
 
         print(f"Downloading outputs to {download_staging}...")
@@ -65,21 +62,28 @@ def monitor_kernel(action: str) -> None:
         )
         print(res.stdout or res.stderr)
 
-        # Distribute artifacts to local project directories
-        artifacts_dir = download_staging / "artifacts"
-        if not artifacts_dir.exists():
-            artifacts_dir = download_staging
+        if dest_dir is None:
+            cfg = get_paths_config()
+            models_dir = resolve_path(cfg["models"]["dev_dir"])
+            evidence_dir = resolve_path(cfg["reports"]["evidence_dir"])
+            models_dir.mkdir(parents=True, exist_ok=True)
+            evidence_dir.mkdir(parents=True, exist_ok=True)
 
-        for p in artifacts_dir.glob("*"):
-            if p.is_file():
-                if p.suffix in (".joblib", ".json") and "metric" not in p.name and "manifest" not in p.name:
-                    shutil_dest = models_dir / p.name
-                else:
-                    shutil_dest = evidence_dir / p.name
-                shutil.copy2(p, shutil_dest)
-                print(f"Copied: {p.name} -> {shutil_dest}")
+            # Distribute artifacts to local project directories
+            artifacts_dir = download_staging / "artifacts"
+            if not artifacts_dir.exists():
+                artifacts_dir = download_staging
 
-        print("Artifact download and distribution complete!")
+            for p in artifacts_dir.glob("*"):
+                if p.is_file():
+                    if p.suffix in (".joblib", ".json") and "metric" not in p.name and "manifest" not in p.name:
+                        shutil_dest = models_dir / p.name
+                    else:
+                        shutil_dest = evidence_dir / p.name
+                    shutil.copy2(p, shutil_dest)
+                    print(f"Copied: {p.name} -> {shutil_dest}")
+
+        print("Artifact download complete!")
 
 
 if __name__ == "__main__":
@@ -89,6 +93,7 @@ if __name__ == "__main__":
     parser.add_argument("--status", action="store_true", help="Check kernel status.")
     parser.add_argument("--logs", action="store_true", help="View kernel logs.")
     parser.add_argument("--download", action="store_true", help="Download kernel output artifacts.")
+    parser.add_argument("--dest", default=None, help="Destination directory for downloads.")
     args = parser.parse_args()
 
     action = "status"
@@ -99,4 +104,5 @@ if __name__ == "__main__":
     elif args.download:
         action = "download"
 
-    monitor_kernel(action)
+    dest = Path(args.dest) if args.dest else None
+    monitor_kernel(action, dest_dir=dest)

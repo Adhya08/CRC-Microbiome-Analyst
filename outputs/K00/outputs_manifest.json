@@ -1,0 +1,15 @@
+{
+  "phase": "K00",
+  "created_at_utc": "2026-11-28T12:44:21.782044+00:00",
+  "file_count": 2,
+  "files": {
+    "kaggle_env.json": {
+      "size_bytes": 23227,
+      "sha256": "7b57b88fe10919ecf19260fd159b5aec5f12778b2551970bad7d82b0207a0231"
+    },
+    "smoke_test_result.json": {
+      "size_bytes": 199,
+      "sha256": "d1516d6309565ad144a701b425d9d6cd6c51d1eb09b0d3bed2ab6e9d089e09fb"
+    }
+  }
+}
