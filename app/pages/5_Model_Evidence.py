@@ -1,4 +1,4 @@
-"""Model Evidence, Cryptographic Audit, and Validation Metrics Page (5_Model_Evidence.py)."""
+"""Model Evidence, Cryptographic Audit, and Validation Metrics with Stitch Design (5_Model_Evidence.py)."""
 
 import json
 from pathlib import Path
@@ -9,10 +9,13 @@ from app.utils.styling import apply_custom_styling, render_disclaimer_banner
 
 st.set_page_config(page_title="Model Evidence | CRC Microbiome Analyst", page_icon="🔍", layout="wide")
 apply_custom_styling()
-render_disclaimer_banner()
 
-st.title("🔍 Model Evidence & Reproducibility Hub")
-st.markdown("Complete auditability, cryptographic SHA-256 manifests, and locked final test partition performance.")
+st.caption("Home / Research dashboard")
+st.markdown('<div class="stitch-eyebrow">Model evaluation & audit</div>', unsafe_allow_html=True)
+st.title("Research Validation Dashboard")
+st.markdown("<p>Measured held-out metrics, diagnostic curves, and cryptographic SHA-256 integrity audits.</p>", unsafe_allow_html=True)
+
+render_disclaimer_banner()
 
 tab_metrics, tab_curves, tab_cohorts, tab_hashes = st.tabs([
     "1. Locked Test Partition Metrics (N=391)",
@@ -22,14 +25,33 @@ tab_metrics, tab_curves, tab_cohorts, tab_hashes = st.tabs([
 ])
 
 with tab_metrics:
-    st.markdown("### 🎯 Measured Test Partition Performance ($N=391$, 170 CRC, 221 Control)")
+    st.markdown('<div class="stitch-eyebrow">Untouched test partition</div>', unsafe_allow_html=True)
+    st.markdown("<h3>Measured Test Performance (N=391: 170 CRC, 221 Control)</h3>", unsafe_allow_html=True)
     st.caption("Evaluated strictly once following formal unlock command. Pre-registered operating threshold: 0.475.")
 
-    m1, m2, m3, m4 = st.columns(4)
-    m1.metric("ROC-AUC", "0.6935", help="95% Bootstrap CI: [0.6353, 0.7446]")
-    m2.metric("Average Precision (AP)", "0.6330", help="Baseline prevalence: 43.48%")
-    m3.metric("Brier Score (Calibrated)", "0.2193", help="Mean squared error of calibrated probabilities")
-    m4.metric("Answered Specificity", "81.21%", help="Specificity after applying [0.425, 0.525] abstention filter")
+    st.markdown(
+        """
+        <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 15px 0;">
+          <div class="stitch-stat">
+            <b>0.6935</b>
+            <span>ROC-AUC [0.635, 0.745]</span>
+          </div>
+          <div class="stitch-stat">
+            <b>0.6330</b>
+            <span>Average Precision (AP)</span>
+          </div>
+          <div class="stitch-stat">
+            <b>0.2193</b>
+            <span>Calibrated Brier Score</span>
+          </div>
+          <div class="stitch-stat">
+            <b>81.21%</b>
+            <span>Answered Specificity</span>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     st.markdown("---")
     st.markdown("#### Comprehensive Performance Table:")
@@ -47,7 +69,8 @@ with tab_metrics:
     st.table(pd.DataFrame(perf_data))
 
 with tab_curves:
-    st.markdown("### 📈 Measured Diagnostic Curves")
+    st.markdown('<div class="stitch-eyebrow">Diagnostic curves</div>', unsafe_allow_html=True)
+    st.markdown("<h3>Empirical Validation Plots</h3>", unsafe_allow_html=True)
     c1, c2 = st.columns(2)
     with c1:
         roc_img = Path("reports/figures/roc_curve.png")
@@ -69,19 +92,21 @@ with tab_curves:
             st.image(str(cm_img), caption="Confusion Matrix on Locked Test Partition (N=391)")
 
 with tab_cohorts:
-    st.markdown("### 🌍 International Cohort Generalizability")
+    st.markdown('<div class="stitch-eyebrow">Cross-cohort validation</div>', unsafe_allow_html=True)
+    st.markdown("<h3>International Cohort Generalizability</h3>", unsafe_allow_html=True)
     cohort_csv = Path("reports/model_evidence/cohort_generalizability.csv")
     if cohort_csv.exists():
         st.dataframe(pd.read_csv(cohort_csv), use_container_width=True)
 
-    st.markdown("### 🧬 Top Global Taxonomic Coefficients (L1-SAGA)")
+    st.markdown("### Top Global Taxonomic Coefficients (L1-SAGA)")
     coeff_csv = Path("reports/model_evidence/top_global_coefficients.csv")
     if coeff_csv.exists():
         df_c = pd.read_csv(coeff_csv)
         st.dataframe(df_c.head(30), use_container_width=True)
 
 with tab_hashes:
-    st.markdown("### 🔐 Cryptographic Integrity & Audit Manifest")
+    st.markdown('<div class="stitch-eyebrow">Cryptographic manifest</div>', unsafe_allow_html=True)
+    st.markdown("<h3>Integrity Hashes & Kaggle Audit</h3>", unsafe_allow_html=True)
     manifest_path = Path("reports/model_evidence/index.json")
     if manifest_path.exists():
         with open(manifest_path, "r", encoding="utf-8") as f:

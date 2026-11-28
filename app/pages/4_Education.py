@@ -1,4 +1,4 @@
-"""Patient & Clinician Educational Hub (4_Education.py)."""
+"""Patient & Clinician Educational Hub with Stitch Design (4_Education.py)."""
 
 from pathlib import Path
 import streamlit as st
@@ -8,10 +8,13 @@ from app.utils.styling import apply_custom_styling, render_disclaimer_banner
 
 st.set_page_config(page_title="Education | CRC Microbiome Analyst", page_icon="📚", layout="wide")
 apply_custom_styling()
-render_disclaimer_banner()
 
-st.title("📚 Colorectal Cancer Medical Educational Hub")
-st.markdown("Authoritative clinical guidance, polyp biology, and gut metagenomics science.")
+st.caption("Home / About & limitations")
+st.markdown('<div class="stitch-eyebrow">Scientific methodology & governance</div>', unsafe_allow_html=True)
+st.title("Medical Educational Hub")
+st.markdown("<p>Authoritative clinical guidance, polyp progression biology, and gut metagenomics science.</p>", unsafe_allow_html=True)
+
+render_disclaimer_banner()
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "1. Anatomy & Polyp Biology",
@@ -42,7 +45,8 @@ with tab4:
         st.markdown(fpath.read_text(encoding="utf-8"))
 
 with tab5:
-    st.markdown("### 🏛️ Verified Clinical Sources Registry")
+    st.markdown('<div class="stitch-eyebrow">Registered guidelines</div>', unsafe_allow_html=True)
+    st.markdown("<h3>Verified Clinical Sources Registry</h3>", unsafe_allow_html=True)
     sources_path = Path("content/sources.yaml")
     if sources_path.exists():
         with open(sources_path, "r", encoding="utf-8") as f:

@@ -1,85 +1,117 @@
-"""CRC Microbiome Analyst — Clinical Research Prototype Landing Page (Home.py)."""
+"""CRC Microbiome Analyst — Stitch Design Frontend (Home.py)."""
 
 import streamlit as st
-from app.utils.styling import apply_custom_styling, render_disclaimer_banner
+from app.utils.styling import apply_custom_styling, render_disclaimer_banner, render_colon_illustration
 
 st.set_page_config(
     page_title="CRC Microbiome Analyst | Research Prototype",
-    page_icon="🔬",
+    page_icon="⌁",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 apply_custom_styling()
-render_disclaimer_banner()
 
-# Header & Hero
-st.title("🔬 Colorectal Cancer Microbiome Analyst")
-st.subheader("Dual-Stream Clinical Risk Assessment & Metagenomic Dysbiosis Platform")
+# Stitch Hero Section
+hero_col1, hero_col2 = st.columns([1.4, 0.8])
 
-st.markdown(
-    """
-    Welcome to the **CRC Microbiome Analyst**, a clinical research prototype designed to explore the intersection 
-    of gut metagenomic dysbiosis and gastrointestinal symptom presentation.
-    """
-)
+with hero_col1:
+    st.markdown('<div class="stitch-eyebrow">Investigational bioinformatics platform</div>', unsafe_allow_html=True)
+    st.markdown('<h1>CRC Microbiome<br><span style="color:var(--red)">Analyst</span></h1>', unsafe_allow_html=True)
+    st.markdown(
+        """
+        <p style="font-size: 16px; color: var(--muted); max-width: 680px; line-height: 1.55;">
+        A research prototype for exploring colorectal-cancer-associated patterns in human gut microbiome metagenomic profiles. 
+        Features browser-side structural checks, calibrated machine learning inference, and independent clinical symptom guidance.
+        </p>
+        """,
+        unsafe_allow_html=True,
+    )
+    
+    act_col1, act_col2 = st.columns([1, 1])
+    with act_col1:
+        if st.button("Start Microbiome Analysis →", type="primary", use_container_width=True):
+            st.switch_page("pages/1_Analysis.py")
+    with act_col2:
+        if st.button("Explore Research Pathways", type="secondary", use_container_width=True):
+            st.switch_page("pages/4_Education.py")
+
+    render_disclaimer_banner()
+
+with hero_col2:
+    st.markdown(render_colon_illustration(), unsafe_allow_html=True)
 
 st.markdown("---")
 
-col1, col2, col3 = st.columns(3)
+# Section: Research Workflow
+sec_h1, sec_h2 = st.columns([3, 1])
+with sec_h1:
+    st.markdown('<div class="stitch-eyebrow">Research workflow</div>', unsafe_allow_html=True)
+    st.markdown("<h2>From profile file to reproducible analysis</h2>", unsafe_allow_html=True)
+with sec_h2:
+    st.markdown('<div style="text-align:right; margin-top:14px;"><span class="stitch-pill good">Model Connected & Verified</span></div>', unsafe_allow_html=True)
 
-with col1:
-    st.markdown("### 📊 Dual-Signal Analysis")
+wf1, wf2, wf3 = st.columns(3)
+with wf1:
     st.markdown(
         """
-        Evaluate stool metagenomic species pan-genomes (MSPs) alongside independent clinical symptom questionnaires.
-        - **Calibrated Prediction:** Rigorous L1-penalized logistic regression with Platt scaling.
-        - **Abstention Protocol:** Explicit borderline uncertainty band [0.425, 0.525].
-        """
+        <div class="stitch-card">
+          <div class="icon">⇧</div>
+          <h3>1. Prepare an MSP profile</h3>
+          <p>Provide a tabular CSV profile containing the 2,543 Metagenomic Species Pan-genome (MSP) features matching the research dataset.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    if st.button("Start Analysis →", type="primary", use_container_width=True):
-        st.switch_page("pages/1_Analysis.py")
-
-with col2:
-    st.markdown("### 📚 Sourced Education")
+with wf2:
     st.markdown(
         """
-        Explore authoritative medical information regarding colorectal cancer anatomy, warning signs, 
-        and established screening modalities.
-        - Backed by **USPSTF (2021)**, **NCI**, **CDC**, and **NHS** guidelines.
-        - Educational review of polyp progression and stages.
-        """
+        <div class="stitch-card">
+          <div class="icon">✓</div>
+          <h3>2. Check file structure</h3>
+          <p>Strict schema parser verifies UTF-8 encoding, duplicate headers, missing features, numeric bounds, and formula injection defenses.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    if st.button("Explore Education →", use_container_width=True):
-        st.switch_page("pages/4_Education.py")
-
-with col3:
-    st.markdown("### 🔍 Model Evidence")
+with wf3:
     st.markdown(
         """
-        Inspect complete model transparency, international cohort generalizability, and cryptographic audit manifests.
-        - **Kaggle CPU Run Hashes:** 13/13 SHA-256 verified outputs.
-        - **Explainable AI:** Exact linear logit feature attributions.
-        """
+        <div class="stitch-card">
+          <div class="icon">⌁</div>
+          <h3>3. Calibrated inference & XAI</h3>
+          <p>Platt-calibrated logistic model executes with exact linear logit additivity, uncertainty abstention [0.425, 0.525], and GTDB annotations.</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    if st.button("View Model Evidence →", use_container_width=True):
-        st.switch_page("pages/5_Model_Evidence.py")
 
 st.markdown("---")
 
-# Regulatory & Clinical Bounds Card
-with st.container():
-    st.markdown("### ⚖️ Clinical & Ethical Boundary Commitments")
+# Section: Scientific Scope
+st.markdown('<div class="stitch-eyebrow">Scientific scope</div>', unsafe_allow_html=True)
+st.markdown("<h2>What this research can and cannot say</h2>", unsafe_allow_html=True)
+
+sc1, sc2 = st.columns(2)
+with sc1:
     st.markdown(
         """
-        1. **Strict Research Scope:** This application is strictly an investigative software prototype for clinical researchers 
-           and health informatics professionals. It is **not FDA-cleared** or CE-marked as a medical device.
-        2. **Non-Exclusion Invariant:** A low or 'healthy-like' microbiome probability score **never rules out** colorectal cancer, 
-           adenomatous polyps, or other gastrointestinal lesions.
-        3. **Standard of Care:** Screening colonoscopy and recommended guideline tests (such as FIT or stool DNA) remain 
-           the definitive clinical standard for prevention and diagnosis.
-        4. **Zero Test Contamination:** All reported model validation metrics represent strictly untouched, pre-registered test partition samples.
-        """
+        <div class="stitch-card">
+          <h3>Current research question</h3>
+          <p>Can stool metagenomic MSP abundance profiles statistically distinguish CRC-associated samples from healthy-associated samples across 15 international clinical cohorts?</p>
+          <small style="color:var(--muted)">Verified test ROC-AUC: 0.6935 | AP: 0.6330 | Brier: 0.2193</small>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-
-st.sidebar.info("💡 **Navigation:** Use the sidebar to navigate between Analysis, Clinical Reports, AI Assistant, Education, and Model Evidence.")
+with sc2:
+    st.markdown(
+        """
+        <div class="stitch-card">
+          <h3>Not a future-risk prediction</h3>
+          <p>Cross-sectional case-control classification does not establish whether a currently healthy individual will develop colorectal cancer in the future.</p>
+          <small style="color:var(--muted)">Standard screening (colonoscopy, FIT) remains the definitive preventative modality.</small>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )

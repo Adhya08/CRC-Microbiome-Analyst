@@ -1,4 +1,4 @@
-"""Interactive Clinical AI Assistant Page (3_Assistant.py)."""
+"""Interactive Clinical AI Assistant Page with Stitch Design (3_Assistant.py)."""
 
 import streamlit as st
 
@@ -7,10 +7,13 @@ from crc_analyst.assistant.router import AssistantRouter, ResponseType
 
 st.set_page_config(page_title="AI Assistant | CRC Microbiome Analyst", page_icon="💬", layout="wide")
 apply_custom_styling()
-render_disclaimer_banner()
 
-st.title("💬 Hybrid Clinical Inquiry Assistant")
-st.markdown("Ask questions regarding your assessment report, microbiome science, or official screening guidelines.")
+st.caption("Home / AI assistant")
+st.markdown('<div class="stitch-eyebrow">Research information assistant</div>', unsafe_allow_html=True)
+st.title("Project Clinical Assistant")
+st.markdown("<p>Ask questions regarding your assessment report, microbiome science, or official screening guidelines.</p>", unsafe_allow_html=True)
+
+render_disclaimer_banner()
 
 # Initialize router and history
 if "assistant_router" not in st.session_state:
@@ -28,7 +31,6 @@ if current_report and current_report.suggested_questions:
     for idx, q_text in enumerate(current_report.suggested_questions):
         with q_cols[idx]:
             if st.button(q_text, key=f"sq_{idx}", use_container_width=True):
-                # Trigger question into chat
                 st.session_state.chat_history.append({"role": "user", "content": q_text})
                 resp = st.session_state.assistant_router.route(q_text, report=current_report)
                 st.session_state.chat_history.append({"role": "assistant", "content": resp.content, "type": resp.response_type.value})
@@ -36,12 +38,12 @@ if current_report and current_report.suggested_questions:
 
 st.markdown("---")
 
-# Display Chat History
+# Display Chat History with Stitch bubble styling
 for msg in st.session_state.chat_history:
     with st.chat_message(msg["role"]):
         msg_type = msg.get("type")
         if msg_type == ResponseType.EMERGENCY.value:
-            st.error(msg["content"])
+            st.markdown(f'<div class="stitch-notice bad"><strong>EMERGENCY ALERT:</strong><br>{msg["content"]}</div>', unsafe_allow_html=True)
         else:
             st.markdown(msg["content"])
 

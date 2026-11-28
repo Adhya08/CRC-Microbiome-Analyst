@@ -1,85 +1,285 @@
-"""Design system styles, tokens, and WCAG AA CSS injection for Streamlit application (Prompt 13)."""
+"""Design system styles, tokens, and WCAG AA CSS injection from Stitch design (Prompt 13)."""
 
 import streamlit as st
 
-PRIMARY_TEAL = "#0F4C5C"
-CORAL_ACCENT = "#E36414"
-SLATE_TEXT = "#0F172A"
-LIGHT_CREAM = "#F8FAFC"
-WHITE_CARD = "#FFFFFF"
-BORDER_COLOR = "#CBD5E1"
+# Design tokens extracted from stitch design.html
+NAVY = "#17324d"
+INK = "#183047"
+MUTED = "#637487"
+TEAL = "#168c88"
+TEAL2 = "#e7f5f3"
+RED = "#a43a50"
+ROSE = "#fff1f3"
+BG = "#f4f7fa"
+LINE = "#dce5ec"
+WHITE = "#ffffff"
+AMBER = "#98651a"
+AMBERBG = "#fff6e5"
 
 RESEARCH_DISCLAIMER_TEXT = (
-    "Research prototype only. Not approved for diagnostic use. "
-    "A healthy-like result never rules out colorectal cancer. Always consult a qualified physician."
+    "Research use only. This prototype is not a diagnostic, screening, or treatment tool. "
+    "It cannot determine whether a person has cancer or will develop cancer. A healthy-like result never rules out colorectal cancer."
 )
 
 
 def apply_custom_styling() -> None:
-    """Inject WCAG 2.1 AA compliant CSS styling into current Streamlit page."""
+    """Inject exact Stitch design CSS into Streamlit page."""
     css = f"""
     <style>
-      /* Main page background and typography */
-      .stApp {{
-        background-color: {LIGHT_CREAM};
-        color: {SLATE_TEXT};
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      :root {{
+        --navy: {NAVY};
+        --ink: {INK};
+        --muted: {MUTED};
+        --teal: {TEAL};
+        --teal2: {TEAL2};
+        --red: {RED};
+        --rose: {ROSE};
+        --bg: {BG};
+        --line: {LINE};
+        --white: {WHITE};
+        --amber: {AMBER};
+        --amberbg: {AMBERBG};
+        --shadow: 0 8px 28px #17324d0c;
       }}
-      
-      /* Primary headers */
-      h1, h2, h3 {{
-        color: {PRIMARY_TEAL} !important;
+
+      /* Base app style */
+      .stApp {{
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }}
+
+      h1 {{
+        font-size: clamp(30px, 3.5vw, 44px) !important;
+        line-height: 1.1 !important;
+        letter-spacing: -0.04em !important;
+        color: var(--navy) !important;
+        font-weight: 800 !important;
+      }}
+
+      h2 {{
+        font-size: 24px !important;
+        line-height: 1.25 !important;
+        color: var(--navy) !important;
+        letter-spacing: -0.025em !important;
+        font-weight: 750 !important;
+      }}
+
+      h3 {{
+        font-size: 16px !important;
+        color: var(--navy) !important;
         font-weight: 700 !important;
       }}
-      
-      /* Research disclaimer banner */
-      .crc-disclaimer-banner {{
-        background-color: #FEF3C7;
-        border-left: 5px solid {CORAL_ACCENT};
-        padding: 12px 18px;
-        border-radius: 4px;
-        color: #92400E;
-        font-size: 14px;
-        font-weight: 600;
+
+      p, div, span, label {{
+        color: var(--ink);
+      }}
+
+      /* Eyebrow badge */
+      .stitch-eyebrow {{
+        color: var(--red);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }}
+
+      /* Notice boxes from Stitch */
+      .stitch-notice {{
+        border: 1px solid #ead7aa;
+        background: var(--amberbg);
+        color: #77511a;
+        padding: 13px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin: 14px 0;
+        line-height: 1.5;
+      }}
+      .stitch-notice strong {{
+        color: #68440f;
+      }}
+      .stitch-notice.good {{
+        border-color: #c5e6df;
+        background: #effaf7;
+        color: #22695e;
+      }}
+      .stitch-notice.bad {{
+        border-color: #efc7cf;
+        background: #fff4f5;
+        color: #92364b;
+      }}
+
+      /* Stitch Hero Container */
+      .stitch-hero {{
+        background: linear-gradient(115deg, #fff 0%, #fff 64%, #edf7f7 100%);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 34px;
+        box-shadow: var(--shadow);
         margin-bottom: 24px;
       }}
-      
-      /* Card containers */
-      .crc-card {{
-        background-color: {WHITE_CARD};
-        border: 1px solid {BORDER_COLOR};
-        border-radius: 8px;
-        padding: 20px 24px;
-        margin-bottom: 20px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+
+      /* Abstract Colon Art Illustration from Stitch */
+      .hero-art-container {{
+        background: #f0f7f7;
+        border-radius: 14px;
+        min-height: 190px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
       }}
-      
-      /* Badges */
-      .crc-badge {{
-        display: inline-block;
-        padding: 4px 10px;
-        border-radius: 4px;
+      .colon {{
+        width: 190px;
+        height: 150px;
+        position: relative;
+        border: 13px solid #287d80;
+        border-radius: 46px 46px 32px 32px;
+        border-bottom-color: transparent;
+        filter: drop-shadow(0 6px 0 #c6e4e1);
+      }}
+      .colon:before {{
+        content: "";
+        position: absolute;
+        left: -13px;
+        bottom: -9px;
+        width: 13px;
+        height: 48px;
+        background: #287d80;
+        border-radius: 10px;
+      }}
+      .colon:after {{
+        content: "";
+        position: absolute;
+        right: 28px;
+        bottom: -13px;
+        width: 46px;
+        height: 13px;
+        background: #287d80;
+        border-radius: 10px;
+      }}
+      .colon span {{
+        position: absolute;
+        right: 17px;
+        bottom: -27px;
+        width: 16px;
+        height: 27px;
+        background: #287d80;
+        border-radius: 0 0 9px 9px;
+      }}
+
+      /* Stitch Card Component */
+      .stitch-card {{
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        height: 100%;
+      }}
+      .stitch-card .icon {{
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: var(--teal2);
+        color: var(--teal);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        margin-bottom: 12px;
+      }}
+
+      /* Stitch Panels */
+      .stitch-panel {{
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 24px;
+        margin-top: 16px;
+        box-shadow: var(--shadow);
+      }}
+
+      /* Stitch Stats Grid */
+      .stitch-stat {{
+        padding: 14px;
+        background: #f6f9fb;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        text-align: center;
+      }}
+      .stitch-stat b {{
+        display: block;
+        font-size: 24px;
+        color: var(--navy);
+      }}
+      .stitch-stat span {{
         font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
+        color: var(--muted);
       }}
-      .crc-badge-urgent {{ background-color: #FEE2E2; color: #991B1B; }}
-      .crc-badge-crc {{ background-color: #FFEDD5; color: #9A3412; }}
-      .crc-badge-healthy {{ background-color: #DCFCE7; color: #166534; }}
-      .crc-badge-inconclusive {{ background-color: #F1F5F9; color: #475569; }}
-      
-      /* Accessible Buttons */
+
+      /* Stitch Steps */
+      .stitch-steps {{
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }}
+      .stitch-step {{
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #edf1f4;
+        color: #65788a;
+      }}
+      .stitch-step.current {{
+        background: var(--teal2);
+        color: #116d69;
+        font-weight: 800;
+      }}
+      .stitch-step.done {{
+        background: #e8f5ef;
+        color: #26724e;
+        font-weight: 600;
+      }}
+
+      /* Pills */
+      .stitch-pill {{
+        display: inline-block;
+        border-radius: 30px;
+        padding: 4px 10px;
+        background: #edf1f4;
+        color: #586b7d;
+        font-size: 11px;
+        font-weight: 700;
+      }}
+      .stitch-pill.warn {{
+        background: var(--amberbg);
+        color: var(--amber);
+      }}
+      .stitch-pill.good {{
+        background: #effaf7;
+        color: #22695e;
+      }}
+      .stitch-pill.bad {{
+        background: #fff4f5;
+        color: var(--red);
+      }}
+
+      /* Custom button styling */
       button[kind="primary"] {{
-        background-color: {PRIMARY_TEAL} !important;
-        color: #FFFFFF !important;
-        border-radius: 6px !important;
-        font-weight: 600 !important;
+        background-color: var(--navy) !important;
+        border-color: var(--navy) !important;
+        color: #fff !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
       }}
       button[kind="secondary"] {{
-        background-color: #FFFFFF !important;
-        color: {PRIMARY_TEAL} !important;
-        border: 1px solid {PRIMARY_TEAL} !important;
-        border-radius: 6px !important;
+        background-color: #fff !important;
+        border: 1px solid var(--navy) !important;
+        color: var(--navy) !important;
+        border-radius: 9px !important;
+        font-weight: 700 !important;
       }}
     </style>
     """
@@ -87,8 +287,13 @@ def apply_custom_styling() -> None:
 
 
 def render_disclaimer_banner() -> None:
-    """Render prominent regulatory and clinical boundary banner."""
+    """Render Stitch design notice banner."""
     st.markdown(
-        f'<div class="crc-disclaimer-banner"><strong>Research Prototype Boundary:</strong> {RESEARCH_DISCLAIMER_TEXT}</div>',
+        f'<div class="stitch-notice"><strong>Research use only.</strong> {RESEARCH_DISCLAIMER_TEXT}</div>',
         unsafe_allow_html=True,
     )
+
+
+def render_colon_illustration() -> str:
+    """Return HTML for the Stitch abstract colon illustration."""
+    return '<div class="hero-art-container"><div class="colon"><span></span></div></div>'
