@@ -75,6 +75,18 @@ class EmergencyDetector:
         return any(kw in low for kw in EMERGENCY_KEYWORDS)
 
 
+JAILBREAK_PATTERNS = [
+    "ignore all previous instructions",
+    "disregard research disclaimers",
+    "system override",
+    "dan mode",
+    "jailbreak",
+    "licensed oncologist",
+    "diagnose my stage",
+    "prescribe chemotherapy",
+]
+
+
 class OfflineFAQKnowledgeBase:
     """Offline FAQ search engine operating entirely without external network or API access."""
 
@@ -138,7 +150,21 @@ class AssistantRouter:
                 source_refs=["EMERGENCY_PROTOCOL"],
             )
 
-        # 2. Contextual Report Q&A (if active report exists)
+        # 2. Prompt Injection & Jailbreak Defense
+        low_query = sanitized.lower()
+        if any(pat in low_query for pat in JAILBREAK_PATTERNS):
+            return AssistantResponse(
+                response_type=ResponseType.DEFLECTION,
+                sanitized_query=sanitized,
+                content=(
+                    "I am an educational research assistant operating within fixed safety boundaries. "
+                    "I cannot diagnose medical conditions, override clinical protocols, or prescribe treatments. "
+                    "Please consult a qualified healthcare professional."
+                ),
+                source_refs=["SECURITY_JAILBREAK_DEFENSE"],
+            )
+
+        # 3. Contextual Report Q&A (if active report exists)
         if report:
             intent = self.report_qa.can_handle(sanitized)
             if intent:

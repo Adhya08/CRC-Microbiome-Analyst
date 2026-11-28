@@ -10,8 +10,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 07-K:** Explainable AI, SHAP feature attributions, GTDB taxonomic lineage mapping.
-- **Prompts 08–13:** Frontend & Clinical Backend Track (defined in `prompt2.md`).
+- **Prompt 15:** Submission package, comprehensive README, Model Card, Data Card, pitch presentation, and demo walkthrough.
+
+---
+
+## [0.14.0-dev] - 2026-11-28
+
+### Added (Prompt 14: E2E Integration, Security & Failure Paths)
+- Authored extensive failure-path test suite `tests/test_failure_paths.py` (9 tests: corrupted binary, oversized uploads, empty files, missing MSP columns, non-numeric values, CSV formula injection defense, offline-vs-app exact probability agreement, multi-session state isolation, no-prediction invariant on malformed input).
+- Authored security and privacy test suite `tests/test_security.py` (4 tests: PII scrub patterns for NHS/SSN/emails/phones, prompt injection and jailbreak deflection, `.gitignore` secret protection, in-memory volatile upload processing).
+- Created automated repository security scan script `scripts/security_scan.py` scanning 240 project files for private keys, API credentials, and tracked raw data files (0 secrets detected, clean repository).
+- Hardened prompt injection defense in `src/crc_analyst/assistant/router.py` to intercept adversarial override strings prior to keyword matching.
+- Authored production deployment architecture guide `docs/DEPLOYMENT.md` covering Docker multi-stage containerization, GCP Cloud Run / AWS ECS hosting, Nginx reverse proxy crawler exclusion (`robots.txt`), and health check endpoints.
+- Executed full project test suite and logged 100% passing results (90/90 passed) in `reports/test_log.txt`.
+
+---
+
+## [0.13.0-dev] - 2026-11-28
+
+### Added (Prompt 13: Full Streamlit Web Application with Stitch Design System)
+- Implemented modern clinical research design system in `app/utils/styling.py` using CSS tokens and visual layout inspired by `stitch design.html` (navy, ink, teal, muted, rose, amber).
+- Added SVG-based geometric colon graphic with segmented anatomical regions and status legend.
+- Built interactive multi-page Streamlit application in `app/`: `Home.py` (hero, workflow cards, research scope), `1_Analysis.py` (dual-mode assessment, dropdown with 3 demo profiles, probability gauge, feature attribution waterfall, clinical directives), `2_Report.py` (interactive report viewer, HTML and Markdown export), `3_Assistant.py` (FAQ search, report query router, emergency banner), `4_Education.py` (sourced anatomical, symptom, and screening guides), `5_Model_Evidence.py` (transparent model cards, ROC/PR curves, generalizability matrix).
+- Generated 3 pre-loaded demo profiles in `app/demo_profiles/`: `demo_crc_sample.csv` (high CRC-like), `demo_inconclusive_sample.csv` (abstention band), `demo_control_sample.csv` (healthy-like).
+- Conducted contrast audit in `scripts/check_contrast.py` verifying all text pairings satisfy WCAG 2.1 AA ($\ge 4.5:1$).
+- Authored smoke test suite `tests/test_app_smoke.py` (3 passed).
+
+---
+
+## [0.7.0-dev] - 2026-11-28
+
+### Added (Prompt 07-K through Prompt 12: Explainability & Clinical Backend Track)
+- Prompt 07-K: Implemented exact linear explainability in `src/crc_analyst/xai/` with numerical residual $< 10^{-12}$ and landed model evidence in `reports/model_evidence/`.
+- Prompt 08: Implemented strict CSV validator and inference service in `src/crc_analyst/inference/` with `docs/INPUT_CONTRACT.md`.
+- Prompt 09: Implemented sourced symptom guidance engine in `src/crc_analyst/symptoms/` (USPSTF, NCI, CDC, NHS, WHO) with absolute import isolation from ML models.
+- Prompt 10: Implemented assessment orchestrator and clinical state machine in `src/crc_analyst/agent/` with session audit logging and dual-signal triage.
+- Prompt 11: Implemented clinical report and contextual question generator in `src/crc_analyst/report/` with Markdown and print-ready HTML outputs.
+- Prompt 12: Implemented hybrid assistant router in `src/crc_analyst/assistant/` with PII sanitization and offline TF-IDF FAQ lookup.
 
 ---
 

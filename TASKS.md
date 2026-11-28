@@ -178,33 +178,55 @@ flowchart TD
 
 ---
 
-### [NOT STARTED] Prompt 09 — Medical Educational Content & Symptom Guidance Module
-- [ ] Prerequisite: Prompt 01 complete (can run in parallel with training).
+### [COMPLETED] Prompt 09 — Medical Educational Content & Symptom Guidance Module
+- [x] Sourced medical evidence `content/sources.yaml` (USPSTF 2021, NCI, CDC, NHS, WHO).
+- [x] Deterministic symptom rules `content/symptom_rules.yaml`.
+- [x] Educational markdown guides `content/education/*.md`.
+- [x] Symptom rule engine `src/crc_analyst/symptoms/engine.py` (zero imports of ML models).
+- [x] Verified via `tests/test_symptoms.py` (6/6 passed).
 
 ---
 
-### [NOT STARTED] Prompt 10 — Deterministic Assessment Agent & State Machine
-- [ ] Prerequisite: Prompts 08 and 09 complete.
+### [COMPLETED] Prompt 10 — Deterministic Assessment Agent & State Machine
+- [x] Clinical state machine `src/crc_analyst/agent/states.py`.
+- [x] Orchestrator with transition validation & session memory `src/crc_analyst/agent/orchestrator.py`.
+- [x] Dual-signal synthesis (microbiome probability + symptom triage category).
+- [x] Verified via `tests/test_agent.py` (6/6 passed).
 
 ---
 
-### [NOT STARTED] Prompt 11 — Final Report Generation & Contextual Suggested Questions
-- [ ] Prerequisite: Prompts 07, 08, 09, 10 complete.
+### [COMPLETED] Prompt 11 — Final Report Generation & Contextual Suggested Questions
+- [x] Question templates `content/question_templates.yaml`.
+- [x] Contextual question selector `src/crc_analyst/report/questions.py` (max 5 questions).
+- [x] Clinical report generator `src/crc_analyst/report/generator.py` (Markdown & print-styled HTML).
+- [x] Verified via `tests/test_report.py` (3/3 passed).
 
 ---
 
-### [NOT STARTED] Prompt 12 — Offline FAQ & Optional LLM API Routing
-- [ ] Prerequisite: Prompts 09 and 11 complete.
+### [COMPLETED] Prompt 12 — Offline FAQ & Optional LLM API Routing
+- [x] FAQ knowledge base `content/faq.yaml`.
+- [x] Report QA handler `src/crc_analyst/assistant/report_qa.py`.
+- [x] Hybrid router `src/crc_analyst/assistant/router.py` (PII sanitization, emergency detection, jailbreak defense).
+- [x] Verified via `tests/test_assistant.py` (5/5 passed).
 
 ---
 
-### [NOT STARTED] Prompt 13 — Full Streamlit UI Design & Implementation
-- [ ] Prerequisite: Prompts 08–12 complete.
+### [COMPLETED] Prompt 13 — Full Streamlit UI Design & Implementation
+- [x] Design token alignment with Stitch design (`app/utils/styling.py`, geometric colon illustration, WCAG AA compliance).
+- [x] 6-page interactive app (`Home.py`, `1_Analysis.py`, `2_Report.py`, `3_Assistant.py`, `4_Education.py`, `5_Model_Evidence.py`).
+- [x] Pre-loaded demo profiles (`demo_crc_sample.csv`, `demo_inconclusive_sample.csv`, `demo_control_sample.csv`).
+- [x] Contrast ratio verification (`scripts/check_contrast.py`, all ratios $\ge 4.5:1$).
+- [x] Verified via `tests/test_app_smoke.py` (3/3 passed) and live web server on `http://localhost:8501`.
 
 ---
 
-### [NOT STARTED] Prompt 14 — E2E Integration, Security, Failure Paths & Deployment
-- [ ] Prerequisite: Prompt 13 complete.
+### [COMPLETED] Prompt 14 — E2E Integration, Security, Failure Paths & Deployment
+- [x] Failure-path test suite `tests/test_failure_paths.py` (9 tests passed).
+- [x] Security test suite `tests/test_security.py` (4 tests passed).
+- [x] Security scan script `scripts/security_scan.py` (0 secrets detected, clean repository).
+- [x] Deployment architecture specification `docs/DEPLOYMENT.md` (Docker, Cloud Run, Nginx, robots.txt crawler exclusion).
+- [x] Full test execution logged to `reports/test_log.txt` (90/90 passed, 100%).
+- [x] Robots.txt deployment verification noted as PENDING live infrastructure deployment.
 
 ---
 

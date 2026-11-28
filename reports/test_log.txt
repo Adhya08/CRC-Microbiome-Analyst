@@ -1,0 +1,167 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\adhya\Documents\CRC-Microbiome-Analyst
+configfile: pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.14.9
+collecting ... collected 90 items
+
+tests/test_agent.py::test_illegal_transition PASSED                      [  1%]
+tests/test_agent.py::test_audit_trail_logging PASSED                     [  2%]
+tests/test_agent.py::test_symptom_only_flow PASSED                       [  3%]
+tests/test_agent.py::test_microbiome_only_flow PASSED                    [  4%]
+tests/test_agent.py::test_comprehensive_flow_urgent_precedence PASSED    [  5%]
+tests/test_agent.py::test_invalid_file_transition PASSED                 [  6%]
+tests/test_app_smoke.py::test_app_styling_module PASSED                  [  7%]
+tests/test_app_smoke.py::test_app_pages_syntax PASSED                    [  8%]
+tests/test_app_smoke.py::test_demo_profiles_validation_and_predictions PASSED [ 10%]
+tests/test_assistant.py::test_pii_sanitization PASSED                    [ 11%]
+tests/test_assistant.py::test_emergency_detection PASSED                 [ 12%]
+tests/test_assistant.py::test_report_qa_meaning PASSED                   [ 13%]
+tests/test_assistant.py::test_offline_faq_lookup PASSED                  [ 14%]
+tests/test_assistant.py::test_out_of_scope_deflection PASSED             [ 15%]
+tests/test_calibration.py::test_find_optimal_youden_threshold PASSED     [ 16%]
+tests/test_calibration.py::test_compute_calibration_metrics PASSED       [ 17%]
+tests/test_data_integrity.py::test_processed_files_exist PASSED          [ 18%]
+tests/test_data_integrity.py::test_sample_metadata_and_matrix_alignment PASSED [ 20%]
+tests/test_data_integrity.py::test_feature_annotations_and_matrix_alignment PASSED [ 21%]
+tests/test_data_integrity.py::test_matrix_numeric_integrity PASSED       [ 22%]
+tests/test_data_integrity.py::test_target_binary_mapping PASSED          [ 23%]
+tests/test_data_integrity.py::test_adenoma_isolated_and_excluded_from_binary PASSED [ 24%]
+tests/test_data_integrity.py::test_primary_binary_proposed_counts PASSED [ 25%]
+tests/test_data_integrity.py::test_summary_json_consistency PASSED       [ 26%]
+tests/test_environment.py::test_python_version PASSED                    [ 27%]
+tests/test_environment.py::test_required_imports PASSED                  [ 28%]
+tests/test_environment.py::test_config_loader PASSED                     [ 30%]
+tests/test_environment.py::test_raw_files_exist_and_match_manifest PASSED [ 31%]
+tests/test_environment.py::test_raw_directory_read_only_protection PASSED [ 32%]
+tests/test_failure_paths.py::test_corrupted_binary_upload PASSED         [ 33%]
+tests/test_failure_paths.py::test_oversized_file PASSED                  [ 34%]
+tests/test_failure_paths.py::test_empty_file PASSED                      [ 35%]
+tests/test_failure_paths.py::test_missing_features PASSED                [ 36%]
+tests/test_failure_paths.py::test_non_numeric_values PASSED              [ 37%]
+tests/test_failure_paths.py::test_formula_injection_attempts PASSED      [ 38%]
+tests/test_failure_paths.py::test_no_prediction_on_invalid_input PASSED  [ 40%]
+tests/test_failure_paths.py::test_offline_vs_app_agreement PASSED        [ 41%]
+tests/test_failure_paths.py::test_concurrent_session_isolation PASSED    [ 42%]
+tests/test_final_eval.py::test_lock_file_consistency PASSED              [ 43%]
+tests/test_final_eval.py::test_final_eval_mockable_run PASSED            [ 44%]
+tests/test_inference.py::test_validator_empty_file PASSED                [ 45%]
+tests/test_inference.py::test_validator_formula_injection PASSED         [ 46%]
+tests/test_inference.py::test_validator_missing_features PASSED          [ 47%]
+tests/test_inference.py::test_validator_duplicate_columns PASSED         [ 48%]
+tests/test_inference.py::test_validator_negative_values PASSED           [ 50%]
+tests/test_inference.py::test_validator_valid_sample PASSED              [ 51%]
+tests/test_inference.py::test_prediction_service_inference PASSED        [ 52%]
+tests/test_model_a.py::test_prevalence_filter PASSED                     [ 53%]
+tests/test_model_a.py::test_log10_transform PASSED                       [ 54%]
+tests/test_model_a.py::test_data_loader_anti_leakage_checks PASSED       [ 55%]
+tests/test_model_a.py::test_compute_metrics PASSED                       [ 56%]
+tests/test_model_b.py::test_model_b_pipeline_structure PASSED            [ 57%]
+tests/test_model_b.py::test_demographics_only_pipeline PASSED            [ 58%]
+tests/test_model_b.py::test_random_forest_pipeline PASSED                [ 60%]
+tests/test_packaging.py::test_package_code_no_forbidden_files PASSED     [ 61%]
+tests/test_packaging.py::test_package_full_processed PASSED              [ 62%]
+tests/test_packaging.py::test_package_test_only_refusal_without_flag PASSED [ 63%]
+tests/test_packaging.py::test_package_test_only_refusal_without_lock_files PASSED [ 64%]
+tests/test_packaging.py::test_package_dev_data_fails_without_split_manifest PASSED [ 65%]
+tests/test_packaging.py::test_package_dev_data_zero_test_leakage PASSED  [ 66%]
+tests/test_report.py::test_questions_selection_bounds PASSED             [ 67%]
+tests/test_report.py::test_questions_abstention PASSED                   [ 68%]
+tests/test_report.py::test_report_generation_markdown_and_html PASSED    [ 70%]
+tests/test_report_consistency.py::test_cohort_csv_totals PASSED          [ 71%]
+tests/test_report_consistency.py::test_demographic_csv_totals PASSED     [ 72%]
+tests/test_report_consistency.py::test_zero_sum_sample_excluded_from_eligible PASSED [ 73%]
+tests/test_report_consistency.py::test_composite_key_uniqueness PASSED   [ 74%]
+tests/test_report_consistency.py::test_report_numbers_match_json PASSED  [ 75%]
+tests/test_security.py::test_pii_redaction_patterns PASSED               [ 76%]
+tests/test_security.py::test_prompt_injection_deflection PASSED          [ 77%]
+tests/test_security.py::test_gitignore_protects_secrets PASSED           [ 78%]
+tests/test_security.py::test_in_memory_upload_processing PASSED          [ 80%]
+tests/test_splits.py::test_build_group_id PASSED                         [ 81%]
+tests/test_splits.py::test_grouping_uniqueness_on_eligible PASSED        [ 82%]
+tests/test_splits.py::test_test_lock_mechanism PASSED                    [ 83%]
+tests/test_splits.py::test_deterministic_split_manifest_generation PASSED [ 84%]
+tests/test_splits.py::test_zero_group_and_sample_overlap PASSED          [ 85%]
+tests/test_splits.py::test_class_support_across_cv_folds PASSED          [ 86%]
+tests/test_splits.py::test_loader_strictly_excludes_test_partition PASSED [ 87%]
+tests/test_symptoms.py::test_zero_import_isolation PASSED                [ 88%]
+tests/test_symptoms.py::test_urgent_care_trigger PASSED                  [ 90%]
+tests/test_symptoms.py::test_prompt_review_rectal_bleeding PASSED        [ 91%]
+tests/test_symptoms.py::test_age_screening_guideline PASSED              [ 92%]
+tests/test_symptoms.py::test_asymptomatic_disclaimer PASSED              [ 93%]
+tests/test_symptoms.py::test_sources_verification PASSED                 [ 94%]
+tests/test_xai.py::test_explainer_initialization PASSED                  [ 95%]
+tests/test_xai.py::test_exact_logit_reconstruction PASSED                [ 96%]
+tests/test_xai.py::test_taxonomy_mapping_integrity PASSED                [ 97%]
+tests/test_xai.py::test_explanation_input_sensitivity PASSED             [ 98%]
+tests/test_xai.py::test_model_evidence_artifacts_exist PASSED            [100%]
+
+============================== warnings summary ===============================
+tests/test_agent.py: 6 warnings
+tests/test_app_smoke.py: 1 warning
+tests/test_failure_paths.py: 4 warnings
+tests/test_final_eval.py: 1 warning
+tests/test_inference.py: 1 warning
+tests/test_report.py: 1 warning
+tests/test_xai.py: 1 warning
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_agent.py: 6 warnings
+tests/test_app_smoke.py: 1 warning
+tests/test_failure_paths.py: 4 warnings
+tests/test_final_eval.py: 1 warning
+tests/test_inference.py: 1 warning
+tests/test_report.py: 1 warning
+tests/test_xai.py: 1 warning
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LogisticRegression from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_agent.py: 6 warnings
+tests/test_app_smoke.py: 1 warning
+tests/test_failure_paths.py: 4 warnings
+tests/test_final_eval.py: 1 warning
+tests/test_inference.py: 1 warning
+tests/test_report.py: 1 warning
+tests/test_xai.py: 1 warning
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_agent.py: 6 warnings
+tests/test_app_smoke.py: 1 warning
+tests/test_failure_paths.py: 4 warnings
+tests/test_final_eval.py: 1 warning
+tests/test_inference.py: 1 warning
+tests/test_report.py: 1 warning
+tests/test_xai.py: 1 warning
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator _SigmoidCalibration from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_agent.py: 6 warnings
+tests/test_app_smoke.py: 1 warning
+tests/test_failure_paths.py: 4 warnings
+tests/test_final_eval.py: 1 warning
+tests/test_inference.py: 1 warning
+tests/test_report.py: 1 warning
+tests/test_xai.py: 1 warning
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator CalibratedClassifierCV from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_model_b.py::test_model_b_pipeline_structure
+tests/test_model_b.py::test_demographics_only_pipeline
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1381: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratio' or 'C' instead. Use l1_ratio=0 instead of penalty='l2', l1_ratio=1 instead of penalty='l1', l1_ratio set to a float between 0 and 1 instead of penalty='elasticnet', and C=np.inf instead of penalty=None.
+    warnings.warn(
+
+tests/test_model_b.py::test_model_b_pipeline_structure
+tests/test_model_b.py::test_demographics_only_pipeline
+  C:\Users\adhya\Documents\CRC-Microbiome-Analyst\.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:1407: UserWarning: Inconsistent values: penalty=l1 with l1_ratio=0.0. penalty is deprecated. Please use l1_ratio only.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 90 passed, 79 warnings in 42.48s =======================

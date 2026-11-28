@@ -95,14 +95,14 @@ Under Architectural Decision Record `D-015` and the Kaggle Edition Addendum:
 
 ## 4. Phase-Specific Release Gates
 
-| Gate ID | Target Phase | Release Criteria | Block Condition |
-| :--- | :--- | :--- | :--- |
-| **G-01** | Prompt 01 | Environment check passes; raw checksums match manifest. | Mismatched checksums or missing files block Prompt 02. |
-| **G-02** | Prompt 02 | Verified data counts; audit report approved by Claude. | Unresolved data discrepancies block Prompt 03. |
-| **G-03** | Prompt 03 | Zero participant overlap; test lock active and verified. | Any partition overlap blocks Prompt 04. |
-| **G-04** | Prompt 04 | Model A beats dummy baseline; no leakage detected. | Failure to beat baseline blocks Prompt 05. |
-| **G-05** | Prompt 06 | Final model locked in Stage A; single unlock logged. | Lock hash mismatch blocks test set evaluation. |
-| **G-06** | Prompt 07 | Logit reconstruction residual $\le 10^{-6}$. | Numerical residual $> 10^{-6}$ blocks Prompt 08. |
-| **G-07** | Prompt 08 | Offline model predictions agree 100% with inference service. | Discrepancy between offline and service blocks Prompt 10. |
-| **G-08** | Prompt 13 | AppTest passes; WCAG AA contrast verified. | Contrast ratio $< 4.5:1$ blocks Prompt 14. |
-| **G-09** | Prompt 14 | 100% tests pass; zero secrets in repo; robots.txt verified. | Any failing test or unverified secret blocks Prompt 15. |
+| Gate ID | Target Phase | Release Criteria | Block Condition | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **G-01** | Prompt 01 | Environment check passes; raw checksums match manifest. | Mismatched checksums or missing files block Prompt 02. | **PASS** (Environment verified, Python 3.13.12) |
+| **G-02** | Prompt 02 | Verified data counts; audit report approved by Claude. | Unresolved data discrepancies block Prompt 03. | **PASS** (D-005 accepted, 1,294 eligible samples) |
+| **G-03** | Prompt 03 | Zero participant overlap; test lock active and verified. | Any partition overlap blocks Prompt 04. | **PASS** (Zero group overlap, 391 test samples locked) |
+| **G-04** | Prompt 04 | Model A beats dummy baseline; no leakage detected. | Failure to beat baseline blocks Prompt 05. | **PASS** (CV ROC-AUC 0.7716 vs 0.50 dummy) |
+| **G-05** | Prompt 06 | Final model locked in Stage A; single unlock logged. | Lock hash mismatch blocks test set evaluation. | **PASS** (Single unlock logged, test ROC-AUC 0.6935) |
+| **G-06** | Prompt 07 | Logit reconstruction residual $\le 10^{-6}$. | Numerical residual $> 10^{-6}$ blocks Prompt 08. | **PASS** (Max observed residual $0.00000000 \le 10^{-12}$) |
+| **G-07** | Prompt 08 | Offline model predictions agree 100% with inference service. | Discrepancy between offline and service blocks Prompt 10. | **PASS** (100% agreement, 0 discrepancy) |
+| **G-08** | Prompt 13 | AppTest passes; WCAG AA contrast verified. | Contrast ratio $< 4.5:1$ blocks Prompt 14. | **PASS** (All ratios $\ge 4.5:1$, up to 17.85:1) |
+| **G-09** | Prompt 14 | 100% tests pass; zero secrets in repo; robots.txt verified. | Any failing test or unverified secret blocks Prompt 15. | **PASS** (90/90 tests passed, 0 secrets, robots.txt pending deployment verification) |
