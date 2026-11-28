@@ -79,37 +79,25 @@
 | Model A Kaggle Run (Prompt 04-K) | `reports/kaggle_runs/04/` (Kernel Version 8, COMPLETE) | 2026-11-28 |
 | Model A Serialized Artifact | `models/dev/model_a_dev.joblib` (52,784 B, SHA-256 verified) | 2026-11-28 |
 | Model A CV Metrics & Proof | `reports/dev/model_a_cv_metrics.csv`, `determinism_proof.json` | 2026-11-28 |
-| Final Locked Model Pipeline | `models/final/final_model_pipeline.joblib` (SHA-256 verified) | 2026-11-28 |
-| Feature Schema Contract | `models/final/feature_schema.json` (2,543 MSP features) | 2026-11-28 |
-| Final Test Metrics Report | `reports/final_metrics.json`, `reports/final_evaluation_report.md` | 2026-11-28 |
-| Explainability Engine & Manifest | `src/crc_analyst/xai/`, `reports/model_evidence/index.json` | 2026-11-28 |
-| Input Parser & Validator | `src/crc_analyst/inference/validator.py`, `docs/INPUT_CONTRACT.md` | 2026-11-28 |
-| Sourced Clinical Content & Engine | `content/sources.yaml`, `content/symptom_rules.yaml`, `src/crc_analyst/symptoms/` | 2026-11-28 |
-| Deterministic State Machine Agent | `src/crc_analyst/agent/states.py`, `src/crc_analyst/agent/orchestrator.py` | 2026-11-28 |
-| Clinical Report Generator | `src/crc_analyst/report/generator.py`, `content/question_templates.yaml` | 2026-11-28 |
-| Hybrid Assistant Router | `src/crc_analyst/assistant/router.py`, `content/faq.yaml` | 2026-11-28 |
-| Accessible Streamlit UI | `app/Home.py`, `app/pages/`, `app/utils/styling.py` | 2026-11-28 |
-| Pre-loaded Demo Profiles | `data/demo_profiles/*.csv` (CRC, Inconclusive, Control) | 2026-11-28 |
-| Total Active Verified Tests | 77 passed, 0 failed (`tests/`) | 2026-11-28 |
 
 ---
 
 ## 3. Environmental Architecture and Resolution Strategy
 
-- **Host Condition (`D-013`):** Windows 11 Smart App Control (SAC) blocks unsigned binary `.pyd` C-extensions.
+- **Host Condition (`D-013`):** Windows 11 Smart App Control (SAC) blocks unsigned binary `.pyd` C-extensions (NumPy random, SciPy `_stats_pythran`, Scikit-learn).
 - **Approved Resolution Strategy (`D-015`):**
   1. *Host Protection:* Windows security features remain untouched (never degraded or bypassed).
-  2. *Cloud Model Training (Prompts 03-K through 07-K):* Kaggle Cloud serves as the remote Linux batch training environment with free 4-core CPU (30 GB RAM, unlimited quota).
+  2. *Cloud Model Training (Prompts 03-K through 07-K):* Kaggle Cloud serves as the remote Linux batch training environment with free 4-core CPU (30 GB RAM, unlimited quota) and Nvidia T4/P100 GPUs (30 hrs/wk per `D-016`).
   3. *Zero Test-Set Leakage:* The data packager (`scripts/package_for_kaggle.py --mode dev-data`) strictly purges test partition rows before cloud staging.
-  4. *Pure Python & Calibrated Production Models (`D-017`):* Model artifacts downloaded and verified with SHA-256 hashes against `outputs_manifest.json`.
-  5. *Test Suite Execution:* Windows Application Control policy requires test commands to be run via `.venv\Scripts\python.exe -m pytest -v tests/`.
+  4. *Dual Model Export & Pure Python Inference (`D-017`):* Cloud training exports both `.joblib` pipelines and pure-JSON model weights (`model_a_weights.json`, `feature_schema.json`), enabling local Windows runtime inference to operate in pure Python without binary C-extension dependencies.
 
 ---
 
 ## 4. Pending Tasks and Near-Term Roadmap
 
-- **Completed Prompts:** Prompt 00 through Prompt 13 are **100% complete and verified** (77/77 tests passing).
-- **Next Phase:** **Prompt 14 — End-to-End Integration, Security, Failure Paths & Deployment Readiness.**
-  - Perform penetration checks on input validator (fuzzing, oversized files, malformed encodings).
-  - Run end-to-end user journey tests covering all UI states.
-- **Final Phase:** **Prompt 15 — Demo Walkthrough, Documentation, Model Cards & Pitch Package.**
+- **Immediate Next Phase:** **Prompt 05-K — Model B & Comparators on Kaggle (CPU/GPU).**
+  - Implement tree ensembles (Random Forest / LightGBM) with complete-case demographic handling.
+  - Author `src/crc_analyst/models/model_b.py`, `src/crc_analyst/models/train_model_b.py`, and `tests/test_model_b.py`.
+  - Author Kaggle runner `kaggle/run_05_model_b.ipynb`.
+  - Push kernel to Kaggle, monitor execution, and ingest out-of-fold metrics.
+  - Head-to-head comparison: Model A vs Model B (ROC-AUC, AP, Brier, Sens@90%Spec) and model selection recommendation.
