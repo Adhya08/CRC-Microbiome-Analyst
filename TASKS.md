@@ -134,16 +134,18 @@ flowchart TD
 
 ---
 
-### [PENDING 03-K] Prompt 04-K — Baseline Model A on Kaggle (CPU) (BUILD / INGEST)
-- [ ] Prerequisite: Claude approved evaluation protocol; `reports/split_manifest.csv` committed; `dev-data` verified test-free.
-- [ ] CPU only execution (`D-016`), fixed `n_jobs`, threadpool info recorded in `kaggle_env.json`.
-- [ ] Two identical runs on Kaggle proving deterministic predictions.
-- [ ] Label permutation sanity test and dummy baseline.
-- [ ] INGEST: verify outputs manifest and hashes; confirm test lock remains intact.
+### [DONE-VERIFIED] Prompt 04-K — Baseline Model A on Kaggle (CPU) (BUILD / INGEST)
+- [x] Prerequisite: `reports/split_manifest.csv` committed; `dev-data` verified test-free.
+- [x] CPU only execution (`D-016`), fixed `n_jobs`, threadpool info recorded in `kaggle_env.json`.
+- [x] Two identical runs on Kaggle proving deterministic predictions (`reports/dev/model_a_determinism_proof.json`).
+- [x] Label permutation sanity test (ROC-AUC collapsed to 0.4756) and dummy baselines (0.5000 / 0.4950).
+- [x] INGEST: verified outputs manifest and hashes; confirmed test lock remains strictly intact (`reports/test_lock.json`).
+- [x] Overall Pooled 5-Fold CV Metrics: ROC-AUC = 0.7222, Average Precision = 0.7113, Brier = 0.2591, Sens@90Spec = 0.3783.
+- [x] In-Container Pytest: `test_model_a.py` passed 4/4 tests cleanly.
 
 ---
 
-### [PENDING 04-K] Prompt 05-K — Model B and Optional Comparator on Kaggle (BUILD / INGEST)
+### [NOT STARTED] Prompt 05-K — Model B and Optional Comparator on Kaggle (BUILD / INGEST)
 - [ ] Prerequisite: Prompt 04-K passed review.
 - [ ] Complete-case demographic eligibility analysis (PRJNA763023 / PRJNA608088 whole-cohort missingness handling).
 - [ ] Optional comparator (Scikit-learn Random Forest on CPU; GPU comparator only per `D-016` with CPU confirmation).

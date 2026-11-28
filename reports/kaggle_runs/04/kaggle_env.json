@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-11-28T14:43:29.016222+00:00",
+  "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "working_directory": "/kaggle/working",
+  "memory_total_gb": 31.35,
+  "library_versions": {
+    "sklearn": "1.6.1",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "pyarrow": "23.0.1"
+  }
+}

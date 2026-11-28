@@ -84,7 +84,14 @@ def package_code(output_dir: Path) -> tuple[Path, Path]:
     manifest_path = output_dir / f"{pkg_name}_manifest.json"
 
     included_roots = ["src", "configs", "scripts", "tests"]
-    single_files = ["pyproject.toml", "requirements.txt", "requirements-dev.txt"]
+    single_files = [
+        "pyproject.toml",
+        "requirements.txt",
+        "requirements-dev.txt",
+        "reports/split_manifest.csv",
+        "reports/test_lock.json",
+        "reports/near_duplicate_profiles.csv",
+    ]
 
     files_to_pack: list[tuple[Path, str]] = []
 

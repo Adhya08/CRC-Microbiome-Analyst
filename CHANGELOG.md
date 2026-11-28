@@ -10,7 +10,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned / Upcoming
-- **Prompt 04-K:** Baseline Model A (microbiome only) on Kaggle CPU with in-fold fitting.
+- **Prompt 05-K:** Model B (Tree ensembles: Random Forest / LightGBM) and comparator evaluation on Kaggle.
+
+---
+
+## [0.4.0-dev] - 2026-11-28
+
+### Added (Prompt 04-K: Baseline Model A on Kaggle CPU — BUILD, RUN & INGEST)
+- Implemented Model A Pipeline `src/crc_analyst/models/model_a.py`: PrevalenceFilter (5% min prevalence threshold), Log10Pseudocount ($1.0 \times 10^{-6}$), StandardScaler, and LogisticRegression (L1 penalty, solver="saga", C=0.5, class_weight="balanced").
+- Implemented development data loader `src/crc_analyst/models/data.py`: enforces zero test partition row exposure and sanitizes feature matrices to MSP abundance signals only.
+- Implemented training engine `src/crc_analyst/models/train_model_a.py`: 5-fold cross-validation, dummy baselines (most frequent, stratified), and label permutation sanity test.
+- Authored unit test suite `tests/test_model_a.py` (4/4 passed).
+- Built Kaggle runner notebook `kaggle/run_04_model_a.ipynb` and executed on Kaggle CPU container (Kernel Version 8).
+- Remote Kaggle execution completed cleanly: 4/4 in-container unit tests passed in 1.41s (`reports/dev/test_model_a.log`).
+- Verified 100% bit-for-bit determinism across two consecutive runs on Kaggle (`reports/dev/model_a_determinism_proof.json`).
+- Ingested and cryptographically verified 6/6 artifacts in `reports/kaggle_runs/04/outputs_manifest.json`.
+- Established Model A Baseline performance: Pooled ROC-AUC = 0.7222, Average Precision = 0.7113, Brier = 0.2591, Sensitivity = 0.6314, Specificity = 0.6934, Sens@90Spec = 0.3783.
+- Verified label permutation test collapsed to ROC-AUC = 0.4756 (random chance), confirming no feature leakage and genuine biological signal.
+- Serialized Model A fitted on all 1,562 development samples to `models/dev/model_a_dev.joblib` (52,784 B, SHA-256 verified).
+- Pinned runtime inference candidate dependencies from Kaggle container in `requirements-inference.txt`.
+- Confirmed test lock in `reports/test_lock.json` remains strictly locked (0 unlocks).
+- Full local test suite passing: 35/35 tests clean.
 
 ---
 

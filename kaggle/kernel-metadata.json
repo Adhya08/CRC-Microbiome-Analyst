@@ -1,7 +1,7 @@
 {
   "id": "adhyakulshreshtha/crc-analyst-model-training",
   "title": "CRC Analyst Model Training",
-  "code_file": "run_03_splits.ipynb",
+  "code_file": "run_04_model_a.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,

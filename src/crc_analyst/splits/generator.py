@@ -189,6 +189,21 @@ def compute_split_diagnostics(manifest_df: pd.DataFrame) -> dict[str, Any]:
     }
 
 
+def df_to_markdown(df: pd.DataFrame, index: bool = True) -> str:
+    try:
+        return df.to_markdown(index=index)
+    except (ImportError, ModuleNotFoundError):
+        cols = list(df.columns)
+        if index:
+            cols = [df.index.name or "index"] + cols
+        lines = ["| " + " | ".join(str(c) for c in cols) + " |"]
+        lines.append("| " + " | ".join("---" for _ in cols) + " |")
+        for idx, row in df.iterrows():
+            vals = [str(idx)] + [str(v) for v in row.values] if index else [str(v) for v in row.values]
+            lines.append("| " + " | ".join(vals) + " |")
+        return "\n".join(lines)
+
+
 def write_split_diagnostics_md(diagnostics: dict[str, Any], output_path: Path) -> None:
     """Write human-readable split diagnostics markdown report."""
     cb = diagnostics["cohort_breakdown"]
@@ -200,15 +215,15 @@ def write_split_diagnostics_md(diagnostics: dict[str, Any], output_path: Path) -
         "",
         "## 1. Partition Level Summary",
         "",
-        ps.to_markdown(),
+        df_to_markdown(ps),
         "",
         "## 2. Development 5-Fold Cross-Validation Support",
         "",
-        fs.to_markdown(),
+        df_to_markdown(fs),
         "",
         "## 3. Cohort and Country Level Distribution",
         "",
-        cb.to_markdown(index=False),
+        df_to_markdown(cb, index=False),
         "",
     ]
     with open(output_path, "w", encoding="utf-8") as f:

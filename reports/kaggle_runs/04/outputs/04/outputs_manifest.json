@@ -1,0 +1,31 @@
+{
+  "phase": "04",
+  "created_at_utc": "2026-11-28T14:57:16.732722+00:00",
+  "file_count": 6,
+  "files": {
+    "kaggle_env.json": {
+      "size_bytes": 418,
+      "sha256": "1cd7986b68c71e3fd2274b3c768b886f0dced7567fff310295179ccdc803026b"
+    },
+    "models/dev/model_a_dev.joblib": {
+      "size_bytes": 52784,
+      "sha256": "33c7506fb35039f84733bee46e3c1d0a54a5c40dd084640ef30d5405eddda8f2"
+    },
+    "reports/dev/determinism_proof.json": {
+      "size_bytes": 191,
+      "sha256": "85b6eea6057cb86b86f5fe4f3da9c65ff9097b384631d8284e324ce8837a1a58"
+    },
+    "reports/dev/model_a_config.json": {
+      "size_bytes": 1726,
+      "sha256": "63468bba96a7bd1696c2f88b833bef83d334e30afcab462e32999c316b5414b8"
+    },
+    "reports/dev/model_a_cv_metrics.csv": {
+      "size_bytes": 597,
+      "sha256": "68b56bd654bc4cc4bb7c7dbee3047d8b69afab6e0969de2ef67623df1026f1cb"
+    },
+    "reports/dev/test_model_a.log": {
+      "size_bytes": 803,
+      "sha256": "429e85270ac4e9d919c81c6fb4d3296bca611e2032dbb09a5aafa1a32e092b5d"
+    }
+  }
+}

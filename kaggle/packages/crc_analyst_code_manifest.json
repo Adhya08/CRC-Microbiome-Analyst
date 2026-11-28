@@ -1,9 +1,9 @@
 {
   "package_type": "code",
-  "created_at_utc": "2026-11-28T13:27:06.974471+00:00",
-  "git_commit": "9a2e54cce5e9d38b9e3bbf689f0ee2341670325a",
-  "zip_sha256": "95077b46881c18db852353424e89c9fe13e3af39b9741bdc2ff98f85eeded4c8",
-  "file_count": 55,
+  "created_at_utc": "2026-11-28T14:42:58.943245+00:00",
+  "git_commit": "16630f98dd53cea06b75939e7bc334613b188ec3",
+  "zip_sha256": "c1ed482a8c2589b90b7af16618b5edea4470a8266ebd47d12de2613b60f97704",
+  "file_count": 58,
   "files": {
     "src/crc_analyst/config.py": {
       "size_bytes": 985,
@@ -146,8 +146,8 @@
       "sha256": "dadc022b1b93def4b3f99cae473386d166987617907f013f8fecff8a1d1ab9b8"
     },
     "scripts/build_kaggle_notebook_04.py": {
-      "size_bytes": 12493,
-      "sha256": "3d8046d7ae4b6f0e28855ed023a07b5b4ed110f57d13ee21618f59d2b64f54cc"
+      "size_bytes": 13634,
+      "sha256": "3f94a14aa34d6b71bb1208da70962777930161daaf2b78acc80189d2c2b0e8ba"
     },
     "scripts/check_env.py": {
       "size_bytes": 4396,
@@ -158,8 +158,8 @@
       "sha256": "85779dfc05b8fd2be125fb797c77b849321bc15e1015080885b7ae3ba9c53909"
     },
     "scripts/ingest_kaggle_run.py": {
-      "size_bytes": 6003,
-      "sha256": "a7fb21fb34a7e462f808413283274edba59c7729f07c210d7e8eb9640c30beb7"
+      "size_bytes": 7253,
+      "sha256": "5a65ffd59eccd1df6011e9c836a68f662cab3ba79cf6fdedee3ab69641b48db5"
     },
     "scripts/kaggle_monitor.py": {
       "size_bytes": 4107,
@@ -174,8 +174,8 @@
       "sha256": "8691d31386f57c78792d881eebbb909450583c6a293a85a24f1a3c5bb30a5f95"
     },
     "scripts/package_for_kaggle.py": {
-      "size_bytes": 18364,
-      "sha256": "2912eb2a33eeff46d5e6f80209c0eed8620004ff71f6596080898c2fc1e76966"
+      "size_bytes": 18514,
+      "sha256": "bb021e83df4ca290f568f16442455c2e5cc1499ef075e5416fa9de4433c9bf4a"
     },
     "scripts/verify_artifacts.py": {
       "size_bytes": 3404,
@@ -224,6 +224,18 @@
     "requirements-dev.txt": {
       "size_bytes": 234,
       "sha256": "aa99bb8e74be7b79039e1a93c17e071deb58ed368d2e826b6bc9ceac459e87e9"
+    },
+    "reports/split_manifest.csv": {
+      "size_bytes": 128020,
+      "sha256": "32b4e53ac49802a75179a27e44988925725d3fd8c488230f01dbbdab28669469"
+    },
+    "reports/test_lock.json": {
+      "size_bytes": 272,
+      "sha256": "ec107f2ba16a8993bdb2e9fad70c9d6c54b523de0229cf66ad08080ff63a7c67"
+    },
+    "reports/near_duplicate_profiles.csv": {
+      "size_bytes": 1156,
+      "sha256": "9844944846e6db39c824ae6d6f30049f944e6a3cb77a5662d01fd567497348cb"
     }
   }
 }

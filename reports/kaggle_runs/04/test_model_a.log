@@ -1,0 +1,19 @@
+=== STDOUT ===
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working/code
+configfile: pyproject.toml
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 4 items
+
+tests/test_model_a.py::test_prevalence_filter PASSED                     [ 25%]
+tests/test_model_a.py::test_log10_transform PASSED                       [ 50%]
+tests/test_model_a.py::test_data_loader_anti_leakage_checks PASSED       [ 75%]
+tests/test_model_a.py::test_compute_metrics PASSED                       [100%]
+
+============================== 4 passed in 1.41s ===============================
+
+=== STDERR ===
+
+Exit Code: 0

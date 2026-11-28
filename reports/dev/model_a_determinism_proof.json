@@ -1,0 +1,10 @@
+{
+  "verified": true,
+  "seed": 42,
+  "run1_auc": 0.7222,
+  "run2_auc": 0.7222,
+  "run1_brier": 0.2591,
+  "run2_brier": 0.2591,
+  "permutation_auc": 0.4756,
+  "dummy_most_frequent_auc": 0.5
+}

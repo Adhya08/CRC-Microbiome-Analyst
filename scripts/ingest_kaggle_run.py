@@ -126,6 +126,32 @@ def ingest_phase_outputs(phase_name: str, zip_path: Path | None = None) -> dict[
                 shutil.copy2(src_p, dest_p)
                 print(f"  Synced: {src_name} -> {dest_p.relative_to(REPO_ROOT)}")
 
+    elif phase_name in ("04", "04-K"):
+        import shutil
+        dev_reports_dir = REPO_ROOT / "reports" / "dev"
+        dev_models_dir = REPO_ROOT / "models" / "dev"
+        dev_reports_dir.mkdir(parents=True, exist_ok=True)
+        dev_models_dir.mkdir(parents=True, exist_ok=True)
+
+        sync_map_04 = {
+            "model_a_dev.joblib": dev_models_dir / "model_a_dev.joblib",
+            "model_a_cv_metrics.csv": dev_reports_dir / "model_a_cv_metrics.csv",
+            "model_a_config.json": dev_reports_dir / "model_a_config.json",
+            "determinism_proof.json": dev_reports_dir / "model_a_determinism_proof.json",
+            "test_model_a.log": dev_reports_dir / "test_model_a.log",
+        }
+        print("\n--- Synchronizing Verified Phase 04 Artifacts into Repository ---")
+        for fname, dest_p in sync_map_04.items():
+            # Check recursive locations in run_dir
+            found_src = None
+            for cand in run_dir.rglob(fname):
+                if cand.is_file():
+                    found_src = cand
+                    break
+            if found_src and found_src.exists():
+                shutil.copy2(found_src, dest_p)
+                print(f"  Synced: {fname} -> {dest_p.relative_to(REPO_ROOT)}")
+
     print(f"\nSUCCESS: Phase {phase_name} outputs verified ({len(verified_files)} files).")
     return {
         "phase": phase_name,
