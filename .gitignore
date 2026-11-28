@@ -107,4 +107,6 @@ artifacts/
 !configs/**
 !reports/
 !reports/**
+reports/**/*.zip
+reports/kaggle_runs/**/*.zip
 !models/final/artifact_manifest.json
