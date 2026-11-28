@@ -1,0 +1,14 @@
+{
+  "development_cohort": {
+    "total": 1562,
+    "crc": 677,
+    "control": 885
+  },
+  "test_cohort": {
+    "total": 391,
+    "crc": 170,
+    "control": 221
+  },
+  "total_eligible_samples": 1953,
+  "adenoma_isolated": 387
+}

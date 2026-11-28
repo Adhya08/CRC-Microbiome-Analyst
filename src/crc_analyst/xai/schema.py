@@ -1,33 +1,60 @@
-"""Data schemas for Explainable AI (XAI) feature contributions."""
+"""Schemas for Explainable AI (XAI) and Model Evidence Artifacts."""
 
-from dataclasses import dataclass, field
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass, field
+from typing import Any, Optional
 
 
-@dataclass(frozen=True)
+@dataclass
 class FeatureContribution:
-    """Individual microbial feature contribution in transformed model space."""
+    """Per-feature attribution for a single patient profile."""
     msp_id: str
-    taxon_name: str                     # Resolved GTDB species or fallback
+    species_name: str
+    genus_name: str
+    family_name: str
+    gtdb_classification: str
     raw_abundance: float
     transformed_value: float
-    model_coefficient: float
-    contribution_score: float           # coefficient * transformed_value
-    direction: str                      # "CRC-associated" or "Healthy-associated"
+    coefficient: float
+    contribution: float  # contribution = coefficient * transformed_value
+    direction: str       # "increases_risk" (CRC-associated) | "decreases_risk" (Healthy-associated)
 
 
-@dataclass(frozen=True)
-class ExplanationResult:
-    """Structured per-sample explanation with mathematical fidelity verification."""
-    sample_id: str | None
-    model_sha256: str
-    model_intercept: float
-    calculated_logit: float
-    top_positive_contributions: list[FeatureContribution] = field(default_factory=list)
-    top_negative_contributions: list[FeatureContribution] = field(default_factory=list)
-    reconstruction_residual: float = 0.0  # |logit - (intercept + sum(contrib))|
-    fidelity_verified: bool = False       # True if residual <= 1e-6
-    method_name: str = "Transformed Linear Decomposition"
-    caveat_text: str = (
-        "Statistical model associations derived from regularized logistic regression. "
-        "Does not imply biological causation or clinical biomarker status."
+@dataclass
+class SampleExplanation:
+    """Structured explanation for a single prediction."""
+    sample_id_hash: str
+    model_version: str
+    model_hash: str
+    method: str  # "exact_linear_decomposition"
+    intercept: float
+    logit: float
+    calibrated_probability: float
+    operating_threshold: float
+    decision: str  # "CRC-associated" | "healthy-like" | "inconclusive"
+    top_positive_contributions: list[FeatureContribution]  # features pushing towards CRC
+    top_negative_contributions: list[FeatureContribution]  # features pushing towards healthy
+    total_active_features: int
+    reconstruction_error: float
+    caveat: str = (
+        "Statistical associations identified from metagenomic abundance signals. "
+        "These microbial markers are observational correlations, not proven causal drivers. "
+        "Not for clinical diagnosis."
     )
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ModelEvidenceIndex:
+    """Cryptographic manifest index of all evidence artifacts for the application."""
+    index_version: str
+    generated_at_utc: str
+    model_pipeline_sha256: str
+    feature_schema_sha256: str
+    artifacts: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)

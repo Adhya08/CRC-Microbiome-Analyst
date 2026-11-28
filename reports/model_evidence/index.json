@@ -1,0 +1,28 @@
+{
+  "index_version": "1.0.0",
+  "generated_at_utc": "2026-11-28T17:09:36.283771+00:00",
+  "model_pipeline_sha256": "efa558cce78fc647dcf3d5ab9c24c0d40c2a2a1c531e2f2cd19f5f316094d3d5",
+  "feature_schema_sha256": "ad9e68ef332b5134fcae5748b024bc769c8936a15b117f6ab9aba5247175b747",
+  "artifacts": {
+    "class_support.json": {
+      "path": "reports/model_evidence/class_support.json",
+      "size_bytes": 238,
+      "sha256": "a4e032f1d3e4e92ba630cf729b216b5826a805d1f9404e2746aaef12d3abbe6b"
+    },
+    "cohort_generalizability.csv": {
+      "path": "reports/model_evidence/cohort_generalizability.csv",
+      "size_bytes": 1684,
+      "sha256": "8926360681e7caa651cefaf3f48c816d510902b00a3562fda13874356ecc3fac"
+    },
+    "final_metrics_summary.json": {
+      "path": "reports/model_evidence/final_metrics_summary.json",
+      "size_bytes": 6257,
+      "sha256": "ce2f4dba10c5f0ac4c1ddd68f24180b879c83d5eba4f1269bde60817f8ece888"
+    },
+    "top_global_coefficients.csv": {
+      "path": "reports/model_evidence/top_global_coefficients.csv",
+      "size_bytes": 123269,
+      "sha256": "71f98a9d7faa99f9e2af770126ab4d809802d36cee9f11795b5353bbcb8026be"
+    }
+  }
+}
