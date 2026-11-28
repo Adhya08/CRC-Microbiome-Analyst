@@ -47,10 +47,6 @@ class SampleExplanation:
         return asdict(self)
 
 
-# Type alias for downstream module integration
-ExplanationResult = SampleExplanation
-
-
 @dataclass
 class ModelEvidenceIndex:
     """Cryptographic manifest index of all evidence artifacts for the application."""
@@ -64,5 +60,5 @@ class ModelEvidenceIndex:
         return asdict(self)
 
 
-# Type alias for downstream module integration
+# Alias for cross-module compatibility
 ExplanationResult = SampleExplanation
