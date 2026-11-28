@@ -85,6 +85,18 @@ def monitor_kernel(action: str) -> None:
 if __name__ == "__main__":
     import shutil
     parser = argparse.ArgumentParser(description="Monitor and download Kaggle outputs.")
-    parser.add_argument("--action", choices=["status", "logs", "download"], default="status")
+    parser.add_argument("--action", choices=["status", "logs", "download"], default=None)
+    parser.add_argument("--status", action="store_true", help="Check kernel status.")
+    parser.add_argument("--logs", action="store_true", help="View kernel logs.")
+    parser.add_argument("--download", action="store_true", help="Download kernel output artifacts.")
     args = parser.parse_args()
-    monitor_kernel(args.action)
+
+    action = "status"
+    if args.action:
+        action = args.action
+    elif args.logs:
+        action = "logs"
+    elif args.download:
+        action = "download"
+
+    monitor_kernel(action)

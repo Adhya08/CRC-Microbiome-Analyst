@@ -1,5 +1,5 @@
 {
-  "id": "crc-analyst/crc-analyst-model-training",
+  "id": "adhyakulshreshtha/crc-analyst-model-training",
   "title": "CRC Analyst Model Training",
   "code_file": "training_pipeline.ipynb",
   "language": "python",
@@ -9,7 +9,7 @@
   "enable_tpu": false,
   "enable_internet": true,
   "dataset_sources": [
-    "crc-analyst/crc-microbiome-training-data"
+    "adhyakulshreshtha/crc-microbiome-training-data"
   ],
   "competition_sources": [],
   "kernel_sources": []

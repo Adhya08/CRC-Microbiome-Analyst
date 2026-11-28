@@ -46,16 +46,18 @@ def push_to_kaggle(push_type: str, confirm: bool = False) -> None:
             print("ERROR: Staging dataset not found. Run python scripts/kaggle_prepare_dataset.py first.")
             sys.exit(1)
         print("Pushing private dataset to Kaggle...")
-        # Check if dataset exists or create new
+        staging_abs = str(staging_dir.resolve())
+        # Try updating existing version first
         res = subprocess.run(
-            [str(kaggle_bin), "datasets", "version", "-p", str(staging_dir), "-m", "Update training dataset"],
+            [str(kaggle_bin), "datasets", "version", "-p", staging_abs, "-m", "Update training dataset"],
             capture_output=True,
             text=True,
             check=False,
         )
-        if res.returncode != 0 and "not found" in res.stderr.lower():
+        if res.returncode != 0 and any(k in res.stderr.lower() for k in ["not found", "403", "forbidden"]):
+            # Create fresh dataset
             res = subprocess.run(
-                [str(kaggle_bin), "datasets", "create", "-p", str(staging_dir)],
+                [str(kaggle_bin), "datasets", "create", "-p", staging_abs],
                 capture_output=True,
                 text=True,
                 check=False,
@@ -66,8 +68,9 @@ def push_to_kaggle(push_type: str, confirm: bool = False) -> None:
 
     if push_type in ("kernel", "all"):
         print("Pushing training kernel to Kaggle...")
+        kernel_abs = str(kernel_dir.resolve())
         res = subprocess.run(
-            [str(kaggle_bin), "kernels", "push", "-p", str(kernel_dir)],
+            [str(kaggle_bin), "kernels", "push", "-p", kernel_abs],
             capture_output=True,
             text=True,
             check=False,
