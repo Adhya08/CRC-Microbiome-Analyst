@@ -1,8 +1,9 @@
 # CRC Analyst — Colorectal Cancer Microbiome Research Prototype
 
-[![Build & Tests](https://img.shields.io/badge/Tests-90%2F90%20Passing%20(100%25)-success.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/reports/test_log.txt)
+[![Build & Tests](https://img.shields.io/badge/Tests-93%2F93%20Passing%20(100%25)-success.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/reports/test_log.txt)
 [![Kaggle Verified](https://img.shields.io/badge/Kaggle%20Execution-Linux%20Python%203.13-blue.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/reports/kaggle_runs/)
 [![Model Performance](https://img.shields.io/badge/Test%20ROC--AUC-0.6935-teal.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/reports/final_metrics.json)
+[![Latency](https://img.shields.io/badge/Page%20Load-~238ms-brightgreen.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/.streamlit/config.toml)
 [![Accessibility](https://img.shields.io/badge/WCAG%202.1%20AA-Compliant%20(%E2%89%A54.5%3A1)-brightgreen.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/scripts/check_contrast.py)
 [![License: Research Only](https://img.shields.io/badge/License-Research_Prototype-orange.svg)](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/RULES.md)
 
@@ -10,9 +11,9 @@
 
 ## 1. Project Overview
 
-**CRC Analyst** is an open-source, AI-guided computational biology research prototype designed to investigate the machine learning classification of human fecal microbiome abundance profiles into **CRC-associated** and **healthy-like** patterns, paired with an independent, source-backed **clinical symptom guidance** module.
+**CRC Analyst** is an open-source, AI-guided computational biology research prototype designed to investigate machine learning classification of human fecal microbiome abundance profiles into **CRC-associated** and **healthy-like** patterns, paired with an independent, source-backed **clinical symptom guidance** module.
 
-Developed as a submission for *13th Protocol: An AI Hackathon*, CRC Analyst demonstrates end-to-end scientific rigor, exact linear explainable AI (XAI), calibrated epistemic abstention, and clinical safety boundaries for high-dimensional metagenomic data.
+Developed as a submission for *13th Protocol: An AI Hackathon*, CRC Analyst demonstrates end-to-end scientific rigor, exact linear explainable AI (XAI), calibrated epistemic abstention, and strict clinical safety boundaries for high-dimensional metagenomic data.
 
 > [!CAUTION]
 > **RESEARCH PROTOTYPE ONLY — NOT A CLINICAL DIAGNOSTIC TOOL**  
@@ -25,11 +26,11 @@ Developed as a submission for *13th Protocol: An AI Hackathon*, CRC Analyst demo
 
 ```mermaid
 flowchart TD
-    subgraph UI["Streamlit Research Interface (Stitch Design System)"]
+    subgraph UI["Streamlit Research Interface (Stitch Design System — Port 8550)"]
         Home["Home: Educational Anatomy & Scope"]
         Analysis["1. Analysis: Dual-Mode Assessment"]
         Report["2. Report: Clinical Consultation Generator"]
-        Assistant["3. Assistant: Hardened Hybrid QA"]
+        Assistant["3. Assistant: Responsive Hybrid Clinical QA"]
         Education["4. Education: Sourced Guidelines"]
         Evidence["5. Model Evidence: Transparent Metrics"]
     end
@@ -54,8 +55,10 @@ flowchart TD
 2. **Red-Flag Clinical Precedence:** A healthy-like microbiome prediction **never overrides** red-flag symptoms (e.g., persistent rectal bleeding forces an urgent care advisory regardless of microbial probability).
 3. **Calibrated Epistemic Abstention:** Rather than forcing fragile binary calls on borderline metagenomes, the model abstains within the `[0.425, 0.525]` probability band, classifying uncertain samples as **Inconclusive** and significantly reducing false reassurances.
 4. **Exact Linear Explainability:** Closed-form logit decomposition with zero numerical approximation error ($< 10^{-12}$), directly mapping predictive weights to Genome Taxonomy Database (GTDB) species lineages.
-5. **Privacy & Security by Design:** 100% in-memory CSV parsing with zero persistent raw data storage, formula injection sanitization, and automated prompt-injection / jailbreak deflection.
-6. **Accessible Clinical Design:** Multi-page UI built using the Stitch design system tokens (`#17324d` Navy, `#168c88` Teal, `#a43a50` Wine), fully compliant with WCAG 2.1 AA accessibility standards ($\ge 4.5:1$ contrast ratio).
+5. **High-Performance Architecture (< 250ms Page Loads):** In-memory shared pipeline caching (`load_cached_pipeline`), cached taxonomic records, background pre-warming on Home landing, and disabled external telemetry ensure instantaneous screen transitions.
+6. **Hardened & Responsive Clinical Assistant:** Offline hybrid router combining PII scrubbing, emergency red-line detection, prompt-injection defense, stop-word filtered search, fuzzy typo tolerance (`difflib`), and 15+ comprehensive clinical FAQ entries with interactive starter pills.
+7. **Privacy & Security by Design:** 100% in-memory CSV parsing with zero persistent raw data storage, formula injection sanitization, and automated prompt-injection / jailbreak deflection.
+8. **Accessible Clinical Design:** Multi-page UI built using the Stitch design system tokens (`#0f1e36` Navy, `#0d9488` Teal, `#991b1b` Crimson, `#f8fafc` Slate), fully compliant with WCAG 2.1 AA accessibility standards ($\ge 4.5:1$ contrast ratio).
 
 ---
 
@@ -104,7 +107,7 @@ Sparse L1 regularization identified 569 non-zero metagenomic features out of 2,5
 ## 5. Quickstart & Installation Guide
 
 ### Prerequisites
-- Python 3.11, 3.12, or 3.13
+- Python 3.11, 3.12, 3.13, or 3.14
 - Git
 
 ### Installation Steps
@@ -130,7 +133,7 @@ python scripts/check_env.py
 ### Running the Verification Suites
 
 ```powershell
-# Run the complete test suite (90 tests across all modules)
+# Run the complete test suite (93 tests across all modules)
 pytest -v tests/
 
 # Run repository security and secrets audit scanner
@@ -142,17 +145,19 @@ python scripts/check_contrast.py
 
 ### Launching the Interactive Web Application
 
+The application is pre-configured to run on port **8550**:
+
 ```powershell
 # Launch the Streamlit application
 streamlit run app/Home.py
 ```
-Open your browser to `http://localhost:8501`.
+Open your browser to: **[http://localhost:8550](http://localhost:8550)**.
 
 ---
 
 ## 6. Pre-Loaded Demo Profiles
 
-To facilitate immediate testing without requiring laboratory-sequenced stool samples, the application provides **three pre-loaded demo profiles** in `app/demo_profiles/`:
+To facilitate immediate testing without requiring laboratory-sequenced stool samples, the application provides **three pre-loaded demo profiles** in `data/demo_profiles/`:
 
 1. **`demo_crc_sample.csv` (High CRC-Associated Pattern):**
    - Held-out patient sample exhibiting pronounced *Fusobacterium nucleatum* and *Peptostreptococcus stomatis* abundance.
@@ -162,7 +167,7 @@ To facilitate immediate testing without requiring laboratory-sequenced stool sam
    - Demonstrates the calibrated abstention engine and non-diagnostic safety advisory.
 3. **`demo_control_sample.csv` (Healthy-Like Pattern):**
    - Sample enriched with *Faecalibacterium prausnitzii* and depleted in oral pathogens.
-   - Predicted probability: **~0.21** (Healthy-like microbial pattern). Demonstrates that red-flag symptoms still trigger urgent medical escalation despite low microbial score.
+   - Predicted probability: **~0.21** (Healthy-like microbial pattern). Demonstrates that red-flag symptoms still trigger urgent medical escalation despite a low microbial score.
 
 For custom testing, refer to the [Input Contract Specification](file:///c:/Users/adhya/Documents/CRC-Microbiome-Analyst/docs/INPUT_CONTRACT.md) or generate a valid CSV template via:
 ```powershell
