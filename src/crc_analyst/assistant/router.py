@@ -1,5 +1,6 @@
 """Hybrid clinical assistant router with safety guardrails, PII redaction, and offline FAQ (Prompt 12)."""
 
+import difflib
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -16,6 +17,38 @@ DEFAULT_FAQ_PATH = Path("content/faq.yaml")
 EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,7}\b")
 PHONE_PATTERN = re.compile(r"\b(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b")
 SSN_PATTERN = re.compile(r"\b\d{3}-\d{2}-\d{4}\b")
+
+# Stop words to exclude from fuzzy token matching to prevent false positives
+STOP_WORDS = {
+    "a", "about", "above", "after", "again", "all", "am", "an", "and", "any", "are", 
+    "as", "at", "be", "because", "been", "before", "being", "below", "between", "both", 
+    "but", "by", "can", "could", "did", "do", "does", "doing", "down", "during", "each", 
+    "few", "for", "from", "further", "had", "has", "have", "having", "he", "her", "here", 
+    "hers", "herself", "him", "himself", "his", "how", "i", "if", "in", "into", "is", 
+    "it", "its", "itself", "just", "me", "more", "most", "my", "myself", "no", "nor", 
+    "not", "now", "of", "off", "on", "once", "only", "or", "other", "our", "ours", 
+    "ourselves", "out", "over", "own", "s", "same", "she", "should", "so", "some", 
+    "such", "t", "than", "that", "the", "their", "theirs", "them", "themselves", "then", 
+    "there", "these", "they", "this", "those", "through", "to", "too", "under", "until", 
+    "up", "very", "was", "we", "were", "what", "when", "where", "which", "while", "who", 
+    "whom", "why", "will", "with", "would", "you", "your", "yours", "yourself", "yourselves",
+    "tell", "explain", "give", "please"
+}
+
+# Common spelling variants, typos, and abbreviations
+SYNONYM_MAP = {
+    "assosiated": "associated",
+    "asociated": "associated",
+    "microbome": "microbiome",
+    "microbiom": "microbiome",
+    "colonscopy": "colonoscopy",
+    "coloscopy": "colonoscopy",
+    "polyps": "polyp",
+    "cancers": "cancer",
+    "cancr": "cancer",
+    "screning": "screening",
+    "symptom": "symptoms",
+}
 
 # Acute emergency trigger keywords
 EMERGENCY_KEYWORDS = [
@@ -103,27 +136,65 @@ class OfflineFAQKnowledgeBase:
         self.faqs = data.get("faqs", [])
 
     def search(self, query: str) -> Optional[dict]:
-        """Perform keyword and token overlap search."""
-        query_tokens = set(re.findall(r"\w+", query.lower()))
+        """Perform responsive semantic keyword, phrase, and content-token overlap search with typo tolerance."""
+        low_query = query.lower().strip()
+        raw_tokens = re.findall(r"[a-z0-9_-]+", low_query)
+        normalized_tokens = [SYNONYM_MAP.get(t, t) for t in raw_tokens]
+        content_tokens = [t for t in normalized_tokens if t not in STOP_WORDS and len(t) > 1]
+        normalized_query_str = " ".join(normalized_tokens)
+
         best_match = None
-        max_score = 0
+        max_score = 0.0
 
         for item in self.faqs:
-            score = 0
-            # Check explicit keywords
-            for kw in item.get("keywords", []):
-                if kw in query.lower():
-                    score += 5
-            # Token overlap with question
-            q_tokens = set(re.findall(r"\w+", item.get("question", "").lower()))
-            overlap = len(query_tokens & q_tokens)
-            score += overlap
+            score = 0.0
+            matched_content_term = False
 
-            if score > max_score and score >= 2:
+            item_keywords = [kw.lower() for kw in item.get("keywords", [])]
+            q_text = item.get("question", "").lower()
+            q_tokens = [t for t in re.findall(r"[a-z0-9_-]+", q_text) if t not in STOP_WORDS]
+
+            # 1. Exact phrase / substring matching in keywords (high priority)
+            for kw in item_keywords:
+                if kw in low_query or kw in normalized_query_str:
+                    score += 20.0
+                    matched_content_term = True
+                elif low_query in kw and len(low_query) >= 4:
+                    score += 10.0
+                    matched_content_term = True
+
+            # 2. Token overlap and fuzzy matching across content tokens
+            for c_token in content_tokens:
+                # Direct check against question content tokens
+                if c_token in q_tokens:
+                    score += 4.0
+                    matched_content_term = True
+                else:
+                    # Fuzzy match against question tokens
+                    matches = difflib.get_close_matches(c_token, q_tokens, n=1, cutoff=0.85)
+                    if matches:
+                        score += 3.0
+                        matched_content_term = True
+
+                # Check against individual keyword tokens
+                for kw in item_keywords:
+                    kw_tokens = [t for t in re.findall(r"[a-z0-9_-]+", kw) if t not in STOP_WORDS]
+                    if c_token in kw_tokens:
+                        score += 5.0
+                        matched_content_term = True
+                    else:
+                        matches = difflib.get_close_matches(c_token, kw_tokens, n=1, cutoff=0.85)
+                        if matches:
+                            score += 3.5
+                            matched_content_term = True
+
+            # Must have matched at least one non-stopword content term and have score >= 3.5
+            if matched_content_term and score > max_score and score >= 3.5:
                 max_score = score
                 best_match = item
 
         return best_match
+
 
 
 class AssistantRouter:

@@ -15,13 +15,23 @@ st.markdown("<p>Ask questions regarding your assessment report, microbiome scien
 
 render_disclaimer_banner()
 
-# Initialize router and history
-if "assistant_router" not in st.session_state:
-    st.session_state.assistant_router = AssistantRouter()
+# Instantiate fresh router for instant responsiveness and knowledge base updates
+router = AssistantRouter()
+
+# Initialize chat history
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = [
         {"role": "assistant", "content": "Hello! I am your clinical inquiry assistant. How can I help you interpret your assessment findings or understand screening guidelines?"}
     ]
+
+# Top actions row: Reset chat
+header_col1, header_col2 = st.columns([8, 2])
+with header_col2:
+    if st.button("🔄 Clear Chat", use_container_width=True):
+        st.session_state.chat_history = [
+            {"role": "assistant", "content": "Hello! I am your clinical inquiry assistant. How can I help you interpret your assessment findings or understand screening guidelines?"}
+        ]
+        st.rerun()
 
 # Display Contextual Suggested Questions if report is active
 current_report = st.session_state.get("current_report")
@@ -32,9 +42,38 @@ if current_report and current_report.suggested_questions:
         with q_cols[idx]:
             if st.button(q_text, key=f"sq_{idx}", use_container_width=True):
                 st.session_state.chat_history.append({"role": "user", "content": q_text})
-                resp = st.session_state.assistant_router.route(q_text, report=current_report)
-                st.session_state.chat_history.append({"role": "assistant", "content": resp.content, "type": resp.response_type.value})
+                resp = router.route(q_text, report=current_report)
+                st.session_state.chat_history.append({
+                    "role": "assistant",
+                    "content": resp.content,
+                    "type": resp.response_type.value,
+                    "sources": resp.source_refs,
+                })
                 st.rerun()
+
+# Quick educational starter chips
+st.markdown("##### 🔍 Frequently Asked Questions:")
+faq_quick_topics = [
+    ("🧬 What is CRC?", "What is colorectal cancer (CRC)?"),
+    ("🔬 CRC-Associated Pattern", "What is a CRC-associated microbial pattern?"),
+    ("🦠 Linked Bacteria", "Which specific bacterial species are associated with colorectal cancer?"),
+    ("⚖️ Abstention Band", "What is an abstention band and why does the model abstain?"),
+    ("📋 Screening Guidelines", "What are the current colorectal cancer screening guidelines?"),
+    ("🥗 Diet & Microbiome", "How do diet and lifestyle influence the gut microbiome?"),
+]
+pill_cols = st.columns(len(faq_quick_topics))
+for idx, (label, query_text) in enumerate(faq_quick_topics):
+    with pill_cols[idx]:
+        if st.button(label, key=f"quick_faq_{idx}", use_container_width=True):
+            st.session_state.chat_history.append({"role": "user", "content": query_text})
+            resp = router.route(query_text, report=current_report)
+            st.session_state.chat_history.append({
+                "role": "assistant",
+                "content": resp.content,
+                "type": resp.response_type.value,
+                "sources": resp.source_refs,
+            })
+            st.rerun()
 
 st.markdown("---")
 
@@ -46,12 +85,16 @@ for msg in st.session_state.chat_history:
             st.markdown(f'<div class="stitch-notice bad"><strong>EMERGENCY ALERT:</strong><br>{msg["content"]}</div>', unsafe_allow_html=True)
         else:
             st.markdown(msg["content"])
+            sources = msg.get("sources")
+            if sources and msg["role"] == "assistant":
+                src_list = ", ".join(sources)
+                st.markdown(f'<div style="font-size: 0.78rem; color: #64748b; margin-top: 6px;">📚 <em>Reference: {src_list}</em></div>', unsafe_allow_html=True)
 
 # User Chat Input
-user_query = st.chat_input("Type your question here (e.g. 'What does my score mean?', 'Why do I need a colonoscopy?')...")
+user_query = st.chat_input("Type your question here (e.g. 'What is CRC?', 'What does CRC-associated mean?', 'Why colonoscopy?')...")
 if user_query:
     st.session_state.chat_history.append({"role": "user", "content": user_query})
-    resp = st.session_state.assistant_router.route(user_query, report=current_report)
+    resp = router.route(user_query, report=current_report)
     st.session_state.chat_history.append({
         "role": "assistant",
         "content": resp.content,

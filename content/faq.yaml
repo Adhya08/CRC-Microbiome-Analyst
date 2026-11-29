@@ -1,37 +1,205 @@
-# Offline FAQ Knowledge Base for Colorectal Cancer and Microbiome Analysis (Prompt 12)
+# Offline FAQ Knowledge Base for Colorectal Cancer and Microbiome Analysis (Prompt 12 & Responsive Enhancements)
 faqs:
+  - id: "FAQ_WHAT_IS_CRC"
+    question: "What is colorectal cancer (CRC)?"
+    keywords:
+      - "what is crc"
+      - "what is colorectal cancer"
+      - "crc definition"
+      - "colorectal cancer explained"
+      - "bowel cancer"
+      - "colon cancer"
+      - "rectal cancer"
+      - "about crc"
+    answer: "Colorectal cancer (CRC) is a malignant condition that develops in the tissues of the colon or rectum (the large intestine). Most colorectal cancers begin as small, non-cancerous growths on the inner mucosal lining called adenomatous polyps. Over several years, genetic mutations, environmental exposures, and chronic intestinal inflammation can cause certain polyps to transform into invasive adenocarcinomas. Because early-stage lesions typically cause no noticeable symptoms, routine population screening (such as colonoscopy or stool FIT testing) is critical for early detection and preventive polyp removal."
+    source_refs: ["SRC_NCI_SCREENING", "SRC_CDC_BASICS"]
+
+  - id: "FAQ_CRC_ASSOCIATED_MICROBIAL_PATTERN"
+    question: "What is a CRC-associated microbial pattern?"
+    keywords:
+      - "crc associated"
+      - "crc-associated"
+      - "crc associated pattern"
+      - "what is crc associated"
+      - "associated pattern"
+      - "microbial pattern"
+      - "crc pattern"
+      - "dysbiosis pattern"
+      - "cancer pattern"
+    answer: "A 'CRC-associated' microbial pattern describes a distinct state of intestinal dysbiosis where the gut bacterial community strongly resembles taxonomic profiles observed in patients with colorectal lesions across multi-cohort clinical studies. This pattern features: (1) significant enrichment of pro-inflammatory, mucosal-adherent, or genotoxic opportunistic bacteria (such as Fusobacterium nucleatum, Bacteroides fragilis, and Parvimonas micra), and (2) significant depletion of protective, anti-inflammatory commensals (notably butyrate-producing Faecalibacterium prausnitzii and Roseburia species). In this research tool, 'CRC-associated' means the machine learning model calculated a calibrated probability above 0.475 based on these specific microbial abundance shifts."
+    source_refs: ["PRD.md", "DECISIONS.md", "DATA_CARD.md"]
+
+  - id: "FAQ_BACTERIA_ASSOCIATED_WITH_CRC"
+    question: "Which specific bacterial species are associated with colorectal cancer?"
+    keywords:
+      - "which bacteria"
+      - "bacteria associated"
+      - "bacterial species"
+      - "taxa associated"
+      - "fusobacterium"
+      - "bacteroides"
+      - "parvimonas"
+      - "peptostreptococcus"
+      - "bad bacteria"
+      - "pathogenic bacteria"
+      - "carcinogenic bacteria"
+    answer: "Multiple international metagenomic cohorts have identified consistent bacterial hallmarks of colorectal neoplasia:\n1. **Fusobacterium nucleatum**: An oral commensal that colonizes colorectal tumors, binds mucosal cells via FadA adhesin, accelerates cell proliferation through Wnt/beta-catenin signaling, and inhibits NK/T-cell cytotoxicity.\n2. **Enterotoxigenic Bacteroides fragilis (ETBF)**: Secretes the BFT zinc-metalloprotease enterotoxin, cleaving E-cadherin and inducing mucosal inflammation and DNA damage.\n3. **Parvimonas micra & Peptostreptococcus stomatis**: Oral-gut anaerobes consistently enriched in adenoma and carcinoma tissue biofilms.\n4. **Porphyromonas asaccharolytica**: Associated with high microbial entropy in CRC patient stool.\nIn contrast, healthy stool contains abundant **Faecalibacterium prausnitzii** and **Roseburia** species that generate protective short-chain fatty acids (SCFAs)."
+    source_refs: ["PRD.md", "DECISIONS.md", "DATA_CARD.md"]
+
+  - id: "FAQ_MICROBIOME_OVERVIEW"
+    question: "What is the gut microbiome and how is it measured?"
+    keywords:
+      - "what is microbiome"
+      - "what is gut microbiome"
+      - "gut microbiome"
+      - "microbiome definition"
+      - "microbiota"
+      - "gut flora"
+      - "metagenomic"
+      - "metagenomics"
+      - "msp"
+      - "metagenomic species pan-genome"
+    answer: "The gut microbiome is a complex ecosystem of trillions of bacteria, viruses, fungi, and archaea inhabiting the human gastrointestinal tract. It synthesizes vitamins, ferments dietary fiber, regulates immune system maturation, and protects against pathogen colonization. In this research project, microbiome composition is quantified via shotgun metagenomic sequencing mapped to 2,543 Metagenomic Species Pan-genomes (MSPs). Each MSP represents a co-abundant cluster of genes belonging to a distinct bacterial species, enabling precise relative abundance measurement without relying solely on 16S amplicon markers."
+    source_refs: ["PRD.md", "DATA_CARD.md"]
+
   - id: "FAQ_MICROBIOME_MEANING"
     question: "What does my microbiome score mean?"
-    keywords: ["microbiome score", "what does score mean", "meaning of score", "result mean", "score interpretation"]
+    keywords:
+      - "microbiome score"
+      - "what does score mean"
+      - "meaning of score"
+      - "result mean"
+      - "score interpretation"
+      - "explain score"
+      - "score meaning"
     answer: "The microbiome score represents the statistical calibrated probability (between 0.0 and 1.0) that your stool metagenomic bacterial composition resembles profiles observed in patients with colorectal lesions across 15 international clinical cohorts. A higher score reflects enrichment in dysbiotic opportunistic bacteria (such as Bacteroides and Parvimonas) and depletion of protective butyrate producers. A lower score reflects a healthy-like commensal profile. Note: this is an experimental research indicator, not a diagnostic test."
     source_refs: ["PRD.md", "DECISIONS.md"]
 
   - id: "FAQ_ABSTENTION_BAND"
     question: "What is an abstention band and why does the model abstain?"
-    keywords: ["abstention", "inconclusive", "uncertainty band", "why inconclusive", "borderline"]
+    keywords:
+      - "abstention band"
+      - "why abstain"
+      - "abstain"
+      - "inconclusive result"
+      - "why inconclusive"
+      - "uncertainty band"
+      - "borderline score"
+      - "uncertain result"
     answer: "To ensure high clinical reliability, our model includes a pre-specified abstention band between 0.425 and 0.525 around the 0.475 operating threshold. When a patient's score falls within this narrow range, the classifier explicitly abstains rather than making an unreliable guess. In our locked test evaluation, this abstention protocol lifted answered specificity from 77.4% to 81.2% by filtering out high-uncertainty samples."
     source_refs: ["DECISIONS.md", "reports/final_evaluation_report.md"]
 
   - id: "FAQ_HEALTHY_NON_EXCLUSION"
     question: "If my microbiome score is healthy-like, why do I still need routine screening?"
-    keywords: ["why colonoscopy", "healthy score colonoscopy", "still need screening", "score low colonoscopy", "rule out cancer"]
+    keywords:
+      - "why colonoscopy"
+      - "healthy score colonoscopy"
+      - "still need screening"
+      - "score low colonoscopy"
+      - "rule out cancer"
+      - "can i skip colonoscopy"
+      - "negative score meaning"
     answer: "A healthy-like microbiome score NEVER rules out colorectal polyps or cancer. Early-stage adenomatous polyps and some localized carcinomas develop without causing significant microbial dysbiosis in the stool. Colonoscopy remains the clinical gold standard because it directly visualizes the colon mucosa and removes pre-cancerous polyps on the spot."
     source_refs: ["RULES.md", "content/sources.yaml"]
 
   - id: "FAQ_SCREENING_GUIDELINES"
     question: "What are the current colorectal cancer screening guidelines?"
-    keywords: ["screening age", "uspstf guidelines", "when to screen", "how often screening", "screening frequency"]
+    keywords:
+      - "screening age"
+      - "uspstf guidelines"
+      - "when to screen"
+      - "how often screening"
+      - "screening frequency"
+      - "recommend screening"
+      - "screening guidelines"
     answer: "According to the US Preventive Services Task Force (USPSTF 2021) guidelines, all adults aged 45 to 75 should undergo regular colorectal cancer screening. Common modalities include screening colonoscopy every 10 years, annual Fecal Immunochemical Testing (FIT), or stool DNA-FIT co-testing every 3 years. Individuals with a family history of colorectal cancer should discuss earlier screening with their clinician."
     source_refs: ["SRC_USPSTF_2021", "SRC_CDC_BASICS"]
 
   - id: "FAQ_SYMPTOMS_OVERVIEW"
     question: "What are the common warning symptoms of colorectal cancer?"
-    keywords: ["symptoms", "warning signs", "red flags", "bleeding", "bowel changes"]
+    keywords:
+      - "symptoms"
+      - "warning signs"
+      - "red flags"
+      - "bleeding in stool"
+      - "bowel changes"
+      - "constipation"
+      - "abdominal pain"
+      - "weight loss"
     answer: "Key symptoms include visible rectal bleeding (bright red or dark tarry blood in stool), persistent changes in bowel habits (such as looser stools or constipation lasting 3 weeks or longer), unexplained involuntary weight loss, persistent abdominal cramps or bloating, and unexplained iron deficiency anemia. If you experience any of these symptoms, schedule an evaluation with a physician promptly."
     source_refs: ["SRC_NHS_SYMPTOMS", "SRC_NCI_SCREENING"]
 
   - id: "FAQ_COLONOSCOPY_PREPARATION"
     question: "How do I prepare for a colonoscopy?"
-    keywords: ["colonoscopy prep", "bowel prep", "preparation", "before colonoscopy"]
+    keywords:
+      - "colonoscopy prep"
+      - "bowel prep"
+      - "preparation"
+      - "before colonoscopy"
+      - "colonoscopy diet"
+      - "clear liquids"
     answer: "Colonoscopy preparation typically involves adopting a low-fiber diet 2 to 3 days beforehand, switching to clear liquids on the day prior to the procedure, and consuming a prescribed oral laxative solution (split-dose regimen) to thoroughly cleanse the colonic lumen. Adequate visualization of the mucosa requires clean bowel preparation."
     source_refs: ["SRC_NCI_SCREENING"]
+
+  - id: "FAQ_RISK_FACTORS"
+    question: "What are the major risk factors for colorectal cancer?"
+    keywords:
+      - "risk factors"
+      - "what causes crc"
+      - "causes of cancer"
+      - "causes of colorectal cancer"
+      - "who is at risk"
+      - "high risk"
+      - "genetics crc"
+    answer: "Major colorectal cancer risk factors comprise:\n- **Age**: Incidence increases markedly after age 45.\n- **Family and Personal History**: Having a first-degree relative with CRC or advanced polyps, or hereditary conditions like Lynch syndrome or Familial Adenomatous Polyposis (FAP).\n- **Inflammatory Bowel Disease**: Chronic colitis (Ulcerative Colitis, Crohn's Disease).\n- **Modifiable Lifestyle Factors**: High intake of red and processed meats, low dietary fiber, obesity, sedentary lifestyle, tobacco smoking, and high alcohol intake."
+    source_refs: ["SRC_CDC_BASICS", "SRC_USPSTF_2021"]
+
+  - id: "FAQ_POLYPS_ADENOMAS"
+    question: "What are colon polyps and adenomas?"
+    keywords:
+      - "polyp"
+      - "polyps"
+      - "adenoma"
+      - "adenomatous polyp"
+      - "precancerous polyp"
+      - "polyp removal"
+    answer: "A colon polyp is a growth originating on the mucosal lining of the colon. While hyperplastic polyps are generally benign, adenomas (tubular, villous, or tubulovillous) and sessile serrated lesions have neoplastic potential. Over approximately 7 to 10 years, cellular dysplasia in an untreated adenoma can accumulate chromosomal alterations and evolve into invasive carcinoma. Resecting polyps during a screening colonoscopy prevents them from progressing into cancer."
+    source_refs: ["SRC_NCI_SCREENING"]
+
+  - id: "FAQ_FIT_TESTING"
+    question: "What is a Fecal Immunochemical Test (FIT) and how does it compare to colonoscopy?"
+    keywords:
+      - "fit test"
+      - "fecal immunochemical test"
+      - "stool test"
+      - "fit vs colonoscopy"
+      - "home stool test"
+    answer: "The Fecal Immunochemical Test (FIT) is a non-invasive annual screening stool test that utilizes specific antibodies to detect microscopic traces of occult human hemoglobin in stool. It requires no dietary restrictions and can be performed conveniently at home. If a FIT result returns positive, a follow-up diagnostic colonoscopy is mandatory to identify and treat the underlying bleeding source (such as polyps or lesions)."
+    source_refs: ["SRC_USPSTF_2021", "SRC_CDC_BASICS"]
+
+  - id: "FAQ_DIET_LIFESTYLE"
+    question: "How do diet and lifestyle influence the gut microbiome and colorectal health?"
+    keywords:
+      - "diet"
+      - "lifestyle"
+      - "nutrition"
+      - "fiber"
+      - "prebiotics"
+      - "probiotics"
+      - "how to improve microbiome"
+      - "healthy gut"
+    answer: "Dietary habits directly regulate microbial composition and metabolic output:\n- **High Dietary Fiber**: Soluble and insoluble plant fibers feed saccharolytic gut bacteria that produce Short-Chain Fatty Acids (SCFAs), predominantly butyrate, which fuels colonocytes, reduces luminal pH, and preserves mucosal barrier integrity.\n- **Reduced Processed Meats**: Limiting sodium nitrites and heterocyclic amines reduces genotoxic stress on intestinal epithelial cells.\n- **Physical Activity & Weight Management**: Regular moderate exercise is associated with greater microbial diversity and reduced systemic inflammation."
+    source_refs: ["SRC_CDC_BASICS", "content/sources.yaml"]
+
+  - id: "FAQ_DIAGNOSTIC_BOUNDARY"
+    question: "Can this AI assistant diagnose colorectal cancer?"
+    keywords:
+      - "can you diagnose"
+      - "do i have cancer"
+      - "diagnose me"
+      - "is this a diagnosis"
+      - "am i sick"
+      - "diagnostic tool"
+      - "can this tool diagnose"
+    answer: "NO. This platform is an investigational research prototype and educational tool. It CANNOT diagnose, confirm, stage, or rule out colorectal cancer or polyps. Colorectal cancer can only be officially diagnosed by a qualified medical professional via clinical examinations, colonoscopy with direct mucosal visualization, and histopathological analysis of tissue biopsies. Please consult your physician for medical care."
+    source_refs: ["PRD.md", "RULES.md"]

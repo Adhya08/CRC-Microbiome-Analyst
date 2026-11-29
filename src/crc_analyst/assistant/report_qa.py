@@ -12,21 +12,46 @@ class ReportQAHandler:
         pass
 
     def can_handle(self, query: str) -> Optional[str]:
-        """Detect intent from query string."""
+        """Detect intent from query string when specifically inquiring about personal report."""
         q = query.lower()
-        if any(w in q for w in ["meaning", "mean", "what does this mean", "explain my result", "result mean", "score mean", "my score", "my result"]):
+        
+        # 1. Personal Result / Score Meaning
+        personal_meaning_phrases = [
+            "my score",
+            "my result",
+            "my report",
+            "my analysis",
+            "my microbiome score",
+            "explain my result",
+            "explain my score",
+            "what does my score mean",
+            "meaning of my score",
+            "result mean for me",
+            "why did i get this score",
+        ]
+        if any(p in q for p in personal_meaning_phrases):
             return "MEANING_OF_RESULT"
-        if any(w in q for w in ["bacteria", "species", "taxa", "features", "contributed most", "which bacteria"]):
+        if ("score" in q or "result" in q) and any(w in q for w in ["my", "mine", "this score"]) and any(w in q for w in ["mean", "meaning", "explain"]):
+            return "MEANING_OF_RESULT"
+
+        # 2. Bacteria / Taxa driving my personal score
+        if any(w in q for w in ["contributed most", "my bacteria", "in my sample", "driving my score", "key taxonomic drivers in my"]):
             return "TOP_FEATURES"
-        if any(w in q for w in ["inconclusive", "abstention", "abstain", "uncertainty band"]):
+
+        # 3. Inconclusive / Abstention in personal report
+        if any(w in q for w in ["why was my", "why was i inconclusive", "why did my score abstain", "my abstention"]):
             return "ABSTENTION_EXPLANATION"
-        if any(w in q for w in ["symptom next steps", "what to do about my symptoms", "symptoms mean", "digestive symptoms"]):
+
+        # 4. Symptoms Recorded in Report
+        if any(w in q for w in ["my symptoms", "symptom next steps", "what to do about my symptoms"]):
             return "SYMPTOM_NEXT_STEPS"
-        if any(w in q for w in ["screening interval", "how often", "guidelines for someone my age", "when should i screen"]):
-            return "SCREENING_INTERVALS"
-        if any(w in q for w in ["present this", "doctor", "physician", "gastroenterologist"]):
+
+        # 5. Suggested Questions for Physician from report
+        if any(w in q for w in ["present this", "how to present this", "show this report to my doctor", "discuss this report"]):
             return "PHYSICIAN_DISCUSSION"
+
         return None
+
 
     def answer(self, intent: str, report: ConsolidatedReport) -> str:
         """Generate structured clinical response for detected intent."""

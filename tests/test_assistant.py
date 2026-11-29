@@ -77,3 +77,24 @@ def test_out_of_scope_deflection(router):
     resp = router.route(query)
     assert resp.response_type == ResponseType.DEFLECTION
     assert "consult a qualified healthcare professional" in resp.content.lower()
+
+
+def test_what_is_crc_faq(router):
+    resp = router.route("what is crc")
+    assert resp.response_type == ResponseType.FAQ
+    assert "colorectal cancer" in resp.content.lower()
+    assert "abstention band" not in resp.content.lower()
+
+
+def test_what_is_crc_associated_typo_resilience(router):
+    resp = router.route("what is crc assosiated")
+    assert resp.response_type == ResponseType.FAQ
+    assert "crc-associated" in resp.content.lower() or "dysbiosis" in resp.content.lower()
+    assert "abstention band" not in resp.content.lower()
+
+
+def test_which_bacteria_associated_faq(router):
+    resp = router.route("which bacteria are associated with colorectal cancer")
+    assert resp.response_type == ResponseType.FAQ
+    assert "fusobacterium" in resp.content.lower()
+
