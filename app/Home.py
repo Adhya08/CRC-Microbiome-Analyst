@@ -1,7 +1,20 @@
 """CRC Microbiome Analyst — Stitch Design Frontend (Home.py)."""
 
+import threading
 import streamlit as st
 from app.utils.styling import apply_custom_styling, render_disclaimer_banner, render_colon_illustration
+
+def _prewarm_model():
+    """Background thread to pre-warm model and XAI structures into RAM while browsing Home."""
+    try:
+        from crc_analyst.inference.service import DEFAULT_MODEL_PATH, load_cached_pipeline
+        load_cached_pipeline(DEFAULT_MODEL_PATH)
+    except Exception:
+        pass
+
+if "model_prewarmed" not in st.session_state:
+    st.session_state.model_prewarmed = True
+    threading.Thread(target=_prewarm_model, daemon=True).start()
 
 st.set_page_config(
     page_title="CRC Microbiome Analyst | Research Prototype",

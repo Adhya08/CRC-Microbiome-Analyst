@@ -6,10 +6,18 @@ secondaryBackgroundColor = "#f1f5f9"
 textColor = "#0f172a"
 font = "sans serif"
 
+[browser]
+gatherUsageStats = false
+
 [server]
 port = 8550
 headless = true
+enableCORS = false
+enableXsrfProtection = false
+maxUploadSize = 10
+
+[runner]
+fastReruns = true
 
 [client]
 toolbarMode = "minimal"
-

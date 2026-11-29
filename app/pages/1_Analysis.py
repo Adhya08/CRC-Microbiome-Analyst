@@ -19,15 +19,25 @@ st.markdown("<p>Select a CSV file containing a single stool metagenomic profile 
 
 render_disclaimer_banner()
 
-# Initialize session state objects
-if "orchestrator" not in st.session_state:
-    st.session_state.orchestrator = AssessmentOrchestrator()
-if "report_gen" not in st.session_state:
-    st.session_state.report_gen = ReportGenerator()
+# Initialize cached session state objects to eliminate slow model reload
+@st.cache_resource
+def get_cached_orchestrator():
+    return AssessmentOrchestrator()
+
+@st.cache_resource
+def get_cached_report_gen():
+    return ReportGenerator()
+
+orchestrator = get_cached_orchestrator()
+report_gen = get_cached_report_gen()
+st.session_state.orchestrator = orchestrator
+st.session_state.report_gen = report_gen
+
 if "current_session" not in st.session_state:
     st.session_state.current_session = None
 if "current_report" not in st.session_state:
     st.session_state.current_report = None
+
 
 tab_intake, tab_results = st.tabs(["1. Clinical Intake & Profile Selection", "2. Assessment Results & Findings"])
 

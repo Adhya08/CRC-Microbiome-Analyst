@@ -11,14 +11,19 @@ render_disclaimer_banner()
 
 st.title("📄 Clinical Summary Report")
 
+@st.cache_resource
+def get_cached_report_gen():
+    return ReportGenerator()
+
 if "current_session" not in st.session_state or st.session_state.current_session is None:
     st.info("No completed assessment report is currently loaded. Please run an assessment in the **Analysis** tab first.")
     if st.button("← Go to Analysis"):
         st.switch_page("pages/1_Analysis.py")
 else:
     sess = st.session_state.current_session
-    rep_gen = ReportGenerator()
+    rep_gen = get_cached_report_gen()
     st.session_state.report_gen = rep_gen
+
     report = st.session_state.get("current_report") or rep_gen.generate_report(sess)
 
     # Render download buttons at the top (omitting questions and bottom disclaimer from report view)

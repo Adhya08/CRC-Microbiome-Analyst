@@ -15,8 +15,12 @@ st.markdown("<p>Ask questions regarding your assessment report, microbiome scien
 
 render_disclaimer_banner()
 
-# Instantiate fresh router for instant responsiveness and knowledge base updates
-router = AssistantRouter()
+# Instantiate cached router for instant responsiveness and zero disk latency
+@st.cache_resource
+def get_assistant_router():
+    return AssistantRouter()
+
+router = get_assistant_router()
 
 # Initialize chat history
 if "chat_history" not in st.session_state:

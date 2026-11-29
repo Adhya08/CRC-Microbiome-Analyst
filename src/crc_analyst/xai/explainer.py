@@ -17,19 +17,37 @@ import numpy as np
 import pandas as pd
 
 from crc_analyst.config import REPO_ROOT
+from crc_analyst.inference.service import compute_sha256, load_cached_pipeline
 from crc_analyst.xai.schema import (
     FeatureContribution,
     ModelEvidenceIndex,
     SampleExplanation,
 )
 
+_ANNOTATIONS_CACHE: dict[str, dict] = {}
+
 
 def compute_file_sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
-    return h.hexdigest()
+    return compute_sha256(path)
+
+
+def load_cached_annotations(annot_path: Path) -> dict:
+    """Load feature taxonomic annotations with in-memory caching and fast record parsing."""
+    path_key = str(annot_path.resolve())
+    if path_key not in _ANNOTATIONS_CACHE:
+        annotations = {}
+        if annot_path.exists():
+            df_annot = pd.read_csv(annot_path)
+            for r in df_annot.to_dict("records"):
+                key = str(r.get("msp") or r.get("msp_id") or "").lower()
+                annotations[key] = {
+                    "species": str(r.get("species") or "Unknown species"),
+                    "genus": str(r.get("genus") or "Unknown genus"),
+                    "family": str(r.get("family") or "Unknown family"),
+                    "gtdb": str(r.get("gtdb_r220_classification") or "Unclassified"),
+                }
+        _ANNOTATIONS_CACHE[path_key] = annotations
+    return _ANNOTATIONS_CACHE[path_key]
 
 
 class ModelExplainer:
@@ -52,7 +70,7 @@ class ModelExplainer:
         assert self.model_path.exists(), f"Model pipeline missing: {self.model_path}"
         self.model_hash = compute_file_sha256(self.model_path)
 
-        self.pipeline = joblib.load(self.model_path)
+        self.pipeline = load_cached_pipeline(self.model_path)
         # Extract base linear pipeline from CalibratedClassifierCV
         if hasattr(self.pipeline, "calibrated_classifiers_"):
             self.base_pipeline = self.pipeline.calibrated_classifiers_[0].estimator
@@ -68,23 +86,14 @@ class ModelExplainer:
         self.coefficients = self.classifier.coef_[0]
         self.intercept = float(self.classifier.intercept_[0])
 
-        # Load annotations
+        # Load annotations using fast cached lookup
         annot_p = (
             Path(annotations_path)
             if annotations_path
             else REPO_ROOT / "data" / "processed" / "feature_annotations.csv"
         )
-        self.annotations = {}
-        if annot_p.exists():
-            df_annot = pd.read_csv(annot_p)
-            for _, r in df_annot.iterrows():
-                key = str(r.get("msp") or r.get("msp_id") or "").lower()
-                self.annotations[key] = {
-                    "species": str(r.get("species") or "Unknown species"),
-                    "genus": str(r.get("genus") or "Unknown genus"),
-                    "family": str(r.get("family") or "Unknown family"),
-                    "gtdb": str(r.get("gtdb_r220_classification") or "Unclassified"),
-                }
+        self.annotations = load_cached_annotations(annot_p)
+
 
     def explain_sample(
         self,

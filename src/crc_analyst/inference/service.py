@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
-from typing import Optional, Union
+from typing import Any, Optional, Union
 import joblib
 import pandas as pd
 
@@ -14,14 +14,32 @@ DEFAULT_MODEL_PATH = Path("models/final/final_model_pipeline.joblib")
 DEFAULT_SCHEMA_PATH = Path("models/final/feature_schema.json")
 DEFAULT_MANIFEST_PATH = Path("models/final/artifact_manifest.json")
 
+_HASH_CACHE: dict[str, tuple[float, str]] = {}
+_PIPELINE_CACHE: dict[str, Any] = {}
+
 
 def compute_sha256(filepath: Path) -> str:
-    """Compute hex SHA-256 digest of a file."""
+    """Compute hex SHA-256 digest of a file with mtime caching for high performance."""
+    path_key = str(filepath.resolve())
+    mtime = filepath.stat().st_mtime
+    if path_key in _HASH_CACHE and _HASH_CACHE[path_key][0] == mtime:
+        return _HASH_CACHE[path_key][1]
+
     h = hashlib.sha256()
     with open(filepath, "rb") as f:
         while chunk := f.read(65536):
             h.update(chunk)
-    return h.hexdigest()
+    digest = h.hexdigest()
+    _HASH_CACHE[path_key] = (mtime, digest)
+    return digest
+
+
+def load_cached_pipeline(model_path: Union[str, Path]) -> Any:
+    """Load and cache model pipeline in memory to prevent redundant unpickling."""
+    path_key = str(Path(model_path).resolve())
+    if path_key not in _PIPELINE_CACHE:
+        _PIPELINE_CACHE[path_key] = joblib.load(model_path)
+    return _PIPELINE_CACHE[path_key]
 
 
 class PredictionService:
@@ -41,6 +59,7 @@ class PredictionService:
 
         self._load_metadata()
         self._load_pipeline()
+
 
     def _load_metadata(self) -> None:
         if not self.schema_path.exists():
@@ -76,7 +95,7 @@ class PredictionService:
                         f"Model SHA-256 mismatch! Expected {expected_hash}, got {self.model_hash}"
                     )
 
-        self.pipeline = joblib.load(self.model_path)
+        self.pipeline = load_cached_pipeline(self.model_path)
 
     def predict(self, features_df: pd.DataFrame) -> InferenceResult:
         """Run calibrated inference on a single validated sample row."""
