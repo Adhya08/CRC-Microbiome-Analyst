@@ -49,8 +49,6 @@ with hero_col1:
         if st.button("Explore Research Pathways", type="secondary", use_container_width=True):
             st.switch_page("pages/4_Education.py")
 
-    render_disclaimer_banner()
-
 with hero_col2:
     st.markdown(render_colon_illustration(), unsafe_allow_html=True)
 

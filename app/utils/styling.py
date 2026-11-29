@@ -516,11 +516,9 @@ def apply_custom_styling() -> None:
 
 
 def render_disclaimer_banner() -> None:
-    """Render Stitch design notice banner with high contrast."""
-    st.markdown(
-        f'<div class="stitch-notice"><strong>Research use only.</strong> {RESEARCH_DISCLAIMER_TEXT}</div>',
-        unsafe_allow_html=True,
-    )
+    """Render Stitch design notice banner (omitted per user request)."""
+    pass
+
 
 
 def render_colon_illustration() -> str:

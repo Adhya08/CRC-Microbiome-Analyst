@@ -15,8 +15,6 @@ st.markdown('<div class="stitch-eyebrow">Model evaluation & audit</div>', unsafe
 st.title("Research Validation Dashboard")
 st.markdown("<p>Measured held-out metrics, diagnostic curves, and cryptographic SHA-256 integrity audits.</p>", unsafe_allow_html=True)
 
-render_disclaimer_banner()
-
 tab_metrics, tab_curves, tab_cohorts, tab_hashes = st.tabs([
     "1. Locked Test Partition Metrics (N=391)",
     "2. Diagnostic Curves & Calibration",

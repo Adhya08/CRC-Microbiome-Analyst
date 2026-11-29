@@ -7,7 +7,6 @@ from crc_analyst.report.generator import ReportGenerator
 
 st.set_page_config(page_title="Clinical Report | CRC Microbiome Analyst", page_icon="📄", layout="wide")
 apply_custom_styling()
-render_disclaimer_banner()
 
 st.title("📄 Clinical Summary Report")
 

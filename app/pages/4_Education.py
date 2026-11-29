@@ -14,8 +14,6 @@ st.markdown('<div class="stitch-eyebrow">Scientific methodology & governance</di
 st.title("Medical Educational Hub")
 st.markdown("<p>Authoritative clinical guidance, polyp progression biology, and gut metagenomics science.</p>", unsafe_allow_html=True)
 
-render_disclaimer_banner()
-
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "1. Anatomy & Polyp Biology",
     "2. Symptoms & Risks",

@@ -17,8 +17,6 @@ st.markdown('<div class="stitch-eyebrow">MSP abundance input</div>', unsafe_allo
 st.title("Microbiome Profile & Assessment")
 st.markdown("<p>Select a CSV file containing a single stool metagenomic profile or choose a pre-evaluated demo profile to run calibrated inference.</p>", unsafe_allow_html=True)
 
-render_disclaimer_banner()
-
 # Initialize cached session state objects to eliminate slow model reload
 @st.cache_resource
 def get_cached_orchestrator():

@@ -13,8 +13,6 @@ st.markdown('<div class="stitch-eyebrow">Research information assistant</div>', 
 st.title("Project Clinical Assistant")
 st.markdown("<p>Ask questions regarding your assessment report, microbiome science, or official screening guidelines.</p>", unsafe_allow_html=True)
 
-render_disclaimer_banner()
-
 # Instantiate cached router for instant responsiveness and zero disk latency
 @st.cache_resource
 def get_assistant_router():
